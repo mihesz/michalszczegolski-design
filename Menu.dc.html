@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Michał Szczególski — Menu</title>
+<script src="./vendor/react.js"></script><script src="./vendor/react-dom.js"></script><script src="./assets/blobs.js"></script><script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+/* NO MOTION (clean slate): every animation and transition on the site is off */
+*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+
+.am-shape.am-shape,.am-ring.am-ring,.am.is-open .am-shape.am-shape,.am.is-open .am-ring.am-ring{transition:none}
+
+/* G2 corners site-wide: every radius becomes a curvature-continuous superellipse; true circles and pills stay round */
+*,*::before,*::after{corner-shape:superellipse(1.5)}
+/* logo + burger are rounded rectangles (20px, same superellipse family) that grow into 28px panels — no circle/pill morphs */
+.mn-b.mn-b,.tb-name.tb-name,.pv-logo.pv-logo,.am-btn.am-btn{border-radius:20px}
+.hero-notch .ms-menu:not(.is-open) .ms-shape.ms-shape.ms-shape,.ms-menu:not(.is-open) .ms-shape{border-radius:20px}
+.ms-menu .ms-shape{transition-property:width,height,box-shadow,border-radius !important}
+.hero-notch .nt-tl:not(.is-bio) > .nt-bg.nt-bg,.hero-notch.hero-notch:not(.nt-menu) .nt-tr > .nt-bg.nt-bg{border-radius:20px}
+.hero-notch .nt-tl > .nt-bg{transition:border-radius .6s cubic-bezier(.65,0,.15,1)}
+.hero-notch.hero-notch:not(.nt-menu) .nt-tr > .nt-bg{transition:opacity 0s linear .62s,border-radius .6s cubic-bezier(.65,0,.15,1)}
+.hero-notch.hero-notch.nt-menu .nt-tr > .nt-bg{transition:border-radius .6s cubic-bezier(.65,0,.15,1)}
+
+.pill,.btn,.chip,.tag,.rnd,.am-n,.am-lang,.ms-btn,.ms-num,.nt-go,.pj-go,.ic,.sx-num,.ex-track,.ap-sw,.circ,.ft-dot,.nt-dm b,.ap-sw button,.ap-f,.ap-back{corner-shape:round}
+
+.mn-b{position:fixed;z-index:40;top:clamp(14px,1.25vw,24px);right:clamp(14px,1.25vw,24px);width:56px;height:56px;border:0;padding:0;border-radius:999px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;cursor:pointer;background:linear-gradient(transparent,transparent),url(assets/3f87ba03a506db899c1fddba4fd37080.webp) repeat 0 0 / 256px 256px,#000;box-shadow:0 0 0 calc(var(--g, clamp(10px,.75vw,16px)) - 2px) #E4E3E1,0 0 0 0 transparent,0 0 0 0 transparent;transition:box-shadow .35s ease}
+.mn-b{transition:box-shadow .35s ease,opacity .3s ease,transform .35s cubic-bezier(.2,.8,.2,1)}
+.mn.is-hide .mn-b:focus-visible{opacity:1;transform:none;pointer-events:auto}
+.mn-b i{display:block;width:20px;height:0;border-top:2px solid transparent;box-sizing:content-box;border-radius:2px;background:#fff}
+@media (max-width: 899px){.mn-b{width:56px;height:56px;box-shadow:0 0 0 8px #E4E3E1,0 0 0 0 transparent,0 0 0 0 transparent}}
+.mn-b{transition:box-shadow .35s ease}
+.mn.is-off .mn-b{box-shadow:0 0 0 3px #E4E3E1,0 0 0 0 transparent,0 0 0 0 transparent}
+.mn.is-off .am{--rg:3px}
+.mn-b:focus-visible{outline:2px solid #C5FF1F;outline-offset:3px}
+.am{position:fixed;inset:0;z-index:80;pointer-events:none;visibility:hidden;transition:visibility 0s linear .75s;--m:clamp(14px,1.25vw,24px);--bs:56px;--mw:440px;--mh:588px;font-family:Inter,system-ui,sans-serif}
+.am.is-open{visibility:visible;pointer-events:auto;transition:visibility 0s}
+.am-catch{position:absolute;inset:0}
+.am{--rg:calc(var(--g, clamp(10px,.75vw,16px)) - 2px)}
+.am-ring{position:absolute;top:calc(var(--m) - var(--rg));right:calc(var(--m) - var(--rg));width:calc(var(--mw) + 2 * var(--rg));height:calc(var(--mh) + 2 * var(--rg));background:#E4E3E1;-webkit-clip-path:inset(0 0 calc(100% - var(--bs) - 2 * var(--rg)) calc(100% - var(--bs) - 2 * var(--rg)) round calc(var(--bs) / 2 + var(--rg)));clip-path:inset(0 0 calc(100% - var(--bs) - 2 * var(--rg)) calc(100% - var(--bs) - 2 * var(--rg)) round calc(var(--bs) / 2 + var(--rg)));transition:clip-path .55s cubic-bezier(.65,0,.15,1),-webkit-clip-path .55s cubic-bezier(.65,0,.15,1);will-change:clip-path}
+.am.is-open .am-ring{-webkit-clip-path:inset(0 round calc(28px + var(--rg)));clip-path:inset(0 round calc(28px + var(--rg)));transition:clip-path .6s cubic-bezier(.65,0,.15,1),-webkit-clip-path .6s cubic-bezier(.65,0,.15,1)}
+.am-shape{position:absolute;top:var(--m);right:var(--m);width:var(--mw);height:var(--mh);border-radius:28px;background:linear-gradient(transparent,transparent),url(assets/3f87ba03a506db899c1fddba4fd37080.webp) repeat 0 0 / 256px 256px,#000;box-shadow:0 0 0 0 transparent,0 0 0 0 transparent;-webkit-clip-path:inset(0 0 calc(100% - var(--bs)) calc(100% - var(--bs)) round calc(var(--bs) / 2));clip-path:inset(0 0 calc(100% - var(--bs)) calc(100% - var(--bs)) round calc(var(--bs) / 2));transition:clip-path .55s cubic-bezier(.65,0,.15,1),-webkit-clip-path .55s cubic-bezier(.65,0,.15,1);will-change:clip-path}
+.am.is-open .am-shape{-webkit-clip-path:inset(0 round 28px);clip-path:inset(0 round 28px);transition:clip-path .6s cubic-bezier(.65,0,.15,1),-webkit-clip-path .6s cubic-bezier(.65,0,.15,1)}
+.am-btn{position:absolute;z-index:2;top:var(--m);right:var(--m);width:var(--bs);height:var(--bs);border:0;border-radius:999px;background:transparent;cursor:pointer;padding:0}
+.am-bar{position:absolute;left:calc(50% - 10px);width:20px;height:0;border-top:2px solid transparent;box-sizing:content-box;border-radius:2px;background:#fff;transition:transform .5s cubic-bezier(.65,0,.15,1)}
+.am-b1{top:calc(50% - 5px)}.am-b2{top:calc(50% + 3px)}
+.am.is-open .am-b1{transform:translateY(4px) rotate(45deg)}
+.am.is-open .am-b2{transform:translateY(-4px) rotate(-45deg)}
+.am-items{position:absolute;z-index:1;top:var(--m);right:var(--m);width:var(--mw);height:var(--mh);padding:calc(var(--bs) + 8px) 10px 14px;box-sizing:border-box;display:flex;flex-direction:column;color:#fff}
+.am-l{position:absolute;top:calc(var(--bs) / 2 - 7px);right:calc(var(--bs) + 14px);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.55);opacity:0;transition:opacity .2s ease}
+.am.is-open .am-l{opacity:1;transition:opacity .4s ease .3s}
+.am-i{display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 10px 0 16px;border-radius:22px;color:#fff;text-decoration:none;font-size:26px;letter-spacing:-.01em;clip-path:inset(0 0 100% 0);transform:translateY(70%);transition:clip-path .25s ease,transform .25s ease,background-color .2s ease,color .2s ease}
+.am.is-open .am-i{clip-path:inset(-10% -4% -10% -4%);transform:none;transition:clip-path .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),background-color .2s ease,color .2s ease}
+.am.is-open .am-i:nth-of-type(1){transition-delay:.34s,.34s,0s,0s}.am.is-open .am-i:nth-of-type(2){transition-delay:.39s,.39s,0s,0s}.am.is-open .am-i:nth-of-type(3){transition-delay:.44s,.44s,0s,0s}.am.is-open .am-i:nth-of-type(4){transition-delay:.49s,.49s,0s,0s}.am.is-open .am-i:nth-of-type(5){transition-delay:.54s,.54s,0s,0s}.am.is-open .am-i:nth-of-type(6){transition-delay:.59s,.59s,0s,0s}.am.is-open .am-i:nth-of-type(7){transition-delay:.64s,.64s,0s,0s}
+@media (hover: hover) and (pointer: fine){.am-i:hover{background:#C5FF1F;color:#000}}
+@media (hover: hover) and (pointer: fine){.am-i:hover .am-n{opacity:0}}
+.am-foot{margin-top:auto !important;display:flex;justify-content:space-between;align-items:center;margin:10px 8px 0 18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:500;letter-spacing:.06em;color:rgba(255,255,255,.6);opacity:0;transition:opacity .2s ease}
+.am.is-open .am-foot{opacity:1;transition:opacity .4s ease .68s}
+.am-lang{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.1)}
+.am-lang button{height:32px;min-width:40px;padding:0 10px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.7);font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.04em;cursor:pointer;transition:background-color .2s ease,color .2s ease}
+.am-lang button[aria-pressed="true"]{background:#C5FF1F;color:#000}
+.am-n{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:999px;background:#C5FF1F;color:#000;font-size:11px;font-weight:600;transition:opacity .2s ease}
+.am-n.is-none{display:none}
+.am-i.is-sep{margin-top:8px;box-shadow:0 -1px 0 rgba(255,255,255,.1)}
+@media (max-width: 899px){.am{--bs:56px;--mw:calc(100vw - 2 * var(--m));--mh:620px}.am{--rg:8px}.am-i{font-size:32px;height:68px}}
+@media (prefers-reduced-motion: reduce){.am-ring,.am-shape,.am-i,.am-bar{transition:none !important}}
+.mn-b.mn-b,.am-shape.am-shape{background:linear-gradient(rgba(12,12,12,.5),rgba(12,12,12,.5)),url(assets/3f87ba03a506db899c1fddba4fd37080.webp) repeat 0 0 / 256px 256px,#0c0c0c}
+.am.is-open .am-shape.am-shape{background:linear-gradient(rgba(12,12,12,.5),rgba(12,12,12,.5)),url(assets/3f87ba03a506db899c1fddba4fd37080.webp) repeat 0 0 / 256px 256px,#0c0c0c;-webkit-backdrop-filter:none;backdrop-filter:none}
+.mn.is-bare .mn-b.mn-b{background:transparent !important;box-shadow:none !important}
+.mn.is-bare .mn-b i{transition:background-color .3s ease}
+.mn.is-bare.tone-dark .mn-b i{background:#161616}
+.mn.is-bare .am{--rg:clamp(10px,.75vw,16px)}
+@media (max-width: 899px){.mn.is-bare .am{--rg:8px}}
+.am-f{display:none;position:absolute;width:24px;height:24px;pointer-events:none;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'><path fill='%23E4E3E1' d='M0.0 40.0 L2.85 40.02 L4.64 40.08 L6.18 40.18 L7.56 40.33 L8.83 40.51 L10.01 40.74 L11.12 41.0 L12.17 41.31 L13.16 41.65 L14.1 42.04 L14.99 42.47 L15.84 42.94 L16.64 43.45 L17.4 43.99 L18.11 44.58 L18.78 45.22 L19.42 45.89 L20.01 46.6 L20.55 47.36 L21.06 48.16 L21.53 49.01 L21.96 49.9 L22.35 50.84 L22.69 51.83 L23.0 52.88 L23.26 53.99 L23.49 55.17 L23.67 56.44 L23.82 57.82 L23.92 59.36 L23.98 61.15 L24.0 64.0 L64 64 L64 0 L0 0 Z'/></svg>") no-repeat left bottom / 64px 64px;opacity:0;transition:opacity .1s ease}
+.mn.is-bare .am-f{display:block}
+.am-f1{right:calc(var(--m) + var(--mw) + var(--rg));top:var(--m)}
+.am-f2{right:var(--m);top:calc(var(--m) + var(--mh) + var(--rg))}
+.am.is-open .am-f{opacity:1;transition:opacity .2s ease .45s}
+
+/* ONE RADIUS: panel and button 20px (inset by the gap ring), ring outer = 20px + ring, items inside the panel 20px minus their inset */
+.am-shape.am-shape{border-radius:20px}
+.am-i.am-i{border-radius:10px}
+.am-f.am-f{width:calc(20px + var(--rg));height:calc(20px + var(--rg));background-size:calc((20px + var(--rg)) * 64 / 24) calc((20px + var(--rg)) * 64 / 24)}
+
+/* MENU = overlay, no frame: neutral matte liquid glass, same everywhere */
+.am-ring.am-ring,.am-f.am-f,.mn.is-bare .am-f{display:none !important}
+.am-shape.am-shape,.am.is-open .am-shape.am-shape{background:rgba(16,16,16,.5) !important;-webkit-backdrop-filter:blur(44px) saturate(1.3) !important;backdrop-filter:blur(44px) saturate(1.3) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.12) !important}
+
+
+/* burger menu opens smoothly */
+/* the panel stays liquid glass for the whole opening (a matte stand-in during the motion was tried and dropped: the glass has to be visible while it grows) */
+.am .am-bar.am-bar{transition:transform .5s cubic-bezier(.65,0,.15,1) !important}
+.am.is-open .am-i.am-i{transition:clip-path .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),background-color .2s ease,color .2s ease !important}
+.am.is-open .am-i.am-i:nth-of-type(1){transition-delay:0.34s,0.34s,0s,0s !important}
+.am.is-open .am-i.am-i:nth-of-type(2){transition-delay:0.39s,0.39s,0s,0s !important}
+.am.is-open .am-i.am-i:nth-of-type(3){transition-delay:0.44s,0.44s,0s,0s !important}
+.am.is-open .am-i.am-i:nth-of-type(4){transition-delay:0.49s,0.49s,0s,0s !important}
+.am.is-open .am-i.am-i:nth-of-type(5){transition-delay:0.54s,0.54s,0s,0s !important}
+.am.is-open .am-i.am-i:nth-of-type(6){transition-delay:0.59s,0.59s,0s,0s !important}
+.am.is-open .am-i.am-i:nth-of-type(7){transition-delay:0.64s,0.64s,0s,0s !important}
+
+/* menu close = opening reversed: rows drop out (last first), then the panel shrinks to the square (JS, after 0.3 s), cross turns back into the burger */
+.am.am:not(.is-open){transition:visibility 0s linear .9s !important}
+.am:not(.is-open) .am-i.am-i{transition:clip-path .3s cubic-bezier(.5,0,.75,0),transform .3s cubic-bezier(.5,0,.75,0),background-color .2s ease,color .2s ease !important}
+.am:not(.is-open) .am-i.am-i:nth-last-of-type(2){transition-delay:.03s,.03s,0s,0s !important}
+.am:not(.is-open) .am-i.am-i:nth-last-of-type(3){transition-delay:.06s,.06s,0s,0s !important}
+.am:not(.is-open) .am-i.am-i:nth-last-of-type(4){transition-delay:.09s,.09s,0s,0s !important}
+.am:not(.is-open) .am-i.am-i:nth-last-of-type(5){transition-delay:.12s,.12s,0s,0s !important}
+.am:not(.is-open) .am-i.am-i:nth-last-of-type(6){transition-delay:.15s,.15s,0s,0s !important}
+.am:not(.is-open) .am-i.am-i:nth-last-of-type(n+7){transition-delay:.18s,.18s,0s,0s !important}
+.am:not(.is-open) .am-foot.am-foot{transition:opacity .2s ease !important}
+.am:not(.is-open) .am-l{transition:opacity .2s ease !important}
+.am:not(.is-open) .am-bar.am-bar{transition:transform .5s cubic-bezier(.65,0,.15,1) .3s !important}
+
+/* menu footer only after the panel has fully grown */
+.am.is-open .am-foot.am-foot{transition:opacity .4s ease .85s !important}
+
+/* menu rows wait until the panel background has fully grown, then rise one after another; footer last */
+.am.is-open .am-i.am-i.am-i:nth-of-type(1){transition-delay:0.62s,0.62s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i:nth-of-type(2){transition-delay:0.67s,0.67s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i:nth-of-type(3){transition-delay:0.72s,0.72s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i:nth-of-type(4){transition-delay:0.77s,0.77s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i:nth-of-type(5){transition-delay:0.82s,0.82s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i:nth-of-type(6){transition-delay:0.87s,0.87s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i:nth-of-type(7){transition-delay:0.92s,0.92s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i:nth-of-type(8){transition-delay:0.97s,0.97s,0s,0s !important}
+.am.is-open .am-foot.am-foot.am-foot{transition:opacity .4s ease 1.05s !important}
+.am.is-open .am-l.am-l{transition:opacity .35s ease .6s !important}
+
+/* burger: no frame anywhere — a very thin light liquid-glass edge instead */
+.mn:not(.is-bare) .mn-b.mn-b.mn-b{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.24),0 0 0 .5px rgba(255,255,255,.08) !important}
+@media (max-width: 899px){.mn:not(.is-bare) .mn-b.mn-b.mn-b{box-shadow:inset 0 0 0 1px rgba(255,255,255,.16),inset 0 1px 0 rgba(255,255,255,.24),0 0 0 .5px rgba(255,255,255,.08) !important}}
+
+/* burger over the photo: the same very light blur, no tint */
+.mn.is-bare .mn-b.mn-b.mn-b,.mn.is-bare.tone-dark .mn-b.mn-b.mn-b{background:transparent !important;-webkit-backdrop-filter:blur(3px) !important;backdrop-filter:blur(3px) !important;box-shadow:none !important}
+
+/* no liquid-glass edges anywhere */
+.mn .mn-b.mn-b.mn-b.mn-b,.am-shape.am-shape.am-shape,.am.is-open .am-shape.am-shape.am-shape{box-shadow:none !important}
+@media (max-width: 899px){.mn .mn-b.mn-b.mn-b.mn-b{box-shadow:none !important}}
+
+/* no visible scrollbars on any board / page (scrolling still works); no reserved gutter */
+html{scrollbar-gutter:auto !important}
+html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
+*::-webkit-scrollbar{display:none !important;width:0 !important;height:0 !important}
+
+/* burger over the photo: no backdrop blur (it pulled the light page in at the edges) — the page draws a blurred copy of the photo under it */
+.mn.is-bare .mn-b.mn-b.mn-b.mn-b,.mn.is-bare.tone-dark .mn-b.mn-b.mn-b.mn-b{background:transparent !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:none !important}
+/* the burger's dark fill is its own layer, so the change between "bare on the photo" and "solid" is animated: the fill grows out of the button's centre (and shrinks back), like every other piece on the site */
+.mn .mn-b.mn-b.mn-b.mn-b.mn-b{background:transparent !important;isolation:isolate}
+.mn .mn-b::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(rgba(12,12,12,.5),rgba(12,12,12,.5)),url(assets/3f87ba03a506db899c1fddba4fd37080.webp) repeat 0 0 / 256px 256px,#0c0c0c;transform:scale(1);opacity:1;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .22s ease !important}
+.mn.is-bare .mn-b::before{transform:scale(.35);opacity:0;transition:transform .35s cubic-bezier(.4,0,.6,1),opacity .25s ease .05s !important}
+@media (prefers-reduced-motion: reduce){.mn .mn-b.mn-b::before{transition:none !important}}
+
+/* menu liquid glass: clearer blur (lighter tint) and a light shine on the edges */
+.am-shape.am-shape.am-shape.am-shape,.am.is-open .am-shape.am-shape.am-shape.am-shape{background:rgba(16,16,16,.36) !important;-webkit-backdrop-filter:blur(36px) saturate(1.4) !important;backdrop-filter:blur(36px) saturate(1.4) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14),inset 0 1px 0 rgba(255,255,255,.26),inset 0 -1px 0 rgba(255,255,255,.06) !important}
+
+/* menu rows: start while the panel finishes growing (faster) */
+.am.is-open .am-i.am-i.am-i.am-i:nth-of-type(1){transition-delay:0.320s,0.320s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i:nth-of-type(2){transition-delay:0.355s,0.355s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i:nth-of-type(3){transition-delay:0.390s,0.390s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i:nth-of-type(4){transition-delay:0.425s,0.425s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i:nth-of-type(5){transition-delay:0.460s,0.460s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i:nth-of-type(6){transition-delay:0.495s,0.495s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i:nth-of-type(7){transition-delay:0.530s,0.530s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i:nth-of-type(8){transition-delay:0.565s,0.565s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i{transition-duration:.5s,.5s,.2s,.2s !important}
+.am.is-open .am-foot.am-foot.am-foot.am-foot{transition:opacity .35s ease .62s !important}
+.am.is-open .am-l.am-l.am-l{transition:opacity .3s ease .3s !important}
+/* snappier menu: rows follow the faster panel */
+.am.is-open .am-i.am-i.am-i.am-i.am-i:nth-of-type(1){transition-delay:0.160s,0.160s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i.am-i:nth-of-type(2){transition-delay:0.190s,0.190s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i.am-i:nth-of-type(3){transition-delay:0.220s,0.220s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i.am-i:nth-of-type(4){transition-delay:0.250s,0.250s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i.am-i:nth-of-type(5){transition-delay:0.280s,0.280s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i.am-i:nth-of-type(6){transition-delay:0.310s,0.310s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i.am-i:nth-of-type(7){transition-delay:0.340s,0.340s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i.am-i:nth-of-type(8){transition-delay:0.370s,0.370s,0s,0s !important}
+.am.is-open .am-i.am-i.am-i.am-i.am-i{transition-duration:.4s,.4s,.2s,.2s !important}
+.am.is-open .am-foot.am-foot.am-foot.am-foot.am-foot{transition:opacity .3s ease .38s !important}
+.am.is-open .am-l.am-l.am-l.am-l{transition:opacity .25s ease .16s !important}
+.am.am.am:not(.is-open){transition:visibility 0s linear .95s !important}
+.am:not(.is-open) .am-bar.am-bar.am-bar{transition:transform .5s cubic-bezier(.65,0,.15,1) .25s !important}
+.am .am-bar.am-bar.am-bar{transition:transform .35s cubic-bezier(.2,.8,.2,1) !important}
+</style>
+</helmet>
+<div class="mn {{ offCls }}">
+<button class="mn-b" type="button" aria-label="Menu" aria-expanded="{{ expanded }}" onClick="{{ toggle }}" onPointerEnter="{{ hoverIn }}" onPointerLeave="{{ hoverLeave }}"><i></i><i></i></button>
+<div class="am {{ amCls }}" ref="{{ amRef }}" aria-hidden="{{ amHidden }}"><div class="am-catch" onClick="{{ close }}" onPointerMove="{{ hoverOut }}"></div><div class="am-ring"></div><div class="am-f am-f1"></div><div class="am-f am-f2"></div><div class="am-shape"></div>
+<button class="am-btn" type="button" aria-label="Close menu" onClick="{{ close }}"><span class="am-bar am-b1"></span><span class="am-bar am-b2"></span></button>
+<nav class="am-items" aria-label="Menu"><span class="am-l">Menu</span>
+<sc-for list="{{ items }}" as="m" hint-placeholder-count="7"><a class="am-i {{ m.cls }}" href="{{ m.href }}" onClick="{{ close }}"><span>{{ m.label }}</span><span class="am-n {{ m.nCls }}">{{ m.n }}</span></a></sc-for><div class="am-foot"><span>© 2027</span><div class="am-lang" role="group" aria-label="Language"><button type="button" aria-pressed="{{ enP }}" onClick="{{ setEn }}">EN</button><button type="button" aria-pressed="{{ plP }}" onClick="{{ setPl }}">PL</button></div></div></nav></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:600,&quot;height&quot;:600}}">
+class Component extends DCLogic {
+constructor(props) { super(props); this.state = { open: false, hide: false, up: false, lang: (typeof window !== 'undefined' && window.__msLang) || 'en' }; }
+componentDidMount() {
+/* Corner system (paths): every quarter arc becomes the same superellipse as CSS corner-shape: superellipse(1.5) (exponent 2^1.5, curvature-continuous into the straight edges), so drawn shapes and CSS boxes match. x-axis-rotation carries the layer: 0 = plain corner, >0 = this arc is the outer offset (by that many px) of an inner superellipse corner, so gaps keep one even thickness; -1 = keep a true circle (rings around round buttons and pills). Each quarter arc is always emitted as 6 cubic segments, so tweened paths keep one token layout. */
+this.g2 = (d, ex = Math.pow(2, 1.5)) => {
+const t = String(d).trim().replace(/([MHVLAZmhvlaz])/g, ' $1 ').trim().split(/[\s,]+/).filter(Boolean); let i = 0; const nx = () => parseFloat(t[i++]);
+const subs = []; let cur = null, x = 0, y = 0;
+while (i < t.length) { const c = t[i++];
+if (c === 'M') { x = nx(); y = nx(); cur = { s: [x, y], segs: [], closed: false }; subs.push(cur); }
+else if (c === 'H') { const x2 = nx(); cur.segs.push({ k: 'L', ax: 'h', a: [x, y], b: [x2, y] }); x = x2; }
+else if (c === 'V') { const y2 = nx(); cur.segs.push({ k: 'L', ax: 'v', a: [x, y], b: [x, y2] }); y = y2; }
+else if (c === 'L') { const x2 = nx(), y2 = nx(); cur.segs.push({ k: 'L', ax: Math.abs(y2 - y) < 1e-6 ? 'h' : Math.abs(x2 - x) < 1e-6 ? 'v' : null, a: [x, y], b: [x2, y2] }); x = x2; y = y2; }
+else if (c === 'A') { const r = nx(); nx(); const rot = nx(), lg = nx(), sw = nx(), x2 = nx(), y2 = nx(); cur.segs.push({ k: 'A', a: [x, y], b: [x2, y2], r, lg, sw, rot }); x = x2; y = y2; }
+else if (c === 'Z' || c === 'z') { cur.closed = true; if (Math.hypot(x - cur.s[0], y - cur.s[1]) > 0.01) cur.segs.push({ k: 'L', ax: Math.abs(y - cur.s[1]) < 1e-6 ? 'h' : Math.abs(x - cur.s[0]) < 1e-6 ? 'v' : null, a: [x, y], b: [cur.s[0], cur.s[1]] }); x = cur.s[0]; y = cur.s[1]; } }
+const R2 = (v) => Math.round(v * 100) / 100, P = (p) => R2(p[0]) + ' ' + R2(p[1]), out = [], K = 6;
+for (const sp of subs) { const S = sp.segs, N = S.length; if (!N) continue;
+const nb = (j) => sp.closed ? S[(j + N) % N] : S[j];
+for (let pass = 0; pass < 2; pass++) S.forEach((s, j) => { if (s.k !== 'A' || s.lg) return; const pv = nb(j - 1); const inAx = pv ? (pv.k === 'L' ? pv.ax : pv.axOut) : null; if (!inAx) return;
+const V = inAx === 'h' ? [s.b[0], s.a[1]] : [s.a[0], s.b[1]]; const li = Math.hypot(V[0] - s.a[0], V[1] - s.a[1]), lo = Math.hypot(s.b[0] - V[0], s.b[1] - V[1]);
+if (s.r > 0.01 && (li < 1e-6 || lo < 1e-6)) return;
+s.q = true; s.axOut = inAx === 'h' ? 'v' : 'h'; s.V = V; });
+const spts = (s) => { const C = [s.a[0] + s.b[0] - s.V[0], s.a[1] + s.b[1] - s.V[1]], R = Math.hypot(s.a[0] - C[0], s.a[1] - C[1]);
+if (R < 0.01) return Array.from({ length: K + 1 }, () => s.a);
+const uS = [(s.a[0] - C[0]) / R, (s.a[1] - C[1]) / R], uE = [(s.b[0] - C[0]) / R, (s.b[1] - C[1]) / R];
+const circ = s.rot < 0, g = s.rot > 0 ? Math.min(s.rot, R) : 0, r0 = R - g, n = circ ? 2 : ex, pts = [];
+for (let k = 0; k <= K; k++) { const ph = (k / K) * Math.PI / 2, cs = Math.cos(ph), sn = Math.sin(ph), a = k === K ? 0 : Math.pow(cs, 2 / n), b = k === 0 ? 0 : Math.pow(sn, 2 / n);
+let nxv = Math.pow(a, n - 1), nyv = Math.pow(b, n - 1); const nl = Math.hypot(nxv, nyv) || 1; nxv /= nl; nyv /= nl;
+pts.push([C[0] + r0 * (a * uS[0] + b * uE[0]) + g * (nxv * uS[0] + nyv * uE[0]), C[1] + r0 * (a * uS[1] + b * uE[1]) + g * (nxv * uS[1] + nyv * uE[1])]); }
+return pts; };
+out.push('M', P(S[0].a));
+S.forEach((s, j) => { if (s.k === 'L') { out.push('L', P(s.b)); return; }
+if (!s.q) { out.push('A', R2(s.r), R2(s.r), 0, s.lg, s.sw, P(s.b)); return; }
+const p = spts(s), din = [s.V[0] - s.a[0], s.V[1] - s.a[1]], dout = [s.b[0] - s.V[0], s.b[1] - s.V[1]], ln = (v) => Math.hypot(v[0], v[1]) || 1;
+const pre = [p[0][0] - din[0] / ln(din) * ln([p[1][0] - p[0][0], p[1][1] - p[0][1]]), p[0][1] - din[1] / ln(din) * ln([p[1][0] - p[0][0], p[1][1] - p[0][1]])];
+const post = [p[K][0] + dout[0] / ln(dout) * ln([p[K][0] - p[K - 1][0], p[K][1] - p[K - 1][1]]), p[K][1] + dout[1] / ln(dout) * ln([p[K][0] - p[K - 1][0], p[K][1] - p[K - 1][1]])];
+const Q = [pre].concat(p, [post]);
+for (let k = 1; k <= K; k++) { const p0 = Q[k - 1], p1 = Q[k], p2 = Q[k + 1], p3 = Q[k + 2]; out.push('C', P([p1[0] + (p2[0] - p0[0]) / 6, p1[1] + (p2[1] - p0[1]) / 6]), P([p2[0] - (p3[0] - p1[0]) / 6, p2[1] - (p3[1] - p1[1]) / 6]), P(p2)); } });
+if (sp.closed) out.push('Z'); }
+return out.join(' ');
+};
+/* menu panel + gap ring: one tween drives both outlines, from the round button to the panel, in the shared corner family (circle → superellipse) */
+this.mp = 0;
+this.morph = () => { const am = this.am || document.querySelector('.am'); if (!am) return; const sh = am.querySelector('.am-shape'), rg = am.querySelector('.am-ring'); if (!sh) return;
+const to = this.state.open ? 1 : 0; if (this.mTo === to && this.mRaf) return; this.mTo = to; cancelAnimationFrame(this.mRaf);
+const from = this.mp, t0 = performance.now() + (to ? 0 : 240), D = to ? 400 : 700; /* opening reacts at once (short, eased out); closing takes its time: rows leave first, then the panel shrinks with a soft in-out ease */
+clearTimeout(this.mCovT); am.classList.add('is-cover'); if (to) am.classList.add('is-morph'); else this.mCovT = setTimeout(() => am.classList.add('is-morph'), 220);
+/* measure once per run, not on every frame */
+const W0 = sh.offsetWidth, H0 = sh.offsetHeight, bs0 = parseFloat(getComputedStyle(am).getPropertyValue('--bs')) || 56, rgOn = !!rg && rg.offsetWidth > 0, G0 = rgOn ? (rg.offsetWidth - W0) / 2 : 0;
+const bz = (t) => { const x1 = .65, x2 = .15; let u = t; for (let k = 0; k < 8; k++) { const xu = 3 * x1 * u * (1 - u) * (1 - u) + 3 * x2 * u * u * (1 - u) + u * u * u - t, dx = 3 * x1 * (1 - u) * (1 - u) + 6 * (x2 - x1) * u * (1 - u) + 3 * (1 - x2) * u * u; if (Math.abs(dx) < 1e-6) break; u = Math.max(0, Math.min(1, u - xu / dx)); } return 3 * u * u * (1 - u) + u * u * u; };
+const rr = (W, x0, w, h, r, rot) => { const q = (v) => Math.round(v * 100) / 100, x1 = x0 + w; return 'M' + q(x1 - w + r) + ' 0 H' + q(x1 - r) + ' A' + q(r) + ' ' + q(r) + ' ' + rot + ' 0 1 ' + q(x1) + ' ' + q(r) + ' V' + q(h - r) + ' A' + q(r) + ' ' + q(r) + ' ' + rot + ' 0 1 ' + q(x1 - r) + ' ' + q(h) + ' H' + q(x0 + r) + ' A' + q(r) + ' ' + q(r) + ' ' + rot + ' 0 1 ' + q(x0) + ' ' + q(h - r) + ' V' + q(r) + ' A' + q(r) + ' ' + q(r) + ' ' + rot + ' 0 1 ' + q(x0 + r) + ' 0 Z'; };
+const draw = (p) => { this.mp = p; const W = W0 || sh.offsetWidth, H = H0 || sh.offsetHeight; if (!W || !H) return; const bs = bs0;
+const w = bs + (W - bs) * p, h = bs + (H - bs) * p, r = Math.min(20, w / 2, h / 2), ex = Math.pow(2, 1.5);
+const v1 = "path('" + this.g2(rr(W, W - w, w, h, r, 0), ex) + "')"; sh.style.setProperty('clip-path', v1); sh.style.setProperty('-webkit-clip-path', v1);
+if (rgOn) { const G = G0, v2 = "path('" + this.g2(rr(W + 2 * G, W + 2 * G - (w + 2 * G), w + 2 * G, h + 2 * G, r + G, 0), ex) + "')"; rg.style.setProperty('clip-path', v2); rg.style.setProperty('-webkit-clip-path', v2); } };
+const step = (now) => { const t = Math.max(0, Math.min(1, (now - t0) / D)), p = from + (to - from) * (to ? 1 - Math.pow(1 - t, 4) : bz(t)); draw(p); this.mRaf = t < 1 ? requestAnimationFrame(step) : 0; if (t >= 1 && to) { am.classList.remove('is-morph'); requestAnimationFrame(() => requestAnimationFrame(() => { if (this.mTo === 1 && !this.mRaf) am.classList.remove('is-cover'); })); } };
+this.mRaf = requestAnimationFrame(step); };
+setTimeout(() => { this.mTo = -1; this.morph(); }, 0);
+if (!window.__boardNav) { window.__boardNav = true;
+/* single boards have no site router: send '#…' links to the board that holds that page, so every link always goes somewhere */
+document.addEventListener('click', (e) => {
+const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null; if (!a || a.closest('.app-pg')) return;
+const id = a.getAttribute('href').slice(1); if (!id || id === 'top' || id === 'pv-mosaic') return;
+const m = /^project-(\d+)$/.exec(id);
+if (m && a.closest('.pw') && document.querySelector('.pv-top')) return;
+if (!m && id !== 'all-projects' && id !== 'home' && id !== 'back' && document.getElementById(id)) return;
+const mob = window.innerWidth < 900;
+const file = m ? (mob ? 'Project' + m[1] + 'Mobile.dc.html' : (m[1] === '01' ? 'Project.dc.html' : 'Project' + m[1] + '.dc.html')) : (id === 'all-projects' || (id === 'back' && document.querySelector('.pv-top') && !document.querySelector('.ap-grid')) ? (mob ? 'ProjectsMobile.dc.html' : 'Projects.dc.html') : (mob ? 'AppMobile.dc.html' : 'App.dc.html'));
+e.preventDefault();
+const l = document.createElement('a'); l.href = file; l.style.display = 'none'; document.body.appendChild(l); l.click(); l.remove();
+}, true); }
+
+this.lastY = 0;
+this.onScr = (e) => { this.scE = e; if (this.scRaf) return; this.scRaf = requestAnimationFrame(() => { this.scRaf = 0; this.onScrNow(this.scE); }); };
+this.onScrNow = (e) => {
+const t = e && e.target && e.target !== document && e.target.scrollTop !== undefined ? e.target : null;
+const y = t ? t.scrollTop : (window.scrollY || document.documentElement.scrollTop || 0);
+const hero = document.querySelector('.pv-top, .pv-hero');
+const b = document.querySelector('.mn-b');
+const bt = b ? b.getBoundingClientRect().top : 24;
+const off = hero ? hero.getBoundingClientRect().bottom <= bt : true;
+/* over a project's opening photo the burger sits bare on the image; its icon colour follows the photo (data-menu set by the page) */
+/* bare only while the button still sits in the photo's notch (page at its top); once scrolled it gets its normal background, as on Home */
+const bare = !!(hero && !off && hero.classList.contains('pv-top') && hero.getBoundingClientRect().top > -4);
+const tone = bare && hero.dataset.menu === 'dark' ? 'dark' : 'light';
+if (off !== !!this.state.off || bare !== !!this.state.bare || tone !== this.state.tone) this.setState({ off, bare, tone });
+};
+this.onKey = (e) => { if (e.key === 'Escape' && this.state.open) this.setState({ open: false }); };
+
+window.addEventListener('keydown', this.onKey);
+window.addEventListener('scroll', this.onScr, { passive: true, capture: true });
+setTimeout(() => this.onScrNow(), 60);
+
+}
+componentDidUpdate() { if (this.morph) this.morph(); }
+componentWillUnmount() { cancelAnimationFrame(this.mRaf); window.removeEventListener('scroll', this.onScr, { capture: true }); window.removeEventListener('keydown', this.onKey); }
+fitHero() {
+const am = this.am || document.querySelector('.am');
+const hero = document.querySelector('.pv-top, .pv-hero');
+if (!am) return;
+if (hero && window.innerWidth < 900) { const r = hero.getBoundingClientRect(); const top = parseFloat(getComputedStyle(am).getPropertyValue('--m')) || 14; const need = Math.round(r.bottom - top); if (r.top < 60 && need > 552) { am.style.setProperty('--mh', need + 'px'); return; } }
+am.style.removeProperty('--mh');
+}
+renderVals() {
+const o = this.state.open;
+return {
+amRef: (el) => { this.am = el; },
+offCls: this.state.off ? 'is-off' : (this.state.bare ? 'is-bare tone-' + (this.state.tone || 'light') : ''),
+expanded: o ? 'true' : 'false',
+amCls: o ? 'is-open' : '', amHidden: o ? 'false' : 'true',
+toggle: () => { if (this.state.open && this.hoverT && performance.now() - this.hoverT < 350) return; const o = !this.state.open; if (!o) { this.noHover = true; this.closedAt = performance.now(); } if (o) this.fitHero(); this.hoverT = 0; this.setState({ open: o }); },
+hoverLeave: () => { this.noHover = false; },
+hoverIn: (e) => { if (!e || e.pointerType !== 'mouse' || window.innerWidth < 900 || this.state.open || this.noHover || (this.closedAt && performance.now() - this.closedAt < 900)) return; this.fitHero(); this.hoverT = performance.now(); this.setState({ open: true }); },
+hoverOut: (e) => { if (!e || e.pointerType !== 'mouse' || window.innerWidth < 900 || !this.state.open) return; this.hoverT = 0; this.setState({ open: false }); },
+close: () => { if (this.state.open) { this.noHover = true; this.closedAt = performance.now(); this.setState({ open: false }); } },
+items: [{ label: 'Home', href: '#home', n: '', nCls: 'is-none', cls: '' }].concat([['About', 'about'], ['What I do', 'services'], ['Projects', 'all-projects'], ['How I work', 'process'], ['Experience', 'experience'], ['Contact', 'contact']].map(([l, id], k) => ({ label: l, href: '#' + id, n: '0' + (k + 1), nCls: '', cls: '' }))),
+enP: this.state.lang === 'en' ? 'true' : 'false', plP: this.state.lang === 'pl' ? 'true' : 'false',
+setEn: () => { window.__msLang = 'en'; this.setState({ lang: 'en' }); },
+setPl: () => { window.__msLang = 'pl'; this.setState({ lang: 'pl' }); }
+};
+}
+}
+</script>
+</body>
+</html>
