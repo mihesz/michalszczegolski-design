@@ -26,6 +26,11 @@ html,body{margin:0;background:#F2F1EE}
 .ae-bar.app-pg,.ae-menu.app-pg{animation:none}
 /* no page cross-fade in this version: pages bring their own entrance (photos wiped in) */
 .app-ed .app-pg{animation:none}
+/* page changes: All projects stays unseen until its entrance has hidden its pieces (never a flash of the finished page); the home page shows the hero's dark ground while it loads (never a cream frame between a project and the dark hero) */
+.app-ed .ae-all .pw:not([data-ix]){visibility:hidden}
+.app-ed .ae-home{position:relative}
+.app-ed .ae-home::before{content:"";position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;background:#0c0c0c;pointer-events:none}
+.app-ed .ae-home > *{position:relative}
 /* top bar: plain text, stays on screen; white and see-through over the home hero, a solid light strip everywhere else */
 .ae-bar{position:sticky;top:0;z-index:20;height:0;color:#fff}
 .ae-bar-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center;padding:clamp(16px,1.2vw,22px) var(--px);position:relative;z-index:0;transition:color .2s ease}
@@ -106,8 +111,8 @@ html,body{margin:0;background:#F2F1EE}
 <div class="app app-ed {{ navCls }}" ref="{{ wrapRef }}" style="--accent: {{ acc }}">
 <header class="ae-bar app-pg"><div class="ae-bar-in ae-m"><a href="#home">Michał Szczególski</a><nav class="ae-nav" aria-label="Sections"><a href="#about" class="{{ cAbout }}">About</a><a href="#all-projects" class="{{ projCur }}">Projects</a><a href="#services" class="{{ cSvc }}">What I do</a><a href="#experience" class="{{ cExp }}">Experience</a><a href="#contact" class="{{ cCon }}">Contact</a></nav><span class="ae-loc ae-lang" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button> / <button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></span><button class="ae-bg" type="button" aria-label="{{ bgLabel }}" aria-expanded="{{ menuOn }}" onClick="{{ tog }}"><i></i><i></i></button></div></header>
 <div class="ae-menu app-pg {{ amCls }}" aria-hidden="{{ amHidden }}"><div class="ae-menu-in"><div class="ae-menu-top ae-m"><span>Menu</span></div><nav aria-label="Menu"><a href="#about" class="{{ cAbout }}"><i class="ae-m">(01)</i>About</a><a href="#all-projects" class="{{ projCur }}"><i class="ae-m">(02)</i>Projects</a><a href="#services" class="{{ cSvc }}"><i class="ae-m">(03)</i>What I do</a><a href="#experience" class="{{ cExp }}"><i class="ae-m">(04)</i>Experience</a><a href="#contact" class="{{ cCon }}"><i class="ae-m">(05)</i>Contact</a></nav><div class="ae-mfoot"><div class="ae-mlang ae-m" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button><button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></div><p class="ae-m">Open to freelance projects &amp; full-time roles</p></div></div></div>
-<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><div class="app-pg"><dc-import name="HomeEditorial" embedded="1" accent="{{ acc }}" hint-size="1920px,12000px"></dc-import></div></sc-if>
-<sc-if value="{{ isAll }}" hint-placeholder-val="{{ false }}"><div class="app-pg"><dc-import name="Projects" skin="ed" hint-size="1920px,2400px"></dc-import></div></sc-if>
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><div class="app-pg ae-home"><dc-import name="HomeEditorial" embedded="1" accent="{{ acc }}" hint-size="1920px,12000px"></dc-import></div></sc-if>
+<sc-if value="{{ isAll }}" hint-placeholder-val="{{ false }}"><div class="app-pg ae-all"><dc-import name="Projects" skin="ed" edth="{{ edth }}" edthm="{{ edthm }}" hint-size="1920px,2400px"></dc-import></div></sc-if>
 <sc-if value="{{ isProj }}" hint-placeholder-val="{{ false }}"><div class="app-pg"><dc-import name="Project" no="{{ no }}" back="{{ origin }}" baked="1" skin="ed" edc="{{ edc }}" edm="{{ edm }}" edcov="{{ edcov }}" hint-size="1920px,5200px"></dc-import></div></sc-if>
 
 
@@ -146,7 +151,11 @@ patch.startNo = o.startNo || '';
 if (!o.fromPop) { try { const h = page === 'project' ? '#project-' + (no || this.state.no) : (page === 'all' ? '#all-projects' : ''); const url = (location.pathname || '') + (location.search || '') + h; history.pushState({ dcApp: 1, page, no: no || this.state.no, origin: o.origin || this.state.origin }, '', url); this.depth = (this.depth || 0) + 1; } catch (_) {} }
 this.setState(patch, () => {
 if (o.restoreY) { setTimeout(() => this.setTop(o.restoreY), 30); } else this.toTop();
-if (then) { let n = 0; const find = () => { const el = this.wrap && this.wrap.querySelector('#' + then); if (el) { const sc = this.scroller(); const t = sc || document.documentElement; t.style.scrollBehavior = 'auto'; el.scrollIntoView({ behavior: 'auto', block: 'start' }); t.style.scrollBehavior = ''; } else if (n++ < 30) setTimeout(find, 60); }; setTimeout(find, 120); }
+if (then) { /* jumping to a section of the home page: the page stays hidden until it sits at that section and its photos on screen are loaded, so the hero never flashes on the way */
+const pg = () => this.wrap && this.wrap.querySelector('.ae-home'); const hide = pg(); if (hide) hide.style.visibility = 'hidden';
+const show = () => { const h = pg(); if (h) h.style.visibility = ''; };
+let n = 0; const find = () => { const el = this.wrap && this.wrap.querySelector('#' + then); if (el) { const sc = this.scroller(); const t = sc || document.documentElement; t.style.scrollBehavior = 'auto'; el.scrollIntoView({ behavior: 'auto', block: 'start' }); t.style.scrollBehavior = '';
+const vh = window.innerHeight || 900; const imgs = [...(pg() || document).querySelectorAll('img')].filter(im => { const r = im.getBoundingClientRect(); return r.bottom > -vh * 0.2 && r.top < vh * 1.2; }); imgs.forEach(im => { im.loading = 'eager'; }); let done = false; const fin = () => { if (!done) { done = true; requestAnimationFrame(show); } }; Promise.all(imgs.map(im => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}))).then(fin); setTimeout(fin, 1200); } else if (n++ < 40) setTimeout(find, 40); else show(); }; find(); }
 });
 }
 top() { const sc = this.scroller(); return sc ? sc.scrollTop : (window.scrollY || 0); }
@@ -256,7 +265,7 @@ acc: '#C5FF1F', /* accent: lime */
 bgLabel: s.menu ? 'Close menu' : 'Open menu',
 navCls: (s.menu ? 'm-open ' : '') + (s.past ? 'is-past ' : '') + (s.ov ? 'is-ov ' : '') + 'pg-' + s.page,
 /* framing tweaks from a project's preview board (empty on the website: the saved framing in the project data applies) */
-edc: this.props.edc || '', edm: this.props.edm || '', edcov: this.props.edcov || '',
+edth: this.props.edth || '', edthm: this.props.edthm || '', edc: this.props.edc || '', edm: this.props.edm || '', edcov: this.props.edcov || '',
 tog: () => this.setState({ menu: !this.state.menu }), menuOn: s.menu ? 'true' : 'false', setEn: () => this.setState({ lang: 'en' }), setPl: () => this.setState({ lang: 'pl' }), enCls: s.lang === 'en' ? 'is-on' : '', plCls: s.lang === 'pl' ? 'is-on' : '', enOn: s.lang === 'en' ? 'true' : 'false', plOn: s.lang === 'pl' ? 'true' : 'false',
 projCur: (s.page === 'all' || s.page === 'project' || (s.page === 'home' && s.cur === 'projects')) ? 'is-cur' : '',
 cAbout: s.page === 'home' && s.cur === 'about' ? 'is-cur' : '', cSvc: s.page === 'home' && s.cur === 'services' ? 'is-cur' : '', cExp: s.page === 'home' && s.cur === 'experience' ? 'is-cur' : '', cCon: s.page === 'home' && s.cur === 'contact' ? 'is-cur' : '',

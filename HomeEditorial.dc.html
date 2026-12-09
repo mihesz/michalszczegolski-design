@@ -275,6 +275,9 @@ html,body{margin:0;height:100%;background:#F2F1EE}
 .he-menu-in{height:100dvh}
 @media (max-width: 699px){.he-top{--wf:min(15.5vw,calc((100svh - 110px) / 7.6))}.he-row > .he-ph{max-height:calc(100svh - 300px)}}
 }
+/* hover on a project photo: same as the All projects tiles — the photo eases in inside its frame */
+.he-row a.he-ph img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+@media (hover: hover) and (pointer: fine) and (min-width: 900px){.he-row a.he-ph:hover img,.he-row a.he-ph:focus-visible img{transform:scale(1.035)}} /* not on phones */
 </style>
 </helmet>
 <div class="he {{ flowCls }} {{ inCls }}" ref="{{ scRef }}" style="--accent: {{ acc }}">
@@ -359,7 +362,7 @@ sc.querySelectorAll('[data-sk]').forEach((el) => { const t = el.getBoundingClien
 const rows = Array.prototype.slice.call(sc.querySelectorAll('[data-st]')); const end = sc.querySelector('[data-end]'); rows.forEach((el, i) => { const nx = rows[i + 1] || end; const t = nx ? nx.getBoundingClientRect().top - top : vh; el.style.setProperty('--q', cl(1 - t / vh).toFixed(3)); }); };
 this.onSc = () => { if (!this.raf) this.raf = requestAnimationFrame(run); };
 /* opening: starts when the portrait is really there (2.5 s at most) */
-{ const im = this.sc && this.sc.querySelector('.he-top .he-ph img'), t0 = Date.now(); this.inIv = setInterval(() => { if (!this.sc) { clearInterval(this.inIv); return; } if (!im || (im.complete && im.naturalWidth > 0) || Date.now() - t0 > 2500) { clearInterval(this.inIv); requestAnimationFrame(() => requestAnimationFrame(() => this.setState({ in: true }, () => setTimeout(run, 30)))); } }, 60); }
+{ const im = this.sc && this.sc.querySelector('.he-top .he-ph img'), t0 = Date.now(); const chk = () => { if (!this.sc) { clearInterval(this.inIv); return; } if (!im || (im.complete && im.naturalWidth > 0) || Date.now() - t0 > 2500) { clearInterval(this.inIv); const go = () => requestAnimationFrame(() => requestAnimationFrame(() => this.sc && this.setState({ in: true }, () => setTimeout(run, 30)))); /* decoded before the wipe, so it never uncovers an empty frame */ if (im && im.decode && im.naturalWidth) Promise.race([im.decode().catch(() => 0), new Promise((r) => setTimeout(r, 600))]).then(go); else go(); return true; } }; if (!chk()) this.inIv = setInterval(chk, 40); }
 /* blocks below: each one rises once when it scrolls into view; siblings of one row follow each other by 80 ms */
 { const sc = this.sc, sel = '.he-lab, .he-st, .he-st2, .he-st3, .he-fl, .he-list, .he-txt, .he-cl, .he-sv-r, .he-step, .he-ex-r, .he-av, .he-mail, .he-links, .he-pj-end > *'; const els = sc ? Array.prototype.slice.call(sc.querySelectorAll(sel)).filter((el) => !el.closest('.he-top')) : [];
 els.forEach((el) => { el.classList.add('rv'); const sib = Array.prototype.filter.call(el.parentNode.children, (c) => c.className === el.className.replace(' rv', '') || c.classList.contains('rv')); const k = Math.max(0, sib.indexOf(el)); if (k > 0 && /he-step|he-sv-r|he-ex-r/.test(el.className)) el.style.setProperty('--rd', Math.min(k, 4) * 80 + 'ms'); });
@@ -383,7 +386,7 @@ const P = [
 ['03', 'Walli', '’19', 'FIBARO', 'FIBARO Walli', 'e2c5d259bd6d3dd496a72110979c914e', 'e2c5d259bd6d3dd496a72110979c914e', '649808cf236bba2330d8b09c9a57631f', '', 'A finger pressing a Walli switch with a blue LED ring'],
 ['04', 'Home Center 3', '’19', 'FIBARO', 'FIBARO Home Center 3', '37f936baf44452dab22a0534a2de630c', '6d8582e9bef1dbead476e25c4fe74b10', '4f716ebea3c36fa39adf08fc23bac5d5', '', 'Home Center 3 on a shelf next to a vase'],
 ['01', 'Heat Controller', '’17', 'FIBARO', 'FIBARO The Heat Controller', 'a2a2a4e9bf2be1e8aa7fe5dbbdf86437', 'a1af8a6f6a019217b30ca5887cbd7fae', 'ffd44e35ae78125d96a8b3acf99904c9', 'object-position: 55% 50%', 'The thermostatic head next to the radiator valve'],
-['08', 'Intercom', '’15', 'FIBARO', 'FIBARO Intercom', '413d2442ce1066a04b070b4b69878e22', '36ed0834272ef1066a538f447fe19c8e', '6c192a5e90e505f02fc7ec3d65147de8', '', 'The Intercom held in a hand, its keypad lit blue']
+['08', 'Intercom', '’16', 'FIBARO', 'FIBARO Intercom', '413d2442ce1066a04b070b4b69878e22', '36ed0834272ef1066a538f447fe19c8e', '6c192a5e90e505f02fc7ec3d65147de8', '', 'The Intercom held in a hand, its keypad lit blue']
 ];
 const open = !!this.state.menu;
 const go = (e) => { if (e.defaultPrevented) return; if (this.state.menu) this.setState({ menu: false }); const id = (e.currentTarget.getAttribute('href') || '').slice(1); const sc = this.sc, el = sc && sc.querySelector('#' + id); if (!el) return; e.preventDefault(); const pg = this.pg ? this.pg() : sc; const y0 = pg ? pg.scrollTop : (window.scrollY || 0), t0 = pg ? pg.getBoundingClientRect().top : 0, w = sc.clientWidth; const to = el.getBoundingClientRect().top - t0 + y0 + (el.hasAttribute('data-sk') ? w * 0.12 : 0); (pg || window).scrollTo({ top: to, behavior: 'smooth' }); };

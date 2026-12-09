@@ -14,7 +14,7 @@
 <style>
 
 /* NO MOTION (clean slate): every animation and transition on the site is off */
-*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+html:not(:has(.app-ed)) *,html:not(:has(.app-ed)) *::before,html:not(:has(.app-ed)) *::after,:where(.app-ed .pw, .app-ed .pw *, .app-ed .mn, .app-ed .mn *, .app-ed .am, .app-ed .am *),:where(.app-ed .pw, .app-ed .pw *, .app-ed .mn, .app-ed .mn *, .app-ed .am, .app-ed .am *)::before,:where(.app-ed .pw, .app-ed .pw *, .app-ed .mn, .app-ed .mn *, .app-ed .am, .app-ed .am *)::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 /* scroll cue: the arrow keeps nudging down */
 @keyframes cueBob{0%,100%{translate:0 -2px}50%{translate:0 4px}}
 .nt-scroll svg,.pv-scroll svg{animation:cueBob 1.6s cubic-bezier(.45,0,.55,1) infinite !important}
@@ -279,13 +279,106 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 /* entrance: thumbnails are wiped in from their lower edge (instead of the old rounded aperture) */
 /* the heading comes first (it rises at about 1.4 s), then each row of thumbnails is wiped in as one — no stagger inside a row, so tiles never look like they change size against each other */
 .pw.sk-ed.sk-ed .ap-card{--dl:0s !important}
-.pw.sk-ed.sk-ed .ap-card.is-in .ph{animation:edWipe .9s cubic-bezier(.16,1,.3,1) 1.3s both !important}
+.pw.sk-ed.sk-ed .ap-card.is-in .ph{animation:edWipe .9s cubic-bezier(.16,1,.3,1) .4s both !important}
 .pw.sk-ed.sk-ed[data-seen] .ap-card.is-in .ph{animation-delay:0s !important}
 @container (max-width: 899px){.pw.sk-ed.sk-ed .ap-title{font-size:9.5cqw !important}.pw.sk-ed.sk-ed .ap-sub{font-size:4.6cqw}} /* phone: same sizes as a project page's title and lead */
+/* ALL PROJECTS — editorial bento: edge to edge, thin seams in the page colour, tiles of one 16:10 shape in three sizes, the name on the photo */
+.ap-cap .cl{display:none}
+.pw.sk-ed.sk-ed .ap-grid.ap-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px !important;padding:clamp(24px,2.2cqw,40px) 0 0 !important;grid-auto-flow:dense}
+.pw.sk-ed.sk-ed .ap-card.ap-card{position:relative;display:block;overflow:hidden;gap:0 !important;min-width:0}
+.pw.sk-ed.sk-ed .ap-card .ph.ph.ph{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;scale:1 !important;border-radius:0}
+.pw.sk-ed.sk-ed .ap-card:not(.is-in) .ph.ph.ph{-webkit-clip-path:inset(100% 0 0 0);clip-path:inset(100% 0 0 0)} /* a tile is never shown whole before its wipe */
+.pw.sk-ed.sk-ed .ap-card .ph img{transition:transform .9s cubic-bezier(.2,.8,.2,1) !important}
+@media (hover: hover) and (pointer: fine){.pw.sk-ed.sk-ed .ap-card:hover .ph img,.pw.sk-ed.sk-ed .ap-card:focus-visible .ph img{transform:scale(1.035) !important}}
+.pw.sk-ed.sk-ed .ap-card .ph::before{content:"";position:absolute;left:0;right:0;bottom:0;height:min(55%,190px);z-index:1;pointer-events:none;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.28) 45%,rgba(0,0,0,.62))}
+.pw.sk-ed.sk-ed .ap-card .rnd{display:none !important}
+.pw.sk-ed.sk-ed .ap-card .ap-cap.ap-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;flex-direction:row;justify-content:space-between;align-items:flex-end;gap:16px;padding:0 clamp(16px,1.4cqw,26px) clamp(14px,1.2cqw,22px) !important;color:#fff;opacity:1;pointer-events:none}
+.pw.sk-ed.sk-ed .ap-card .ap-cap .nm{color:#fff;font-size:clamp(17px,1.3cqw,24px);line-height:1.15;letter-spacing:-.015em;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+.pw.sk-ed.sk-ed .ap-card .ap-cap .meta{color:rgba(255,255,255,.82);white-space:nowrap;text-shadow:0 1px 8px rgba(0,0,0,.4)}
+.pw.sk-ed.sk-ed .ap-cap .cl{display:inline}
+.pw.sk-ed.sk-ed .ap-card .ap-cap{-webkit-clip-path:inset(0 0 100% 0);clip-path:inset(0 0 100% 0)}
+.pw.sk-ed.sk-ed .ap-card.is-in .ap-cap{animation:edCapIn .8s cubic-bezier(.16,1,.3,1) 1s both !important}
+.pw.sk-ed.sk-ed[data-seen] .ap-card.is-in .ap-cap{animation-delay:.55s !important}
+@keyframes edCapIn{from{-webkit-clip-path:inset(0 0 100% 0);clip-path:inset(0 0 100% 0);translate:0 60%}to{-webkit-clip-path:inset(-40% -40% -40% -40%);clip-path:inset(-40% -40% -40% -40%);translate:0 0}}
+@media (prefers-reduced-motion: reduce){.pw.sk-ed.sk-ed .ap-card .ap-cap{animation:none !important;-webkit-clip-path:none;clip-path:none}}
+/* phone: one wide tile, then two side by side; a last tile on its own takes the full width */
+@container (max-width: 899px){.pw.sk-ed.sk-ed .ap-grid.ap-grid{grid-template-columns:1fr 1fr;grid-auto-rows:auto;gap:6px !important}
+.pw.sk-ed.sk-ed .ap-card.ap-card{grid-column:auto !important;grid-row:auto !important;aspect-ratio:1.6 / 1 !important} /* same 16:10 as the photos: the product is never cut */
+.pw.sk-ed.sk-ed .ap-card.ap-card:nth-child(3n+1),.pw.sk-ed.sk-ed .ap-card.ap-card:nth-child(3n+2):last-child{grid-column:span 2 !important;aspect-ratio:1.6 / 1 !important}
+.pw.sk-ed.sk-ed .ap-card .ap-cap.ap-cap{flex-direction:row;justify-content:space-between;align-items:center;gap:10px;padding:0 12px 11px !important} /* as on desktop: name left, year right */
+.pw.sk-ed.sk-ed .ap-card .ap-cap .nm{font-size:11px;line-height:1.1}
+.pw.sk-ed.sk-ed .ap-card .ap-cap .nm,.pw.sk-ed.sk-ed .ap-card .ap-cap .meta{text-box:trim-both cap alphabetic} /* name and year centred on the same middle line (cap height to baseline) */
+/* small tiles: the name on the photo like the big ones, smaller and lower, over a short dark fade */
+.pw.sk-ed.sk-ed .ap-card.ap-card:not(:nth-child(3n+1)):not(:nth-child(3n+2):last-child) .ap-cap.ap-cap{padding:0 10px 8px !important}
+.pw.sk-ed.sk-ed .ap-card.ap-card:not(:nth-child(3n+1)):not(:nth-child(3n+2):last-child) .ph::before{height:45%}
+.pw.sk-ed.sk-ed .ap-card .ap-cap .meta{display:block;font-size:10px;line-height:1;flex:none;padding-bottom:0}.pw.sk-ed.sk-ed .ap-card .ap-cap .cl{display:none} /* the year only, no category */
+.pw.sk-ed.sk-ed .ap-card.ap-card:nth-child(3n+1) .ap-cap .nm{font-size:14px}}
+.pw.sk-ed.sk-ed .ap-card .ph.ph.ph[style*="--phc"]{background:var(--phc) !important} /* the photo's corner colour as a plain colour: a 40000% background is not drawn reliably once the tile is composited (hover) */
+.pw.sk-ed.sk-ed .ap-card .ph.ph.ph[style*="--phb"]{background:var(--phb) 1% 1% / 40000% 40000% no-repeat !important} /* a photo framed smaller than its tile: the tile takes the photo's own corner colour */
+.pw.sk-ed.sk-ed .ap-card .ph img[style*="--to"]{object-position:50% 50%;transform-origin:var(--to);translate:var(--tt,0 0);scale:var(--tz,1)} /* tile framing, desktop */
+@container (max-width: 899px){.pw.sk-ed.sk-ed .ap-card .ph img[style*="--to"]{translate:var(--mt,var(--tt,0 0));scale:var(--mz,var(--tz,1))}} /* tile framing, phone */
+.pw.ap-pg.sk-ed .ap-ixp .ph img{transform-origin:var(--ixo,50% 50%);scale:var(--ixz,1);translate:var(--ixt,0 0)} /* product centred automatically (rd/center.py): zoomed around the product just enough that the photo still fills the frame, never a revealed edge or a vignette */
+/* no headline or lead on this page (phone included): the menu and the label name it; the h1 stays for screen readers */
+.pw.sk-ed.sk-ed .ap-head.ap-head{position:absolute;width:1px;height:1px;overflow:hidden;-webkit-clip-path:inset(50%);clip-path:inset(50%);padding:0}
+@media (max-width: 1099px){.pw.sk-ed.sk-ed .ap-bar.ap-bar{margin-top:calc(var(--barh,56px) + 8px);border-top:0}}
+/* scoped to this page (.ap-pg): these styles stay loaded when a project page opens, and must not lay that page out as a grid */
+/* wide screens — the home page's grid: the navigation sits in the label column on the left (cols 1–2), the title (indented like the home headlines) and the gallery take cols 3–12 */
+.ap-side{display:contents}
+.ap-lab,.ap-back2.ap-back2,.ap-tx{display:none}
+@media (min-width: 1100px){ /* a media query: .pw is itself the container, so a container query cannot restyle it */
+.pw.ap-pg.sk-ed{--gx:clamp(14px,1.6cqw,32px);--px2:clamp(20px,2.2cqw,44px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gx);padding:0 var(--px2);align-items:start}
+.pw.ap-pg.sk-ed > .tb,.pw.ap-pg.sk-ed > .ft{grid-column:1 / -1;margin-left:calc(-1 * var(--px2));margin-right:calc(-1 * var(--px2))}
+.pw.ap-pg.sk-ed .ap-side{display:block;grid-column:1 / 3;grid-row:2;align-self:stretch;padding-right:clamp(20px,2.2cqw,44px)} /* air between the navigation and the gallery / list */
+.pw.ap-pg.sk-ed .ap-side .ap-bar.ap-bar{position:sticky;top:calc(var(--barh,56px) + clamp(40px,3.4vw,64px));display:flex;flex-direction:column;align-items:stretch;gap:22px;margin:0;padding:0;border:0}
+ /* no headline on wide screens: the label in the left column names the page (the h1 stays for screen readers) */
+.pw.ap-pg.sk-ed .ap-side{padding-top:calc(var(--barh,56px) + clamp(40px,3.4vw,64px))}
+.pw.ap-pg.sk-ed .ap-title.ap-title{font-size:clamp(30px,5cqw,100px) !important;line-height:1.02;font-size:clamp(30px,4.2cqw,84px) !important;line-height:1.03;letter-spacing:-.03em !important;text-indent:17%;display:block;margin:-.1em 0 0 0 !important;max-width:none} /* the home page's statement headline: several lines, the first one indented, two tones */
+.pw.ap-pg.sk-ed .ap-title .ap-tx{display:inline;color:#a3a19c}
+.pw.ap-pg.sk-ed .ap-title .chip{display:none}
+.pw.ap-pg.sk-ed .ap-head .ap-sub{display:none}
+.pw.ap-pg.sk-ed .ap-title .chip{text-indent:0;vertical-align:super;font-size:.18em;margin-left:.3em}
+.pw.ap-pg.sk-ed .ap-head .ap-sub{margin:clamp(16px,1.6cqw,28px) 0 0 0;max-width:34em}
+.pw.ap-pg.sk-ed .ap-head .ap-back{display:none}
+.pw.ap-pg.sk-ed.sk-ed > .ap-grid.ap-grid,.pw.ap-pg.sk-ed.sk-ed > .ap-list.ap-list{grid-column:3 / 13;grid-row:2;margin:0 !important;padding:calc(var(--barh,56px) + clamp(40px,3.4vw,64px)) 0 0 !important} /* its top edge level with the label on the left */
+.pw.ap-pg.sk-ed .ap-lab{display:flex;gap:.9em;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#121212;margin:0 0 6px}
+.pw.ap-pg.sk-ed .ap-lab i{font-style:normal;color:#8b8984}
+.pw.ap-pg.sk-ed .ap-side .ap-back2.ap-back2{display:inline-flex;align-self:flex-start}
+.pw.ap-pg.sk-ed .ap-side .ap-filters{display:flex;flex-direction:column;gap:0;border-top:1px solid #d6d4cf}
+.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f{display:flex;justify-content:space-between;align-items:center;width:100%;padding:12px 0 !important;border:0 !important;border-bottom:1px solid #d6d4cf !important;background:transparent !important;color:#8b8984 !important;text-align:left;border-radius:0;transition:padding .3s cubic-bezier(.2,.8,.2,1),color .2s !important}
+.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f[aria-pressed="true"]{color:#121212 !important;box-shadow:inset 2px 0 0 #121212;padding-left:12px !important}
+@media (hover: hover) and (pointer: fine){.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f:hover{color:#121212 !important}}
+.pw.ap-pg.sk-ed .ap-side .ap-f .c{opacity:1;color:inherit}
+.pw.ap-pg.sk-ed .ap-side .ap-sw{align-self:flex-start}
+}
+/* LIST — an index: number, name, client, year; the photo of the row under the cursor stands beside the list (the first project when none is pointed at) */
+.ap-ixp,.ix-n{display:none}
+@media (min-width: 1100px){
+.pw.ap-pg.sk-ed .ap-list.ap-list{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,38%);column-gap:clamp(24px,2.2cqw,44px);align-items:start}
+.pw.ap-pg.sk-ed .ap-list > *{grid-column:1}
+.pw.ap-pg.sk-ed .ap-list .ap-lh,.pw.ap-pg.sk-ed .ap-list .ap-pop,.pw.ap-pg.sk-ed .ap-row .v,.pw.ap-pg.sk-ed .ap-row .rnd,.pw.ap-pg.sk-ed .ap-row .sub{display:none !important}
+.pw.ap-pg.sk-ed .ap-row.ap-row{grid-template-columns:34px minmax(0,1fr) 120px 48px;gap:14px;align-items:baseline;padding:clamp(11px,.9cqw,16px) 0;border-bottom:1px solid #d6d4cf;opacity:1 !important;transition:none}
+.pw.ap-pg.sk-ed .ap-row:first-of-type{border-top:1px solid #d6d4cf}
+.pw.ap-pg.sk-ed .ap-row .ix-n{display:block;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;color:#8b8984}
+.pw.ap-pg.sk-ed .ap-row .nm{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;text-transform:none;font-size:clamp(20px,1.65cqw,32px);letter-spacing:-.02em;line-height:1.1;color:#121212;transform:none !important;transition:padding .35s cubic-bezier(.2,.8,.2,1),color .2s}
+.pw.ap-pg.sk-ed .ap-row .v:nth-of-type(3){display:block !important;font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#121212}
+.pw.ap-pg.sk-ed .ap-row .yr{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;color:#8b8984;text-align:right}
+.pw.ap-pg.sk-ed .ap-row:not(.is-hl) .nm{color:#8d8b86} /* names rest in grey (still 3:1 on the page colour); the one under the cursor turns black */
+.pw.ap-pg.sk-ed .ap-row.is-hl .nm{padding-left:14px;box-shadow:inset 2px 0 0 var(--accent,#C5FF1F)}
+.pw.ap-pg.sk-ed .ap-ixp{display:block;grid-column:2;grid-row:1 / span 60;position:sticky;top:calc(var(--barh,56px) + clamp(40px,3.4vw,64px));-webkit-clip-path:inset(0 0 100% 0);clip-path:inset(0 0 100% 0);transition:clip-path .55s cubic-bezier(.16,1,.3,1),-webkit-clip-path .55s cubic-bezier(.16,1,.3,1)}
+.pw.ap-pg.sk-ed .ap-list.is-hov .ap-ixp{-webkit-clip-path:inset(0 0 -40px 0);clip-path:inset(0 0 -40px 0)} /* the photo is off until a row is pointed at, then wipes in from the top; moving between rows only swaps it */
+.pw.ap-pg.sk-ed .ap-ixp .ph{position:relative;aspect-ratio:1.6 / 1;overflow:hidden;background:#e9e8e4}
+.pw.ap-pg.sk-ed .ap-ixp .ph.ph[style*="--ixc"]{background:var(--ixc) !important} /* framed smaller than the frame: the photo's own corner colour, so every preview has the same size */
+.pw.ap-pg.sk-ed .ap-ixp .ph img{position:absolute;left:var(--ixl,0);top:var(--ixy,0);right:auto;bottom:auto;width:var(--ixw,100%);height:var(--ixh,100%);max-width:none;object-fit:cover;object-position:50% 50%} /* every photo as shot (moved only where its product sits off-centre on a plain dark ground, which then continues in the photo's own corner colour), centred, same size — not the gallery tiles' tuned framing */
+.pw.ap-pg.sk-ed .ap-ixc{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:12px}
+.pw.ap-pg.sk-ed .ap-ixp .ap-ixc b{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;font-size:17px;letter-spacing:-.01em;text-transform:none;color:#121212}
+.pw.ap-pg.sk-ed .ap-ixc span{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:#8b8984;white-space:nowrap}
+}
+/* phones: no hover zoom on photos */
+@media (max-width: 899px){.pw.sk-ed.sk-ed .ap-card .ph img,.pw.sk-ed.sk-ed .ap-card:hover .ph img{transform:none !important}}
 /*END-SKIN-ED*/
 </style>
 </helmet>
-<div class="pw {{ skCls }} {{ waitCls }}" ref="{{ wrapRef }}">
+<div class="pw ap-pg {{ skCls }} {{ waitCls }}" ref="{{ wrapRef }}">
 <header class="tb">
 <a class="tb-name glass" href="#home"><span>Michał Szczególski</span></a>
 <span class="tb-sp" aria-hidden="true"></span>
@@ -294,12 +387,14 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 <section class="ap-head">
 <div>
 <a class="btn ap-back" href="#home"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 3L5 8l5 5"></path></svg>Back to home</a>
-<h1 class="h-big ap-title">All projects<span class="chip">{{ count }}</span></h1>
+<h1 class="h-big ap-title"><span class="ap-t1">All projects</span><span class="chip">{{ count }}</span><span class="ap-tx"> — industrial design, 3D &amp; AI visualization and the digital side of physical products.</span></h1>
 <p class="ap-sub">Industrial design, 3D &amp; AI visualization and the digital side of physical products — client work, studio work and my own.</p>
 </div>
 </section>
 
+<div class="ap-side">
 <div class="ap-bar">
+<p class="ap-lab"><i>(02)</i>Projects</p><a class="btn ap-back ap-back2" href="#home"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M10 3L5 8l5 5"></path></svg>Back to home</a>
 <div class="ap-filters" role="group" aria-label="Filter by discipline">
 <sc-for list="{{ filters }}" as="f" hint-placeholder-count="4">
 <button class="tag ap-f" type="button" aria-pressed="{{ f.on }}" onClick="{{ f.pick }}">{{ f.label }}<span class="c">{{ f.count }}</span></button>
@@ -310,18 +405,19 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 <button type="button" aria-pressed="{{ isList }}" onClick="{{ toList }}"><svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 4h12M2 8h12M2 12h12"></path></svg>List</button>
 </div>
 </div>
+</div>
 
 <sc-if value="{{ isGrid }}" hint-placeholder-val="{{ true }}">
 <div class="ap-grid">
 <sc-for list="{{ items }}" as="p" hint-placeholder-count="6">
-<a class="ap-card" href="#project-{{ p.no }}">
+<a class="ap-card" href="#project-{{ p.no }}" style="{{ p.gs }}">
 <div class="ph" style="{{ p.phs }}">
 <sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}"><img src="{{ p.img }}" alt="{{ p.alt }}" loading="lazy" decoding="async" style="{{ p.ts }}"></sc-if>
 <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><span class="ph-l" style="top: auto; bottom: 22px">[IMAGE]</span></sc-if>
 
 <span class="rnd"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12L12 4M6 4h6v6"></path></svg></span>
 </div>
-<div class="ap-cap"><span class="nm">{{ p.name }}</span><span class="meta">{{ p.year }}</span></div>
+<div class="ap-cap"><span class="nm">{{ p.name }}</span><span class="meta"><span class="cl">{{ p.client }} · </span>{{ p.year }}</span></div>
 </a>
 </sc-for>
 </div>
@@ -332,6 +428,7 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 <div class="ap-lh meta"><span>Project</span><span>Client</span><span>Discipline</span><span>Team</span><span style="text-align: right">Year</span><span></span></div>
 <sc-for list="{{ items }}" as="p" hint-placeholder-count="6">
 <a class="ap-row {{ p.onClass }}" href="#project-{{ p.no }}" onPointerEnter="{{ p.enter }}">
+<span class="ix-n">{{ p.n }}</span>
 
 <span class="nm">{{ p.name }}</span>
 <span class="v">{{ p.client }}</span>
@@ -342,6 +439,7 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 <span class="meta sub">{{ p.client }} · {{ p.typeLine }}</span>
 </a>
 </sc-for>
+<div class="ap-ixp" aria-hidden="true"><div class="ph" style="{{ ix.ixst }}"><sc-if value="{{ ix.img }}" hint-placeholder-val="{{ false }}"><img src="{{ ix.img }}" alt="" decoding="async"></sc-if></div><div class="ap-ixc"><b>{{ ix.name }}</b><span>{{ ix.client }} · {{ ix.year }}</span></div></div>
 <div class="ap-pop {{ popClass }}" ref="{{ popRef }}" style="{{ popStyle }}" aria-hidden="true">
 <div class="ph">
 <sc-if value="{{ pop.img }}" hint-placeholder-val="{{ false }}"><img src="{{ pop.img }}" alt="" decoding="async"></sc-if>
@@ -364,20 +462,20 @@ const mem = (typeof window !== 'undefined' && window.__apState) || {};
 this.state = { view: mem.view || null, filter: mem.filter || 'all', hov: -1, ixw: true };
 this.tx = 0; this.ty = 0; this.x = 0; this.y = 0; this.raf = 0;
 this.data = [
-{ no: '01', tpos: '95% 90%', tz: 1.15, name: 'FIBARO The Heat Controller', short: 'FIBARO', client: 'FIBARO', type: 'industrial', typeLine: 'Industrial design', team: 'FIBARO Design Team', year: '2017', img: 'assets/a2a2a4e9bf2be1e8aa7fe5dbbdf86437.jpg', alt: 'The thermostatic head next to the radiator valve it mounts on' },
+{ no: '01', gms: '0.650 0.569 -0.1050 -0.1300 1.310', ar: 1.6, cbg: 'rgb(1,1,1)', gxs: '0.650 0.569 -0.0650 -0.1000 1.180', tpos: '95% 100%', tz: 1.08, name: 'FIBARO The Heat Controller', short: 'FIBARO', client: 'FIBARO', type: 'industrial', typeLine: 'Industrial design', team: 'FIBARO Design Team', year: '2017', img: 'assets/a2a2a4e9bf2be1e8aa7fe5dbbdf86437.jpg', alt: 'The thermostatic head next to the radiator valve it mounts on' },
 { no: '02', hidden: true, name: 'Tytan Professional REVO 360°', short: 'Tytan REVO', client: 'Tytan Professional', type: 'industrial', typeLine: 'Industrial design', team: '[TEAM]', year: '2023' },
-{ no: '03', tpos: '50% 50%', tz: 1, name: 'FIBARO Walli', short: 'Walli', client: 'FIBARO', type: 'industrial', typeLine: 'Industrial design', team: 'FIBARO Design Team', year: '2019', img: 'assets/e2c5d259bd6d3dd496a72110979c914e.webp', alt: 'A finger pressing a Walli switch with a blue LED ring' },
-{ no: '04', tpos: '50% 64%', tz: 1, name: 'FIBARO Home Center 3', short: 'Home Center 3', client: 'FIBARO', type: 'industrial', typeLine: 'Industrial design', team: 'FIBARO Design Team', year: '2019', img: 'assets/37f936baf44452dab22a0534a2de630c.webp', alt: 'Home Center 3 on a shelf next to a vase' },
-{ no: '05', tpos: '50% 50%', tz: 1, name: 'Greencell GC PowerBoost', short: 'PowerBoost', client: 'Greencell', type: 'industrial', typeLine: 'Industrial design', team: 'Greencell R&D Team', year: '2020', img: 'assets/5319ef18c4388730663c14ff8dad67f4.webp', alt: 'The GC PowerBoost jump starter on black' },
-{ no: '06', tpos: '50% 50%', tz: 1, name: 'FIBARO KeyFob', short: 'KeyFob', client: 'FIBARO', type: 'industrial', typeLine: 'Industrial design', team: 'FIBARO Design Team', year: '2014', img: 'assets/7714bb71ea646b12587d4ce505af8827.jpg', alt: 'The KeyFob resting in an open hand, its light glowing green' },
-{ no: '07', tpos: '45% 45%', tz: 1, name: 'FIBARO The Button', short: 'The Button', client: 'FIBARO', type: 'industrial', typeLine: 'Industrial design', team: 'FIBARO Design Team', year: '2016', img: 'assets/556623ef60aa3b4ecc14a776e6bd10b9.webp', alt: 'The Button in seven colours on a concrete block' },
-{ no: '08', tpos: '50% 50%', tz: 1, name: 'FIBARO Intercom', short: 'Intercom', client: 'FIBARO', type: 'industrial', typeLine: 'Industrial design', team: 'FIBARO Design Team', year: '2015', img: 'assets/413d2442ce1066a04b070b4b69878e22.jpg', alt: 'The Intercom held in a hand, its keypad lit blue' },
-{ no: '09', tpos: '50% 50%', tz: 1, name: 'FIBARO Swipe', short: 'Swipe', client: 'FIBARO', type: 'industrial', typeLine: 'Industrial design', team: 'FIBARO Design Team', year: '2015', img: 'assets/d28719cc917e5f8b35803fba38a34108.jpg', alt: 'Two Swipe frames, front and back, on a concrete floor' },
-{ no: '10', tpos: '50% 50%', tz: 1, name: 'Kontakt.io Smart Badge', short: 'Smart Badge', client: 'Kontakt.io', type: 'industrial', typeLine: 'Industrial design', team: 'Freelance', year: '2020', img: 'assets/9376322fb016abef6472a726be8fb46e.jpg', alt: 'Holding the Kontakt.io Smart Badge on its green lanyard' },
-{ no: '11', tpos: '50% 50%', tz: 1, name: 'Greencell PowerPlay Ultra', short: 'PowerPlay Ultra', client: 'Greencell', type: 'industrial', typeLine: 'Industrial design', team: 'Greencell R&D Team', year: '2020', img: 'assets/34df4084e1f5af7a2b665abc40fde390.webp', alt: 'The PowerPlay Ultra power bank on black' }, { no: '12', tpos: '50% 50%', tz: 1, name: 'PacePal', short: 'PacePal', client: 'Concept', type: 'industrial', also: ['viz'], typeLine: 'Industrial design', team: 'Freelance', year: '2021', img: 'assets/6985e242642ed59f682ac792a8c9fb87.webp', alt: 'Running on the PacePal treadmill in a bright bedroom' }, { no: '13', tpos: '50% 50%', tz: 1, name: 'Greencell GC VitalCharger', short: 'VitalCharger', client: 'Greencell', type: 'industrial', typeLine: 'Industrial design', team: 'Greencell R&D Team', year: '2020', img: 'assets/f9f761cdfb30aded4b0c49b32ec7c6b0.webp', alt: 'The VitalCharger with four Greencell batteries on black' }, { no: '14', tpos: '50% 50%', tz: 1, name: 'Waxoff', short: 'Waxoff', client: 'Concept', type: 'industrial', also: ['viz'], typeLine: 'Industrial design', team: 'Freelance', year: '2020', img: 'assets/8d3e50204948072d93c13703407181c6.jpg', alt: 'Holding the white Waxoff to the ear' }, { no: '15', tpos: '50% 50%', tz: 1, name: 'Flexo', short: 'Flexo', client: 'Concept', type: 'industrial', typeLine: 'Industrial design', team: 'Freelance', year: '2019', img: 'assets/df9a068928e5ac53354dac7e269076a9.jpg', alt: 'Holding the white Flexo, three modules joined' }, { no: '16', tpos: '39% 41%', tz: 1.45, name: 'IQOS Premium', short: 'IQOS Premium', client: 'Concept', type: 'industrial', also: ['viz'], typeLine: 'Industrial design, 3D & AI visualization', team: 'Freelance', year: '2021', img: 'assets/ed1f3f80d436c3250f662252ef7aade0.webp', alt: 'A hand holding the black IQOS Premium concept' }
+{ no: '03', gms: '0.516 0.428 -0.0050 -0.0250 1.040', ar: 1.0, cbg: 'rgb(9,9,9)', gxs: '0.516 0.428 0.0000 -0.0100 1.030', tpos: '64% 50%', tz: 1.14, name: 'FIBARO Walli', short: 'Walli', client: 'FIBARO', type: 'industrial', typeLine: 'Industrial design', team: 'FIBARO Design Team', year: '2019', img: 'assets/e2c5d259bd6d3dd496a72110979c914e.webp', alt: 'A finger pressing a Walli switch with a blue LED ring' },
+{ no: '04', gms: '0.678 0.444 0.0000 -0.3000 1.000', ar: 1.0, cbg: 'rgb(31,22,11)', gxs: '0.678 0.444 0.0050 -0.3000 1.000', tpos: '50% 100%', tz: 1, name: 'FIBARO Home Center 3', short: 'Home Center 3', client: 'FIBARO', type: 'industrial', typeLine: 'Industrial design', team: 'FIBARO Design Team', year: '2019', img: 'assets/37f936baf44452dab22a0534a2de630c.webp', alt: 'Home Center 3 on a shelf next to a vase' },
+{ no: '05', gms: '0.504 0.476 -0.0040 -0.0460 1.090', ar: 1.4504, cbg: 'rgb(2,2,2)', gxs: '0.504 0.476 -0.0050 -0.0400 1.090', tpos: '50% 100%', tz: 1.1, name: 'Greencell GC PowerBoost', short: 'PowerBoost', client: 'Greencell', type: 'industrial', typeLine: 'Industrial design', team: 'Greencell R&D Team', year: '2020', img: 'assets/5319ef18c4388730663c14ff8dad67f4.webp', alt: 'The GC PowerBoost jump starter on black' },
+{ no: '06', gms: '0.383 0.435 0.0000 -0.0550 1.250', ar: 1.6, cbg: 'rgb(12,12,10)', gxs: '0.383 0.435 -0.0200 -0.0050 1.290', tpos: '50% 50%', tz: 1, name: 'FIBARO KeyFob', short: 'KeyFob', client: 'FIBARO', type: 'industrial', typeLine: 'Industrial design', team: 'FIBARO Design Team', year: '2014', img: 'assets/7714bb71ea646b12587d4ce505af8827.jpg', alt: 'The KeyFob resting in an open hand, its light glowing green' },
+{ no: '07', gms: '0.430 0.583 0.0210 -0.0460 1.110', ar: 1.7778, cbg: 'rgb(19,19,19)', gxs: '0.430 0.583 0.0210 -0.0460 1.110', tpos: '45% 45%', tz: 1, name: 'FIBARO The Button', short: 'The Button', client: 'FIBARO', type: 'industrial', typeLine: 'Industrial design', team: 'FIBARO Design Team', year: '2015', img: 'assets/556623ef60aa3b4ecc14a776e6bd10b9.webp', alt: 'The Button in seven colours on a concrete block' },
+{ no: '08', gms: '0.669 0.564 -0.0200 -0.0700 1.070', ar: 1.6, cbg: 'rgb(5,5,5)', gxs: '0.669 0.564 0.0150 -0.0050 1.180', tpos: '50% 50%', tz: 1, name: 'FIBARO Intercom', short: 'Intercom', client: 'FIBARO', type: 'industrial', typeLine: 'Industrial design', team: 'FIBARO Design Team', year: '2016', img: 'assets/413d2442ce1066a04b070b4b69878e22.jpg', alt: 'The Intercom held in a hand, its keypad lit blue' },
+{ no: '09', gms: '0.590 0.696 0.0200 0.0000 1.070', ar: 1.6, cbg: 'rgb(12,12,14)', gxs: '0.590 0.696 0.0250 0.0150 1.080', tpos: '50% 50%', tz: 1, name: 'FIBARO Swipe', short: 'Swipe', client: 'FIBARO', type: 'industrial', typeLine: 'Industrial design', team: 'FIBARO Design Team', year: '2014', img: 'assets/d28719cc917e5f8b35803fba38a34108.jpg', alt: 'Two Swipe frames, front and back, on a concrete floor' },
+{ no: '10', gms: '0.630 0.358 0.0850 -0.1150 1.190', ar: 1.6, cbg: 'rgb(9,9,9)', gxs: '0.630 0.358 0.0300 -0.0500 1.110', tpos: '50% 50%', tz: 1, name: 'Kontakt.io Smart Badge', short: 'Smart Badge', client: 'Kontakt.io', type: 'industrial', typeLine: 'Industrial design', team: 'Freelance', year: '2020', img: 'assets/9376322fb016abef6472a726be8fb46e.jpg', alt: 'Holding the Kontakt.io Smart Badge on its green lanyard' },
+{ no: '11', gms: '0.519 0.498 -0.0140 -0.0510 0.970', ar: 1.3333, cbg: 'rgb(0,0,0)', gxs: '0.519 0.498 -0.0050 -0.0510 1.000', tpos: '50% 80%', tz: 1, name: 'Greencell PowerPlay Ultra', short: 'PowerPlay Ultra', client: 'Greencell', type: 'industrial', typeLine: 'Industrial design', team: 'Greencell R&D Team', year: '2020', img: 'assets/34df4084e1f5af7a2b665abc40fde390.webp', alt: 'The PowerPlay Ultra power bank on black' }, { no: '12', gms: '0.368 0.625 0.0000 0.0000 1.000', ar: 1.6, cbg: 'rgb(200,198,196)', gxs: '0.368 0.625 0.0000 0.0000 1.000', tpos: '50% 50%', tz: 1, name: 'PacePal', short: 'PacePal', client: 'Concept', type: 'industrial', also: ['viz'], typeLine: 'Industrial design', team: 'Freelance', year: '2021', img: 'assets/6985e242642ed59f682ac792a8c9fb87.webp', alt: 'Running on the PacePal treadmill in a bright bedroom' }, { no: '13', gms: '0.499 0.481 0.0010 -0.0100 1.020', ar: 1.6, cbg: 'rgb(0,0,0)', gxs: '0.499 0.481 0.0010 -0.0460 0.930', tpos: '50% 0%', tz: 0.86, name: 'Greencell GC VitalCharger', short: 'VitalCharger', client: 'Greencell', type: 'industrial', typeLine: 'Industrial design', team: 'Greencell R&D Team', year: '2020', img: 'assets/f9f761cdfb30aded4b0c49b32ec7c6b0.webp', alt: 'The VitalCharger with four Greencell batteries on black' }, { no: '14', gms: '0.481 0.487 0.0190 0.0250 1.110', ar: 1.6, cbg: 'rgb(4,4,4)', gxs: '0.481 0.487 0.0150 0.0300 1.110', tpos: '50% 100%', tz: 1.06, name: 'Waxoff', short: 'Waxoff', client: 'Concept', type: 'industrial', also: ['viz'], typeLine: 'Industrial design', team: 'Freelance', year: '2020', img: 'assets/8d3e50204948072d93c13703407181c6.jpg', alt: 'Holding the white Waxoff to the ear' }, { no: '15', gms: '0.538 0.525 -0.0100 -0.0800 1.200', ar: 1.6, cbg: 'rgb(3,7,6)', gxs: '0.538 0.525 -0.0250 -0.0600 1.200', ord: -1 /* listed before the FIBARO projects of the same year, so FIBARO stays one block */, tpos: '50% 50%', tz: 1, name: 'Flexo', short: 'Flexo', client: 'Concept', type: 'industrial', typeLine: 'Industrial design', team: 'Freelance', year: '2019', img: 'assets/df9a068928e5ac53354dac7e269076a9.jpg', alt: 'Holding the white Flexo, three modules joined' }, { no: '16', gms: '0.674 0.524 0.0800 -0.0250 1.290', ar: 1.7778, cbg: 'rgb(6,6,6)', gxs: '0.674 0.524 0.0900 -0.0050 1.290', tpos: '39% 41%', tz: 1.45, name: 'IQOS Premium', short: 'IQOS Premium', client: 'Concept', type: 'industrial', also: ['viz'], typeLine: 'Industrial design, 3D & AI visualization', team: 'Freelance', year: '2021', img: 'assets/ed1f3f80d436c3250f662252ef7aade0.webp', alt: 'A hand holding the black IQOS Premium concept' }, { no: '17', gms: '0.500 0.500 0.0000 -0.0200 1.080', ar: 1.518, cbg: 'rgb(2,1,1)', gxs: '0.500 0.500 0.0000 -0.0200 1.080', tpos: '50% 50%', tz: 1, name: 'OnePlus Watch', short: 'OnePlus Watch', client: 'Concept', type: 'industrial', also: ['viz'], typeLine: 'Industrial design, 3D & AI visualization', team: 'Freelance', year: '2023', img: 'assets/149a0fae49f4d60af4c65d0591438d73.webp', alt: 'The OnePlus Watch concept half under water, its smart dial lit' }
 ];
 /* chronological: newest first; projects without a year yet go last, in their original order */
-this.data = this.data.filter((d) => !d.hidden).map((d, i) => [d, i]).sort((a, b) => { const ya = parseInt(a[0].year, 10), yb = parseInt(b[0].year, 10), va = isNaN(ya) ? -1 : ya, vb = isNaN(yb) ? -1 : yb; return (vb - va) || (a[1] - b[1]); }).map((p) => p[0]);
+this.data = this.data.filter((d) => !d.hidden).map((d, i) => [d, i]).sort((a, b) => { const ya = parseInt(a[0].year, 10), yb = parseInt(b[0].year, 10), va = isNaN(ya) ? -1 : ya, vb = isNaN(yb) ? -1 : yb; return (vb - va) || ((a[0].ord || 0) - (b[0].ord || 0)) || (a[1] - b[1]); }).map((p) => p[0]);
 }
 componentDidMount() {
 if (!this.g2) this.g2 = (d, ex = Math.pow(2, 1.5)) => {
@@ -438,15 +536,15 @@ const vh = window.innerHeight || 900;
 const imgs = () => this.props.skin === 'ed' ? [] /* editorial: the thumbnails' wipe is done in CSS — no second, script-driven slide that would jump them 28 px at the end */ : Array.from(w0.querySelectorAll('.ap-card .ph')).filter((el) => el.getBoundingClientRect().top < vh);
 /* first-screen thumbnails: the same quiet fade + rise as everything revealed on scroll */
 const grow = (el, t) => { if (t >= 1) { ixClip(el, null); el.style.removeProperty('opacity'); el.style.removeProperty('translate'); return; } const u = Math.max(0, Math.min(1, t * 1.3)), e = 1 - Math.pow(1 - u, 4), cv = 'inset(0 0 ' + ((1 - e) * 100).toFixed(2) + '% 0)'; el.style.setProperty('clip-path', cv); el.style.setProperty('-webkit-clip-path', cv); el.style.setProperty('translate', '0 ' + ((1 - e) * 28).toFixed(1) + 'px'); };
-const texts = () => { return [w0.querySelector('.ap-back'), w0.querySelector('.ap-title'), w0.querySelector('.ap-sub'), w0.querySelector('.ap-bar'), ...Array.from(w0.querySelectorAll('.ap-card .ap-cap, .ap-list .ap-lh, .ap-list .ap-row')).filter((el) => el.getBoundingClientRect().top < vh)].filter(Boolean); };
+const texts = () => { return [w0.querySelector('.ap-back'), w0.querySelector('.ap-title'), w0.querySelector('.ap-sub'), w0.querySelector('.ap-bar'), ...Array.from(w0.querySelectorAll(this.props.skin === 'ed' ? '.ap-list .ap-lh, .ap-list .ap-row' /* editorial: captions sit on the photos and come in with them (CSS) */ : '.ap-card .ap-cap, .ap-list .ap-lh, .ap-list .ap-row')).filter((el) => el.getBoundingClientRect().top < vh)].filter(Boolean); };
 cancelAnimationFrame(this.ixRaf);
 const hideAll = () => { piece(nm, 0); piece(mb(), 0); imgs().forEach((el) => grow(el, 0)); ixRise(texts(), 0, 0); };
-hideAll();
+hideAll(); w0.setAttribute('data-ix', '1');
 /* the page stays hidden from its very first paint until the entrance has taken over (so the finished page never flashes before it plays) */
 w0.classList.remove('ix-wait'); if (this.state.ixw) this.setState({ ixw: false });
-const T2 = 650, T3 = 1100;
+const edS = this.props.skin === 'ed'; const T2 = edS ? 0 : 650, T3 = edS ? 900 : 1100; /* editorial: no logo pill / burger beat, so the copy starts at once instead of after 0.8 s of empty page */
 /* start only once the page is ready (fonts + first-screen images, max 2.5 s) and advance by frames actually drawn (dt capped), so the first frame you see is the empty background, never a half-played state */
-let ready = false, last = 0, el = -150;
+let ready = false, last = 0, el = edS ? 0 : -150;
 const ims0 = Array.from(w0.querySelectorAll('.ap-card .ph img')).filter((im) => im.getBoundingClientRect().top < vh);
 Promise.race([Promise.all([document.fonts ? document.fonts.ready : 0, ...ims0.map((im) => im.decode ? im.decode().catch(() => 0) : 0)]), new Promise((r) => setTimeout(r, 2500))]).then(() => { ready = true; });
 const step = (now) => { if (!ready) { hideAll(); last = now; this.ixRaf = requestAnimationFrame(step); return; } el += Math.min(34, Math.max(0, now - (last || now))); last = now; if (el < 0) { hideAll(); this.ixRaf = requestAnimationFrame(step); return; }
@@ -504,7 +602,7 @@ document.addEventListener('scroll', fb, { passive: true, capture: true }); windo
 setTimeout(() => this.rvSetup && this.rvSetup('.tb, .ap-head, .ap-bar, .am, .mn, .ap-pop, .ap-lh'), 60);
 
 /* first row of thumbnails always fits the first screen on desktop: cards get shorter (never below 240px) instead of running into the bottom edge */
-this.fitRow = () => { const g = this.wrap ? this.wrap.querySelector('.ap-grid') : document.querySelector('.ap-grid'); if (!g) return; const wide = (g.parentElement && g.parentElement.clientWidth || window.innerWidth) >= 900; const ph = g.querySelector('.ap-card .ph'), cap = g.querySelector('.ap-card .ap-cap'); if (!wide || !ph) { g.style.removeProperty('--phh'); g.classList.remove('is-fit'); return; }
+this.fitRow = () => { if (this.props.skin === 'ed') return; const g = this.wrap ? this.wrap.querySelector('.ap-grid') : document.querySelector('.ap-grid'); if (!g) return; const wide = (g.parentElement && g.parentElement.clientWidth || window.innerWidth) >= 900; const ph = g.querySelector('.ap-card .ph'), cap = g.querySelector('.ap-card .ap-cap'); if (!wide || !ph) { g.style.removeProperty('--phh'); g.classList.remove('is-fit'); return; }
 let sc = g.parentElement; while (sc && sc !== document.body && !/(auto|scroll)/.test(getComputedStyle(sc).overflowY)) sc = sc.parentElement; const st = sc && sc !== document.body ? sc.scrollTop : (window.scrollY || 0); const top0 = sc && sc !== document.body ? sc.getBoundingClientRect().top : 0;
 const gt = ph.getBoundingClientRect().top - top0 + st, vh = sc && sc !== document.body ? sc.clientHeight : window.innerHeight, m = parseFloat(getComputedStyle(g).paddingLeft) || 24;
 const nat = ph.offsetWidth * 3 / 4, avail = vh - gt - (cap ? cap.offsetHeight + 22 : 0) - m;
@@ -548,12 +646,25 @@ const f = this.state.filter;
 if (typeof window !== 'undefined') window.__apState = { view: this.state.view, filter: f };
 const types = [['all', 'All'], ['industrial', 'Industrial design'], ['web', 'Web design'], ['viz', '3D & AI visualization']];
 const inType = (d, k) => d.type === k || (d.also || []).indexOf(k) >= 0; /* a project can belong to a second discipline (also: [...]) */
-const items0 = this.data.filter((d) => f === 'all' || inType(d, f));
+let items0 = this.data.filter((d) => f === 'all' || inType(d, f));
+/* editorial gallery: the featured projects take the big tiles (every other block of three opens with one); the rest keep their order by year around them */
+if (this.props.skin === 'ed' && view === 'grid') { const FEAT = ['12', '05', '01'], fe = FEAT.map((n) => items0.find((d) => d.no === n)).filter(Boolean), re = items0.filter((d) => FEAT.indexOf(d.no) < 0), o = []; let k = 0; while (fe.length || re.length) { if (k % 2 === 0 && fe.length) o.push(fe.shift()); else if (re.length) o.push(re.shift()); else o.push(fe.shift()); for (let j = 0; j < 2; j++) { if (re.length) o.push(re.shift()); else if (fe.length) o.push(fe.shift()); } k++; } items0 = o; }
 const prev = Number(this.props.previewHover ?? -1);
 const hov = this.state.hov >= 0 ? this.state.hov : (view === 'list' && prev >= 0 && prev < items0.length ? prev : -1);
 /* thumbnail framing: tweakable per project (Thumbnail sliders), falls back to the data */
 const tfr = (d) => { const pp = this.props, x = pp['th' + d.no + 'X'], y = pp['th' + d.no + 'Y'], z = pp['th' + d.no + 'Z']; return x != null && y != null ? [x + '% ' + y + '%', z != null ? z : (d.tz || 1)] : [d.tpos || '50% 50%', d.tz || 1]; };
-const items = items0.map((d, i) => Object.assign({}, d, { phs: tfr(d)[1] < 1 && d.img ? 'background: url(' + (d.thumb || d.img) + ') 1% 1% / 40000% 40000% no-repeat !important' : '', /* scaled down: the frame takes the photo's own corner colour */ ts: 'object-position: ' + tfr(d)[0] + '; transform-origin: ' + tfr(d)[0] + '; scale: ' + tfr(d)[1],
+/* editorial framing: 'cx cy dx dy s' (origin = the product's centre, shift, zoom) from the data, overridden by the boards' sliders: edth (desktop) / edthm (phone) = 'no:dx,dy,s;…' in % and × */
+const thP = (s) => { const o = {}; String(s || '').split(';').forEach((e) => { const [k, v] = e.split(':'); if (k && v) { const a = v.split(',').map(Number); if (a.length === 3 && a.every((x) => isFinite(x))) o[k] = a; } }); return o; };
+const thD = thP(this.props.edth), thM = thP(this.props.edthm);
+const fr0 = (d) => (d.gxs || '0.5 0.5 0 0 1').split(' ').map(Number);
+const fr = (d) => { const g = fr0(d), o = thD[d.no]; return o ? [g[0], g[1], o[0] / 100, o[1] / 100, o[2]] : g; };
+const frm = (d) => { const g = d.gms ? d.gms.split(' ').map(Number) : fr(d), o = thM[d.no]; return o ? [g[0], g[1], o[0] / 100, o[1] / 100, o[2]] : g; };
+/* editorial bento: blocks of three — a big tile beside two stacked ones (left, then mirrored right), then a row of three; every tile keeps the photos' own 16:10 shape */
+const gsL = (() => { if (this.props.skin !== 'ed') return []; const n = items0.length, o = []; let k = 0; const S = (c, r, cs, rs) => 'grid-column:' + c + ' / span ' + cs + ';grid-row:span ' + rs + (rs === 1 ? ';aspect-ratio:1.6 / 1' : '');
+  while (o.length < n) { const left = n - o.length; if (left === 1) { o.push('grid-column:1 / span 12;grid-row:span 1;aspect-ratio:2.4 / 1'); break; } if (left === 2) { o.push(S(1, 0, 6, 1), S(7, 0, 6, 1)); break; }
+    const b = k % 4; if (b === 0) o.push(S(1, 0, 8, 2), S(9, 0, 4, 1), S(9, 0, 4, 1)); else if (b === 2) o.push(S(5, 0, 8, 2), S(1, 0, 4, 1), S(1, 0, 4, 1)); else o.push(S(1, 0, 4, 1), S(5, 0, 4, 1), S(9, 0, 4, 1)); k++; }
+  return o; })();
+const items = items0.map((d, i) => Object.assign({}, d, { gs: gsL[i] || '', n: String(i + 1).padStart(2, '0'), phs: ((this.props.skin === 'ed' && d.gxs) || tfr(d)[1] < 1) && d.img ? (d.cbg ? '--phc: ' + d.cbg + '; background: ' + d.cbg + ' !important' : '--phb: url(' + (d.thumb || d.img) + '); background: url(' + (d.thumb || d.img) + ') 1% 1% / 40000% 40000% no-repeat !important') : '', /* scaled down: the frame takes the photo's own corner colour */ ts: (this.props.skin === 'ed' && d.gxs) ? (() => { const g = fr(d), m = frm(d); return '--to: ' + (g[0] * 100) + '% ' + (g[1] * 100) + '%; --tt: ' + (g[2] * 100) + '% ' + (g[3] * 100) + '%; --tz: ' + g[4] + '; --mt: ' + (m[2] * 100) + '% ' + (m[3] * 100) + '%; --mz: ' + m[4]; })() /* editorial tiles: framing per project, desktop and phone apart (sliders on the All projects boards) */ : 'object-position: ' + tfr(d)[0] + '; transform-origin: ' + tfr(d)[0] + '; scale: ' + tfr(d)[1],
 noImg: !d.img, onClass: i === hov ? 'is-hl' : '',
 enter: (e) => { if (e && e.pointerType && e.pointerType !== 'mouse') return; if (this.state.hov !== i) this.setState({ hov: i }); }
 }));
@@ -565,12 +676,13 @@ wrapRef: (el) => { this.wrap = el; },
 skCls: this.props.skin === 'ed' ? 'sk-ed' : '',
 popRef: (el) => { this.pop = el; },
 count: String(this.data.length).padStart(2, '0'),
-filters: types.map(([k, label]) => ({ label, count: k === 'all' ? this.data.length : this.data.filter((d) => inType(d, k)).length, on: f === k ? 'true' : 'false', pick: () => this.setState({ filter: k, hov: -1 }) })),
+filters: types.map(([k, label]) => ({ k, label, count: k === 'all' ? this.data.length : this.data.filter((d) => inType(d, k)).length, on: f === k ? 'true' : 'false', pick: () => this.setState({ filter: k, hov: -1 }) })).filter((x) => x.k === 'all' || x.count > 0 || x.on === 'true'), /* a discipline with no projects yet is not offered */
 isGrid: view === 'grid', isList: view === 'list',
 toGrid: () => this.setState({ view: 'grid', hov: -1 }),
 toList: () => this.setState({ view: 'list', hov: -1 }),
 items,
 hovClass: hov >= 0 ? 'is-hov' : '',
+ix: (() => { const d = items[this.state.hov >= 0 ? this.state.hov : (this.lastIx || 0)] || {}; if (this.state.hov >= 0) this.lastIx = this.state.hov; return { img: d.img || '', ixst: d.gxs ? (() => { const [cx, cy, dx, dy, s] = fr(d); const ar = d.ar || 1.6, Rx = Math.max(1, ar / 1.6), Ry = Math.max(1, 1.6 / ar), pc = (v) => (v * 100).toFixed(3) + '%'; return '--ixw: ' + pc(Rx) + '; --ixh: ' + pc(Ry) + '; --ixl: ' + pc(-(Rx - 1) / 2) + '; --ixy: ' + pc(-(Ry - 1) / 2) + '; --ixo: ' + pc((cx + (Rx - 1) / 2) / Rx) + ' ' + pc((cy + (Ry - 1) / 2) / Ry) + '; --ixt: ' + pc(dx / Rx) + ' ' + pc(dy / Ry) + '; --ixz: ' + s + (d.cbg ? '; --ixc: ' + d.cbg : ''); })() : '', ts: d.ts || '', name: d.name || '', client: d.client || '', year: d.year || '' }; })(),
 pop: { img: ph.img || '', noImg: !ph.img, no: ph.no || '', short: ph.short || '' },
 popClass: (hov >= 0 ? 'is-hl' : '') + (isStatic ? ' is-static' : ''),
 popStyle: isStatic ? 'left: 54%; top: ' + (96 + hov * 104) + 'px; transform:' : '',

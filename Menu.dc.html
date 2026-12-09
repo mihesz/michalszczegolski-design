@@ -10,7 +10,7 @@
 <helmet>
 <style>
 /* NO MOTION (clean slate): every animation and transition on the site is off */
-*,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
+html:not(:has(.app-ed)) *,html:not(:has(.app-ed)) *::before,html:not(:has(.app-ed)) *::after,:where(.app-ed .pw, .app-ed .pw *, .app-ed .mn, .app-ed .mn *, .app-ed .am, .app-ed .am *),:where(.app-ed .pw, .app-ed .pw *, .app-ed .mn, .app-ed .mn *, .app-ed .am, .app-ed .am *)::before,:where(.app-ed .pw, .app-ed .pw *, .app-ed .mn, .app-ed .mn *, .app-ed .am, .app-ed .am *)::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 
 .am-shape.am-shape,.am-ring.am-ring,.am.is-open .am-shape.am-shape,.am.is-open .am-ring.am-ring{transition:none}
 
