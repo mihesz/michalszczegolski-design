@@ -35,7 +35,7 @@ html:not(:has(.app-ed)) *,html:not(:has(.app-ed)) *::before,html:not(:has(.app-e
 .mn-b{transition:box-shadow .35s ease}
 .mn.is-off .mn-b{box-shadow:0 0 0 3px #E3E3E3,0 0 0 0 transparent,0 0 0 0 transparent}
 .mn.is-off .am{--rg:3px}
-.mn-b:focus-visible{outline:2px solid #C5FF1F;outline-offset:3px}
+.mn-b:focus-visible{outline:2px solid #121212;outline-offset:3px}
 .am{position:fixed;inset:0;z-index:80;pointer-events:none;visibility:hidden;transition:visibility 0s linear .75s;--m:clamp(14px,1.25vw,24px);--bs:56px;--mw:440px;--mh:588px;font-family:Inter,system-ui,sans-serif}
 .am.is-open{visibility:visible;pointer-events:auto;transition:visibility 0s}
 .am-catch{position:absolute;inset:0}
@@ -55,7 +55,7 @@ html:not(:has(.app-ed)) *,html:not(:has(.app-ed)) *::before,html:not(:has(.app-e
 .am-i{display:flex;justify-content:space-between;align-items:center;height:64px;padding:0 10px 0 16px;border-radius:22px;color:#fff;text-decoration:none;font-size:26px;letter-spacing:-.01em;clip-path:inset(0 0 100% 0);transform:translateY(70%);transition:clip-path .25s ease,transform .25s ease,background-color .2s ease,color .2s ease}
 .am.is-open .am-i{clip-path:inset(-10% -4% -10% -4%);transform:none;transition:clip-path .7s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1),background-color .2s ease,color .2s ease}
 .am.is-open .am-i:nth-of-type(1){transition-delay:.34s,.34s,0s,0s}.am.is-open .am-i:nth-of-type(2){transition-delay:.39s,.39s,0s,0s}.am.is-open .am-i:nth-of-type(3){transition-delay:.44s,.44s,0s,0s}.am.is-open .am-i:nth-of-type(4){transition-delay:.49s,.49s,0s,0s}.am.is-open .am-i:nth-of-type(5){transition-delay:.54s,.54s,0s,0s}.am.is-open .am-i:nth-of-type(6){transition-delay:.59s,.59s,0s,0s}.am.is-open .am-i:nth-of-type(7){transition-delay:.64s,.64s,0s,0s}
-@media (hover: hover) and (pointer: fine){.am-i:hover{background:#C5FF1F;color:#000}}
+@media (hover: hover) and (pointer: fine){.am-i:hover{background-color:transparent !important}}
 @media (hover: hover) and (pointer: fine){.am-i:hover .am-n{opacity:0}}
 .am-foot{margin-top:auto !important;display:flex;justify-content:space-between;align-items:center;margin:10px 8px 0 18px;padding-top:12px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;font-weight:500;letter-spacing:.06em;color:rgba(255,255,255,.6);opacity:0;transition:opacity .2s ease}
 .am.is-open .am-foot{opacity:1;transition:opacity .4s ease .68s}
@@ -186,6 +186,14 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 .am .am-bar.am-bar.am-bar{transition:transform .35s cubic-bezier(.2,.8,.2,1) !important}
 /* lime only as a fill (with black on it): never as text or a thin line on the light page */
 .mn-b:focus-visible{outline-color:#121212}
+
+@keyframes mkWipe{from{background-size:0% 100%}to{background-size:100% 100%}} /* hover = a dark marker stroke drawn left to right across the label */
+
+/* hover: a dark marker stroke drawn left to right; it inverts what it covers (difference), so the label turns light exactly where the stroke has passed */
+.am-i{position:relative}
+.am-i::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E8E8E8;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+@media (hover: hover) and (pointer: fine){.am-i:hover::before,.am-i:focus-visible::before{transform:scaleX(1)}}
+.am-i:active::before{transform:scaleX(1)}
 </style>
 </helmet>
 <div class="mn {{ offCls }}">

@@ -189,7 +189,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 /* lime accent: the qualifier in the hero, action links, and the numerals on dark */
 .he a.he-scr svg{color:var(--accent)}
 .he-side .he-ul,.he-pj-end .he-ul{border-bottom:0;padding:.28em .5em;background:transparent;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;transition:background-color .2s ease}
-@media (hover: hover) and (pointer: fine){.he-side .he-ul:hover,.he-pj-end .he-ul:hover{background:var(--accent);text-decoration-color:transparent;opacity:1}} /* accent only on hover */
+@media (hover: hover) and (pointer: fine){.he-side .he-ul:hover,.he-pj-end .he-ul:hover{background-color:transparent !important;text-decoration-color:transparent;opacity:1}} /* accent only on hover */
 .he-step > .he-m{color:var(--accent)}
 /* MOTION — one vocabulary for the whole site, same easing everywhere (cubic-bezier(.16,1,.3,1)), nothing fades:
    photos are wiped in from their lower edge; text rises out of its own line; blocks further down do the same once, when they scroll into view; bars and panels slide. */
@@ -310,7 +310,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 /* the mono lines over the portrait are set in difference mode, which reads heavier: one step lighter */
 .he-top .he-role .he-m,.he-top .he-c .he-m,.he-top .he-c.he-m,.he-top .he-role.he-m{font-weight:300}
 .he a.he-scr,.he-nav a,.he-links a,.he-side a:not(.he-ul){padding:.28em .5em;margin:-.28em -.5em}.he .he-mail{padding:.06em .18em;margin:-.06em -.18em}
-@media (hover: hover) and (pointer: fine){.he.he a.he-scr:hover,.he.he .he-nav a:hover,.he.he .he-links a:hover,.he.he .he-side a:not(.he-ul):hover,.he.he .he-ul:hover,.he.he .he-ul:focus-visible,.he.he .he-mail:hover,.he.he a.he-scr:hover span,.he.he a.he-scr:hover svg{background:#C5FF1F !important;color:#121212 !important;box-shadow:none !important;opacity:1 !important;text-decoration-color:transparent !important;outline:none}}
+@media (hover: hover) and (pointer: fine){.he.he a.he-scr:hover,.he.he .he-nav a:hover,.he.he .he-links a:hover,.he.he .he-side a:not(.he-ul):hover,.he.he .he-ul:hover,.he.he .he-ul:focus-visible,.he.he .he-mail:hover,.he.he a.he-scr:hover span,.he.he a.he-scr:hover svg{background-color:transparent !important;box-shadow:none !important;opacity:1 !important;text-decoration-color:transparent !important;outline:none}}
 
 /* What I do / How I work on one rhythm: label, a calmer statement across the page, then the three services and the four steps as equal columns, each under a hairline (icon, title, text, tools at the foot) */
 @media (min-width: 700px){
@@ -328,6 +328,14 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-step{gap:clamp(10px,1vw,16px)}
 .he-step h3{margin:clamp(14px,1.6vw,28px) 0 0;font-size:clamp(20px,1.7vw,30px)}
 }
+
+@keyframes mkWipe{from{background-size:0% 100%}to{background-size:100% 100%}} /* hover = a dark marker stroke drawn left to right across the label */
+
+/* hover: a dark marker stroke drawn left to right; it inverts what it covers (difference), so the label turns light exactly where the stroke has passed */
+.he.he .he-links a,.he.he .he-ul{position:relative}
+.he.he .he-links a::before,.he.he .he-ul::before,.he.he .he-mail::before,.he.he a.he-scr::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E8E8E8;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+@media (hover: hover) and (pointer: fine){.he.he .he-links a:hover::before,.he.he .he-ul:hover::before,.he.he .he-mail:hover::before,.he.he a.he-scr:hover::before,.he.he .he-links a:focus-visible::before,.he.he .he-ul:focus-visible::before,.he.he .he-mail:focus-visible::before,.he.he a.he-scr:focus-visible::before{transform:scaleX(1)}}
+.he.he .he-links a:active::before,.he.he .he-ul:active::before,.he.he .he-mail:active::before,.he.he a.he-scr:active::before{transform:scaleX(1)}
 </style>
 </helmet>
 <div class="he {{ flowCls }} {{ inCls }}" ref="{{ scRef }}" style="--accent: {{ acc }}">

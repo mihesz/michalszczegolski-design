@@ -40,7 +40,7 @@ body{margin:0;background:#E3E3E3}
 .meta{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6b6b6b}
 .tag{display:inline-flex;align-items:center;height:34px;padding:0 14px;border-radius:999px;border:1px solid #BBBBBB;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 20px 0 16px;box-sizing:border-box;border-radius:999px;background:transparent;box-shadow:none;border:1px solid #BBBBBB;font-family:inherit;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#161616;cursor:pointer;text-decoration:none;transition:background-color .2s ease,border-color .2s ease,color .2s ease}
-@media (hover: hover) and (pointer: fine){.btn:hover,.btn:focus-visible{background:var(--accent);border-color:var(--accent);color:#000;outline:none}}
+@media (hover: hover) and (pointer: fine){.btn:hover,.btn:focus-visible{background-color:transparent !important;border-color:#121212;outline:none}}
 .pv-hero .btn,.pv-top .btn{background:rgba(255,255,255,.62);border-color:transparent}
 .rnd{display:inline-flex;align-items:center;justify-content:center;width:56px;height:56px;border-radius:999px;flex:none;transition:background-color .2s ease,color .2s ease}
 .ph{position:relative;overflow:hidden;background:#0d0d0d;border-radius:clamp(24px,2cqw,40px)}
@@ -57,7 +57,7 @@ body{margin:0;background:#E3E3E3}
 .ft{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:clamp(28px,2.4cqw,44px) var(--pad);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#6b6b6b}
 /* name logo (desktop): black pill with the accent name, like the home hero */
 .pv-logo,.tb-name.tb-name{display:inline-flex;align-items:center;gap:10px;height:var(--lh,56px);padding:0 28px;border-radius:999px;font-family:Inter,system-ui,sans-serif;font-weight:500;text-transform:uppercase;font-size:clamp(17px,1.05cqw,22px);letter-spacing:.06em;color:#fff !important;white-space:nowrap;transition:color .2s ease}
-@media (hover: hover) and (pointer: fine){.pv-logo:hover,.pv-logo:focus-visible,.tb-name.tb-name:hover,.tb-name.tb-name:focus-visible{color:var(--accent) !important}}
+@media (hover: hover) and (pointer: fine){.pv-logo:hover,.pv-logo:focus-visible,.tb-name.tb-name:hover,.tb-name.tb-name:focus-visible{color:inherit !important}}
 /* line icons: 24px stroke 1.6, accent on a black disc */
 .ic{display:inline-flex;align-items:center;justify-content:center;flex:none;width:52px;height:52px;border-radius:999px;background:#161616}
 .ic::before{content:"";width:24px;height:24px;background:var(--accent);-webkit-mask:var(--i) center / contain no-repeat;mask:var(--i) center / contain no-repeat}
@@ -104,7 +104,7 @@ body{margin:0;background:#E3E3E3}
 
 @media (hover: hover) and (pointer: fine){/* outline buttons (frame only) = light liquid glass: translucent frosted fill, thin frame, top highlight; lime on hover */
 .pw .btn.btn:not(:hover):not(:focus-visible),.pw button.tag.tag:not([aria-pressed="true"]):not(:hover):not(:focus-visible){background:linear-gradient(rgba(255,255,255,.34),rgba(255,255,255,.16)) !important;border-color:rgba(22,22,22,.16) !important;-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 0 -1px 0 rgba(22,22,22,.04),0 1px 2px rgba(22,22,22,.05) !important}}
-@media (hover: hover) and (pointer: fine){.pw .btn.btn:hover,.pw .btn.btn:focus-visible{background:#C5FF1F !important;border-color:#C5FF1F !important;color:#161616 !important}}
+@media (hover: hover) and (pointer: fine){.pw .btn.btn:hover,.pw .btn.btn:focus-visible{background-color:transparent !important;border-color:#121212 !important}}
 
 /* keep the scrollbar slot reserved: filtering to few projects must not widen the page and shift the layout */
 
@@ -153,7 +153,7 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 .ap-card .ph{aspect-ratio:4 / 3}
 .ap-grid.is-fit .ap-card .ph{aspect-ratio:auto;height:var(--phh)}
 .ap-card .rnd{position:absolute;z-index:1;right:18px;bottom:18px;background:rgba(0,0,0,.45);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2);opacity:0;transform:translateY(8px);transition:opacity .3s ease,transform .4s cubic-bezier(.2,.8,.2,1),background-color .2s ease,color .2s ease}
-@media (hover: hover) and (pointer: fine){.ap-card:hover .rnd{opacity:1;transform:none;background:var(--accent);color:#000;box-shadow:none}}
+@media (hover: hover) and (pointer: fine){.ap-card:hover .rnd{opacity:1;transform:none;background:#121212;color:#F4F4F4;box-shadow:none}}
 /* touch screens have no hover: a finger scrolling over a card must not flash the link arrow */
 @media (hover: none){.ap-card .rnd.rnd{display:none !important}}
 @media (hover: hover) and (pointer: fine){.ap-card:hover .ph img{transform:scale(1.04)}}
@@ -224,7 +224,7 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 
 /* filter pills: lime on hover (like the menu rows) */
 .ap-f.tag{transition:background-color .2s ease,border-color .2s ease,color .2s ease !important}
-@media (hover: hover) and (pointer: fine){.ap-f.tag.tag:hover,.ap-f.tag.tag:focus-visible{background:#C5FF1F !important;border-color:#C5FF1F !important;color:#161616 !important}}
+@media (hover: hover) and (pointer: fine){.ap-f.tag.tag:hover,.ap-f.tag.tag:focus-visible{background-color:transparent !important;border-color:#121212 !important}}
 @media (hover: hover) and (pointer: fine){.ap-f.tag.tag:hover .c,.ap-f.tag.tag:focus-visible .c{color:rgba(22,22,22,.6) !important}}
 
 /* list view: smaller project names */
@@ -383,7 +383,7 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 @container (max-width: 899px){.pw.sk-ed.sk-ed .ap-card .ph img,.pw.sk-ed.sk-ed .ap-card:hover .ph img,.pw.sk-ed.sk-ed .ap-card:focus-visible .ph img{transform:none !important}}
 /*END-SKIN-ED*/
 /* lime only as a fill (with black on it): never as text or a thin line on the light page */
-@media (hover: hover) and (pointer: fine){.pv-logo:hover,.pv-logo:focus-visible,.tb-name.tb-name:hover,.tb-name.tb-name:focus-visible,.pv-top .pv-logo.pv-logo:hover,.pv-top .pv-logo.pv-logo:focus-visible,.pv-scroll:hover,.pv-scroll:focus-visible{color:inherit !important;box-shadow:inset 0 -.55em 0 #C5FF1F}.pv-pg:hover .rnd,.pv-prev:hover .rnd{background:#C5FF1F;color:#000}}
+@media (hover: hover) and (pointer: fine){.pv-logo:hover,.pv-logo:focus-visible,.tb-name.tb-name:hover,.tb-name.tb-name:focus-visible,.pv-top .pv-logo.pv-logo:hover,.pv-top .pv-logo.pv-logo:focus-visible,.pv-scroll:hover,.pv-scroll:focus-visible{color:inherit !important;box-shadow:inset 0 -.55em 0 #121212}.pv-pg:hover .rnd,.pv-prev:hover .rnd{background:#121212;color:#F4F4F4}}
 .ap-row.is-hl .rnd{background:#C5FF1F;color:#000}
 .pw.ap-pg.sk-ed .ap-row.is-hl .nm{box-shadow:inset 2px 0 0 #161616}
 /* clean editorial: no grey frames on buttons and labels, one page tone, one hairline tone (#D4D4D4) */
@@ -426,15 +426,24 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 .pw.ap-pg.sk-ed .ap-row.is-hl .nm.nm,.pw.ap-pg.sk-ed .ap-row .nm.nm{padding-left:0 !important;box-shadow:none !important;border:0 !important;outline:0;transform:none !important}
 /* one hover for every text link: the lime box of the top bar menu (padding drawn outside the text, so nothing moves) */
 .pw .pv-scroll,.pw .ft-top{padding:.28em .5em;margin:0 -.5em -.28em}
-@media (hover: hover) and (pointer: fine){.pw.pw.pw .pv-scroll:hover,.pw.pw.pw .pv-scroll:focus-visible,.pw.pw.pw .ft-top:hover,.pw.pw.pw .ft-top:focus-visible,.pw.sk-ed.sk-ed.sk-ed .pv-intro > .pv-back-in:hover,.pw.sk-ed.sk-ed.sk-ed .pv-intro > .pv-back-in:focus-visible,.pw.pw.pw .pv-logo:hover,.pw.pw.pw .tb-name.tb-name:hover{background:#C5FF1F !important;color:#121212 !important;box-shadow:none !important;opacity:1 !important;text-decoration-color:transparent !important;outline:none}}
+@media (hover: hover) and (pointer: fine){.pw.pw.pw .pv-scroll:hover,.pw.pw.pw .pv-scroll:focus-visible,.pw.pw.pw .ft-top:hover,.pw.pw.pw .ft-top:focus-visible,.pw.sk-ed.sk-ed.sk-ed .pv-intro > .pv-back-in:hover,.pw.sk-ed.sk-ed.sk-ed .pv-intro > .pv-back-in:focus-visible,.pw.pw.pw .pv-logo:hover,.pw.pw.pw .tb-name.tb-name:hover{background-color:transparent !important;box-shadow:none !important;opacity:1 !important;text-decoration-color:transparent !important;outline:none}}
 /* filters: the selected one is filled black like the Thumbnails / List switch (no side bar); every row keeps the same inset, hover is the lime fill */
 .pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f{padding-left:12px !important;padding-right:12px !important}
 .pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f[aria-pressed="true"]{background:#121212 !important;color:#fff !important;box-shadow:none !important;border-bottom-color:#121212 !important}
 .pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f[aria-pressed="true"] .c{color:rgba(255,255,255,.7) !important}
-@media (hover: hover) and (pointer: fine){.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):hover{background:#C5FF1F !important;color:#121212 !important;box-shadow:none !important}.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):hover .c{color:#121212 !important}}
+@media (hover: hover) and (pointer: fine){.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):hover{background-color:transparent !important;box-shadow:none !important}.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):hover .c{color:#121212 !important}}
 
 
 .pw.ap-pg.sk-ed{align-content:start} /* a short filtered list no longer stretches the page rows: the side menu and the list keep their place on every filter */
+
+@keyframes mkWipe{from{background-size:0% 100%}to{background-size:100% 100%}} /* hover = a dark marker stroke drawn left to right across the label */
+
+/* hover: a dark marker stroke drawn left to right; it inverts what it covers (difference), so the label turns light exactly where the stroke has passed */
+.pw .btn.btn:not(.pv-talk):not(.pv-back-top),.pw .ft-top,.pw .ap-f.tag.tag{position:relative}
+.pw .btn.btn:not(.pv-talk):not(.pv-back-top)::before,.pw .ft-top::before,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"])::before,.pw .ap-f.tag.tag:not([aria-pressed="true"])::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E8E8E8;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+@media (hover: hover) and (pointer: fine){.pw .btn.btn:not(.pv-talk):not(.pv-back-top):hover::before,.pw .ft-top:hover::before,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):hover::before,.pw .ap-f.tag.tag:not([aria-pressed="true"]):hover::before,.pw .btn.btn:not(.pv-talk):not(.pv-back-top):focus-visible::before,.pw .ft-top:focus-visible::before,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):focus-visible::before,.pw .ap-f.tag.tag:not([aria-pressed="true"]):focus-visible::before{transform:scaleX(1)}}
+.pw .btn.btn:not(.pv-talk):not(.pv-back-top):active::before,.pw .ft-top:active::before,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):active::before,.pw .ap-f.tag.tag:not([aria-pressed="true"]):active::before{transform:scaleX(1)}
+.pw .btn.btn:not(.pv-talk):not(.pv-back-top):hover,.pw .btn.btn:not(.pv-talk):not(.pv-back-top):focus-visible,.pw .btn.btn:not(.pv-talk):not(.pv-back-top):active,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):hover,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):active,.pw .ap-f.tag.tag:not([aria-pressed="true"]):hover{background-color:#F4F4F4 !important;background-image:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important} /* the marker inverts against the page colour, so the button carries it */
 </style>
 </helmet>
 <div class="pw ap-pg {{ skCls }} {{ waitCls }}" ref="{{ wrapRef }}">
