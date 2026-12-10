@@ -336,6 +336,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he.he .he-links a::before,.he.he .he-ul::before,.he.he .he-mail::before,.he.he a.he-scr::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E8E8E8;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
 @media (hover: hover) and (pointer: fine){.he.he .he-links a:hover::before,.he.he .he-ul:hover::before,.he.he .he-mail:hover::before,.he.he a.he-scr:hover::before,.he.he .he-links a:focus-visible::before,.he.he .he-ul:focus-visible::before,.he.he .he-mail:focus-visible::before,.he.he a.he-scr:focus-visible::before{transform:scaleX(1)}}
 .he.he .he-links a:active::before,.he.he .he-ul:active::before,.he.he .he-mail:active::before,.he.he a.he-scr:active::before{transform:scaleX(1)}
+
 </style>
 </helmet>
 <div class="he {{ flowCls }} {{ inCls }}" ref="{{ scRef }}" style="--accent: {{ acc }}">
@@ -418,6 +419,7 @@ const run = () => { this.raf = 0; const sc = this.sc; if (!sc) return; const pg 
 sc.style.setProperty('--s', cl(y / vh).toFixed(3)); const hero = sc.querySelector('.he-top'), bar = sc.querySelector('.he-bar-in'); sc.classList.toggle('is-past', !!hero && y > hero.offsetHeight - (bar ? bar.offsetHeight : 0) - 1);
 sc.querySelectorAll('[data-sk]').forEach((el) => { const t = el.getBoundingClientRect().top - top; el.style.setProperty('--p', cl(1 - t / (vh * 0.85)).toFixed(3)); });
 const rows = Array.prototype.slice.call(sc.querySelectorAll('[data-st]')); const end = sc.querySelector('[data-end]'); rows.forEach((el, i) => { const nx = rows[i + 1] || end; const t = nx ? nx.getBoundingClientRect().top - top : vh; el.style.setProperty('--q', cl(1 - t / vh).toFixed(3)); }); };
+
 this.onSc = () => { if (!this.raf) this.raf = requestAnimationFrame(run); };
 /* opening: starts when the portrait is really there (2.5 s at most) */
 { const im = this.sc && this.sc.querySelector('.he-top .he-ph img'), t0 = Date.now(); const chk = () => { if (!this.sc) { clearInterval(this.inIv); return; } if (!im || (im.complete && im.naturalWidth > 0) || Date.now() - t0 > 2500) { clearInterval(this.inIv); const go = () => requestAnimationFrame(() => requestAnimationFrame(() => this.sc && this.setState({ in: true }, () => setTimeout(run, 30)))); /* decoded before the wipe, so it never uncovers an empty frame */ if (im && im.decode && im.naturalWidth) Promise.race([im.decode().catch(() => 0), new Promise((r) => setTimeout(r, 600))]).then(go); else go(); return true; } }; if (!chk()) this.inIv = setInterval(chk, 40); }
