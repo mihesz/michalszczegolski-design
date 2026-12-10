@@ -11,7 +11,7 @@
 <style>
 html,body{margin:0;height:100%;background:#F4F4F4}
 /* One system for the whole page: no rounded corners, no insets or notches; a 12-column grid, hairlines, a tight grotesque for display and a monospace for every label */
-.he{--accent:#C5FF1F;--ink:#121212;--bg:#F4F4F4;--mut:#898989;--hair:#D4D4D4;--g:clamp(14px,1.6vw,32px);--px:clamp(20px,2.2vw,44px);position:relative;height:100vh;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.he{--accent:#C5FF1F;--ink:#121212;--bg:#F4F4F4;--mut:#6E6E6E;--hair:#D4D4D4;--g:clamp(14px,1.6vw,32px);--px:clamp(20px,2.2vw,44px);position:relative;height:100vh;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .he::-webkit-scrollbar{display:none}
 /* embedded in the site (AppEd): the page scrolls, not this block, and the site supplies the top bar and menu */
 .he.he-flow{height:auto;min-height:100vh;overflow:visible;overflow-x:clip}
@@ -54,7 +54,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-menu-top > span{display:flex;align-items:center;min-height:48px}
 .he-mtop-r{display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px}
 .he-mclose{min-height:48px}
-.he-menu .he-mlang button{min-height:48px;padding:0;color:#757575;font:inherit;font-size:12px;letter-spacing:inherit;text-transform:inherit}
+.he-menu .he-mlang button{min-height:48px;padding:0;color:#8C8C8C;font:inherit;font-size:12px;letter-spacing:inherit;text-transform:inherit}
 
 .he-menu .he-mlang button.is-on{color:#fff;text-decoration:underline;text-underline-offset:5px}
 .he-bg{display:none}
@@ -62,13 +62,13 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-menu{position:sticky;top:0;z-index:30;height:0}
 .he-menu-in{position:absolute;left:0;top:0;width:100%;height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,1.5vw,28px) var(--px) 28px;background:#0c0c0c;color:#fff;transform:translateY(-101%);transition:transform .5s cubic-bezier(.65,0,.15,1);visibility:hidden}
 .he-menu.is-open .he-menu-in{transform:none;visibility:visible}
-.he-menu-top{display:flex;justify-content:space-between;align-items:center;color:#757575}
+.he-menu-top{display:flex;justify-content:space-between;align-items:center;color:#8C8C8C}
 .he-menu button{appearance:none;border:0;background:none;color:#fff;padding:8px 0;cursor:pointer}
 .he-menu nav{display:flex;flex-direction:column}
 .he-menu nav a{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.16);font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.02em;font-size:11vw;line-height:1}
 .he-menu nav a:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
-.he-menu nav i{font-style:normal;color:#757575;letter-spacing:.02em}
-.he-menu p{color:#757575}
+.he-menu nav i{font-style:normal;color:#8C8C8C;letter-spacing:.02em}
+.he-menu p{color:#8C8C8C}
 /* 1 — hero: full-bleed portrait, small notes on the grid, the surname set across the lower edge */
 .he-top{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#F4F4F4}
 .he-top .he-ph{position:absolute;inset:0}
@@ -101,7 +101,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-ab .he-grid{row-gap:clamp(36px,5vw,96px);padding-top:clamp(40px,5.5vw,110px)}
 .he-ab .he-lab{grid-column:1 / 3;align-self:start;padding-top:.9em}
 .he-st{grid-column:3 / 13;font-size:clamp(30px,5vw,100px);text-indent:17%}
-.he-st em{font-style:normal;color:#A1A1A1}
+.he-st em{font-style:normal;color:#8F8F8F}
 .he-fl{grid-column:3 / 7;position:relative;height:clamp(200px,21vw,420px)}
 /* small product thumbnails that drift slowly, each on its own path and tempo */
 .he-fl .he-ph{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:1 / 1;animation:heDrift calc(var(--t,9s) * .75) cubic-bezier(.45,0,.55,1) var(--dl,0s) infinite alternate;will-change:transform;box-shadow:0 30px 50px -28px rgba(0,0,0,.45)}
@@ -111,7 +111,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-list div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--hair)}
 .he-list dt{color:var(--mut)}
 .he-list dd{margin:0;text-align:right}
-.he-txt{grid-column:10 / 13;margin:0;font-size:clamp(13px,.95vw,18px);line-height:1.5;color:#535353}
+.he-txt{grid-column:10 / 13;margin:0;font-size:clamp(15px,1.05vw,19px);line-height:1.5;color:#535353}
 .he-cl{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border-top:1px solid var(--hair);border-bottom:1px solid var(--hair);margin-top:clamp(40px,5vw,96px)}
 .he-cl span{display:flex;align-items:center;justify-content:center;min-height:clamp(64px,7vw,130px);padding:0 10px;text-align:center;border-left:1px solid var(--hair);font-family:'Inter Tight',sans-serif;font-weight:700;letter-spacing:-.01em;font-size:clamp(13px,1.25vw,24px)}
 .he-cl span:first-child{border-left:0}
@@ -134,11 +134,11 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-pj-end a{font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.015em;font-size:clamp(22px,2.6vw,52px)}
 /* 4 — dark block: what I do + how I work */
 .he-dk{background:#0c0c0c;color:#fff;padding-bottom:clamp(40px,5vw,100px)}
-.he-dk .he-lab i,.he-dk .he-mut{color:#757575}
+.he-dk .he-lab i,.he-dk .he-mut{color:#8C8C8C}
 .he-dk .he-grid{padding-top:clamp(40px,5.5vw,110px)}
 .he-dk .he-lab{grid-column:1 / 13;margin-bottom:clamp(28px,3.4vw,64px)}
 .he-dk .he-st2{grid-column:1 / 7;align-self:start;font-size:clamp(26px,2.9vw,58px);padding-right:clamp(12px,1.6vw,32px)}
-.he-dk .he-st2 em{font-style:normal;color:#757575}
+.he-dk .he-st2 em{font-style:normal;color:#8C8C8C}
 /* the three disciplines sit in a narrow column beside the statement: square lime icon, title, description, tools */
 .he-sv{grid-column:7 / 12}
 .he-sv-r{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:clamp(16px,1.6vw,32px);row-gap:clamp(8px,.8vw,14px);padding:clamp(18px,1.8vw,32px) 0;border-top:1px solid rgba(255,255,255,.16)}
@@ -149,13 +149,13 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-ic-spark{--i:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.5l1.9 5.6 5.6 1.9-5.6 1.9-1.9 5.6-1.9-5.6-5.6-1.9 5.6-1.9z'/%3E%3Cpath d='M18.5 16.5v4M16.5 18.5h4'/%3E%3C/svg%3E")}
 .he-ic-window{--i:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='5' width='17' height='14' rx='2.5'/%3E%3Cpath d='M3.5 9h17M7 7h.01M9.5 7h.01'/%3E%3C/svg%3E")}
 .he-sv-r h3{grid-column:2;margin:0;font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.012em;font-size:clamp(20px,1.7vw,34px);line-height:1}
-.he-sv-r p{grid-column:2;margin:0;font-size:clamp(13px,.9vw,17px);line-height:1.5;color:rgba(255,255,255,.62)}
-.he-sv-r ul{grid-column:2;grid-row:3;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px;color:#757575}
+.he-sv-r p{grid-column:2;margin:0;font-size:clamp(15px,1vw,18px);line-height:1.5;color:rgba(255,255,255,.62)}
+.he-sv-r ul{grid-column:2;grid-row:3;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:2px 14px;color:#8C8C8C}
 .he-hw{margin-top:clamp(48px,5vw,96px);row-gap:clamp(28px,3vw,56px)}
 .he-hw .he-lab{grid-column:1 / 13;padding-top:0}
 .he-step{grid-column:span 3;border-top:1px solid rgba(255,255,255,.16);padding-top:clamp(14px,1.4vw,26px);display:flex;flex-direction:column;gap:clamp(10px,1vw,18px)}
 .he-step h3{margin:clamp(18px,2.4vw,48px) 0 0;font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.012em;font-size:clamp(18px,1.7vw,34px);line-height:1}
-.he-step p{margin:0;font-size:clamp(13px,.9vw,17px);line-height:1.5;color:rgba(255,255,255,.62);max-width:24em}
+.he-step p{margin:0;font-size:clamp(15px,1vw,18px);line-height:1.5;color:rgba(255,255,255,.62);max-width:24em}
 /* 5 — experience: a plain table */
 .he-ex{background:var(--bg);padding-bottom:clamp(56px,7vw,140px)}
 .he-ex .he-grid:first-child{padding-top:clamp(40px,5.5vw,110px);padding-bottom:clamp(28px,3.4vw,68px)}
@@ -166,21 +166,21 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-ex-r h3{grid-column:3 / 7;margin:0;font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.015em;font-size:clamp(26px,3.4vw,68px);line-height:.95}
 .he-ex-r .he-rl{grid-column:7 / 10}
 .he-ex-r .he-rl span{display:block;color:var(--mut)}
-.he-ex-r p{grid-column:10 / 13;margin:0;font-size:clamp(12px,.85vw,16px);line-height:1.5;color:#535353}
+.he-ex-r p{grid-column:10 / 13;margin:0;font-size:clamp(15px,1vw,18px);line-height:1.5;color:#535353}
 /* 6 — contact + footer */
 .he-ct{background:#0c0c0c;color:#fff}
 .he-ct .he-grid{padding-top:clamp(40px,5.5vw,110px);padding-bottom:clamp(56px,7vw,140px);row-gap:clamp(28px,3vw,56px)}
 .he-ct .he-lab{grid-column:1 / 3}
-.he-ct .he-lab i,.he-ct .he-mut{color:#757575}
+.he-ct .he-lab i,.he-ct .he-mut{color:#8C8C8C}
 .he-av{grid-column:3 / 13;display:flex;align-items:center;gap:10px}
 .he-av::before{content:"";width:8px;height:8px;background:var(--accent)}
 .he-mail{grid-column:3 / 13;font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.015em;line-height:1.05;font-size:clamp(20px,2.4vw,48px);word-break:break-all}
 .he-st3{grid-column:3 / 11;font-size:clamp(28px,4.2vw,84px)}
-.he-st3 em{font-style:normal;color:#757575}
+.he-st3 em{font-style:normal;color:#8C8C8C}
 .he-links{grid-column:3 / 13;display:flex;flex-wrap:wrap;gap:clamp(16px,2.4vw,48px)}
 .he-big{margin-top:clamp(48px,6vw,120px);text-align:center;font-size:15.5vw;font-weight:700;line-height:.8;letter-spacing:-.03em;white-space:nowrap;text-transform:uppercase;overflow:hidden;padding-bottom:.06em}
 .he-big em{font-style:normal;color:var(--accent)}
-.he-ft{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:clamp(14px,1.4vw,26px) var(--px);border-top:1px solid rgba(255,255,255,.16);color:#757575}
+.he-ft{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:clamp(14px,1.4vw,26px) var(--px);border-top:1px solid rgba(255,255,255,.16);color:#8C8C8C}
 /* lime accent: the qualifier in the hero, action links, and the numerals on dark */
 .he a.he-scr svg{color:var(--accent)}
 .he-side .he-ul,.he-pj-end .he-ul{border-bottom:0;padding:.28em .5em;background:transparent;color:var(--ink);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.22em;transition:background-color .2s ease}
@@ -224,7 +224,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-role{position:absolute;z-index:2;left:var(--px);bottom:calc(var(--ib) + clamp(56px,5vw,96px));margin:0;display:flex;flex-direction:column;align-items:flex-start;color:#fff;font-size:min(3.6vw,7vh);font-weight:700;line-height:.88;letter-spacing:-.012em;text-transform:uppercase}
 .he-role span i{display:block;font-style:normal}
 .he-role span i:nth-child(2){padding-left:.45em}
-.he-role b,.he-role em{font-size:clamp(12px,.9vw,17px);font-style:normal}
+.he-role b,.he-role em{font-size:clamp(14px,1vw,18px);font-style:normal}
 .he-role b{margin-bottom:1.6em}
 .he-role em{margin-top:1.6em;color:var(--accent)}
 @media (max-width: 699px){
@@ -298,13 +298,17 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 @supports (height: 100svh){@media (max-width: 699px){.he .he-row > .he-ph{height:min(calc((100vw - 2 * var(--px)) * 1.25),calc(100svh - 360px))}}}
 /* lime only as a fill (with black on it): never as text or a thin line on the light page */
 .he .he-big em,.he .he-step > .he-m,.he a.he-scr svg{color:inherit}
+/* legibility pass: every section starts with a real title — mono index + Inter Tight title, one size site-wide */
+.he-m.he-lab{align-items:baseline;font-family:'Inter Tight',Inter,sans-serif;font-weight:600;text-transform:none;letter-spacing:-.02em;font-size:clamp(24px,2vw,36px);line-height:1.05}
+.he-m.he-lab i{font-family:'JetBrains Mono',ui-monospace,monospace;font-weight:500;font-size:12px;letter-spacing:.04em;text-transform:uppercase}
+.he-ab .he-m.he-lab{padding-top:.15em}
 </style>
 </helmet>
 <div class="he {{ flowCls }} {{ inCls }}" ref="{{ scRef }}" style="--accent: {{ acc }}">
 <sc-if value="{{ own }}" hint-placeholder-val="{{ true }}"><header class="he-bar"><div class="he-bar-in he-m"><a href="#top" onClick="{{ go }}">Michał Szczególski</a><nav class="he-nav" aria-label="Sections"><a href="#about" onClick="{{ go }}">About</a><a href="#projects" onClick="{{ go }}">Projects</a><a href="#services" onClick="{{ go }}">What I do</a><a href="#experience" onClick="{{ go }}">Experience</a><a href="#contact" onClick="{{ go }}">Contact</a></nav><span class="he-loc he-lang" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button> / <button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></span><button class="he-bg" type="button" aria-label="Open menu" aria-expanded="{{ menuOpen }}" onClick="{{ tog }}"><i></i><i></i></button></div></header>
 <div class="he-menu {{ menuCls }}" aria-hidden="{{ menuHidden }}"><div class="he-menu-in"><div class="he-menu-top he-m"><span>Menu</span><div class="he-mtop-r"><div class="he-mlang he-m" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button><button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></div><button type="button" class="he-m he-mclose" onClick="{{ tog }}">Close ✕</button></div></div><nav aria-label="Menu"><a href="#about" onClick="{{ go }}"><i class="he-m">(01)</i>About</a><a href="#projects" onClick="{{ go }}"><i class="he-m">(02)</i>Projects</a><a href="#services" onClick="{{ go }}"><i class="he-m">(03)</i>What I do</a><a href="#experience" onClick="{{ go }}"><i class="he-m">(05)</i>Experience</a><a href="#contact" onClick="{{ go }}"><i class="he-m">(06)</i>Contact</a></nav><p class="he-m">Open to freelance projects &amp; full-time roles</p></div></div></sc-if>
 <section class="he-top" id="top">
-<div class="he-ph" style="{{ heroSt }}"><img src="assets/f78d9f18893e01f6fc54f18780d61ef8.webp" alt="Portrait of Michał Szczególski"></div>
+<div class="he-ph" style="{{ heroSt }}"><img src="assets/66fbd816671c8f3bd90be43a4331296a.webp" alt="Portrait of Michał Szczególski"></div>
 <p class="he-d he-role"><span><i>Senior</i> <i>Industrial</i> <i>Designer</i></span><em class="he-m">Physical and digital product</em></p>
 <p class="he-m he-c he-c1">2014 — Now</p>
 <p class="he-m he-c he-c2">Industrial design<br>3D &amp; AI · Web</p>
@@ -412,7 +416,7 @@ const open = !!this.state.menu;
 const go = (e) => { if (e.defaultPrevented) return; if (this.state.menu) this.setState({ menu: false }); const id = (e.currentTarget.getAttribute('href') || '').slice(1); const sc = this.sc, el = sc && sc.querySelector('#' + id); if (!el) return; e.preventDefault(); const pg = this.pg ? this.pg() : sc; const y0 = pg ? pg.scrollTop : (window.scrollY || 0), t0 = pg ? pg.getBoundingClientRect().top : 0, w = sc.clientWidth; const to = el.getBoundingClientRect().top - t0 + y0 + (el.hasAttribute('data-sk') ? w * 0.12 : 0); (pg || window).scrollTo({ top: to, behavior: 'smooth' }); };
 const F = [['01', 'FIBARO The Heat Controller', '57da224c680cbabae0a24ccf91ce18c9', 0, 6, 28, 11, 14, -18, 0], ['05', 'Greencell GC PowerBoost', '9d6c33e81587a0a0d053831eae7924da', 36, 0, 22, 9, -12, 16, -2], ['08', 'FIBARO Intercom', 'bd76d904753c7470db715aace0c4dc33', 68, 8, 30, 12, 10, 14, -4], ['15', 'Flexo', '20b7082f153ac0dfa9da838fa27820f3', 14, 58, 22, 10, -14, -12, -1], ['06', 'FIBARO KeyFob', '1cbf6ca6606ce93c118f0b440a56bc70', 44, 54, 18, 8, 12, -14, -3]];
 const floats = F.map((f, k) => ({ href: '#project-' + f[0], name: f[1], img: B(f[2]), st: '--x: ' + f[3] + '%; --y: ' + f[4] + '%; --w: ' + f[5] + '%; --t: ' + f[6] + 's; --dx: ' + f[7] + 'px; --dy: ' + f[8] + 'px; --dl: ' + f[9] + 's; --r: ' + (k % 2 ? -1.6 : 1.4) + 'deg' }));
-const HERO = { d: '3.5,3,1.16', m: '-0.5,1,1' }; /* portrait framing 'x,y,zoom' (% shift, scale), desktop / phone: baked from the website boards' sliders, which override it there */
+const HERO = { d: '3.5,3,1.16', m: '1,1,1.05' }; /* portrait framing 'x,y,zoom' (% shift, scale), desktop / phone: baked from the website boards' sliders, which override it there */
 const hp = (s, d) => { const a = String(s || '').split(',').map(Number); return a.length === 3 && a.every((v) => isFinite(v)) ? a : d.split(',').map(Number); };
 const hd = hp(this.props.heroD, HERO.d), hm = hp(this.props.heroM, HERO.m);
 const heroSt = '--hx: ' + hd[0] + '; --hy: ' + hd[1] + '; --hz: ' + hd[2] + '; --hxm: ' + hm[0] + '; --hym: ' + hm[1] + '; --hzm: ' + hm[2]; /* the whole photo is laid out at cover size x zoom: zooming out shows more of it, never a cut edge */

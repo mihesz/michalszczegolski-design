@@ -17,7 +17,7 @@
 <style>
 html,body{margin:0;background:#F4F4F4}
 /* Site shell of the editorial version: one top bar and one phone menu for every page; the pages themselves are HomeEditorial, and Projects / Project with skin="ed" */
-.app-ed{--accent:#C5FF1F;--ink:#121212;--bg:#F4F4F4;--mut:#898989;--hair:#D4D4D4;--g:clamp(14px,1.6vw,32px);--px:clamp(20px,2.2vw,44px);--barh:calc(2 * clamp(12px,1.2vw,22px) + 1.5 * clamp(10px,.7vw,13px) + 1px);position:relative;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app-ed{--accent:#C5FF1F;--ink:#121212;--bg:#F4F4F4;--mut:#6E6E6E;--hair:#D4D4D4;--g:clamp(14px,1.6vw,32px);--px:clamp(20px,2.2vw,44px);--barh:calc(2 * clamp(12px,1.2vw,22px) + 1.5 * clamp(10px,.7vw,13px) + 1px);position:relative;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .app-ed a{color:inherit;text-decoration:none}
 .ae-m{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(11px,.7vw,13px);font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.5;margin:0}
 .app-pg{animation:appIn .45s ease backwards}
@@ -68,20 +68,20 @@ html,body{margin:0;background:#F4F4F4}
 .ae-menu-top > span{display:flex;align-items:center;min-height:48px}
 .ae-mtop-r{display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px}
 .ae-mclose{min-height:48px}
-.ae-menu .ae-mlang button{min-height:48px;padding:0;color:#757575;font:inherit;font-size:12px;letter-spacing:inherit;text-transform:inherit}
+.ae-menu .ae-mlang button{min-height:48px;padding:0;color:#8C8C8C;font:inherit;font-size:12px;letter-spacing:inherit;text-transform:inherit}
 .ae-menu .ae-mlang button.is-on{color:#fff;text-decoration:underline;text-underline-offset:5px}
 .ae-bg{display:none}
 /* phone menu: a square two-line button; the panel slides down over the page */
 .ae-menu{position:sticky;top:0;z-index:30;height:0}
 .ae-menu-in{position:absolute;left:0;top:0;width:100%;height:100vh;height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,1.5vw,28px) var(--px) calc(28px + env(safe-area-inset-bottom,0px));background:#0c0c0c;color:#fff;transform:translateY(-101%);transition:transform .55s cubic-bezier(.65,0,.15,1),visibility 0s linear .55s;visibility:hidden}
 .ae-menu.is-open .ae-menu-in{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.65,0,.15,1),visibility 0s linear 0s} /* the panel slides down to open and back up to close (visibility switches off only after the slide) */
-.ae-menu-top{display:flex;justify-content:space-between;align-items:center;color:#757575}
+.ae-menu-top{display:flex;justify-content:space-between;align-items:center;color:#8C8C8C}
 .ae-menu button{appearance:none;border:0;background:none;color:#fff;padding:8px 0;cursor:pointer}
 .ae-menu nav{display:flex;flex-direction:column}
 .ae-menu nav a{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.16);font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.02em;font-size:11vw;line-height:1}
 .ae-menu nav a:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
-.ae-menu nav i{font-style:normal;color:#757575;letter-spacing:.02em}
-.ae-menu p{color:#757575}
+.ae-menu nav i{font-style:normal;color:#8C8C8C;letter-spacing:.02em}
+.ae-menu p{color:#8C8C8C}
 @media (hover: hover) and (pointer: fine){.ae-nav a:hover{opacity:1}}
 .ae-menu nav a b{font-weight:inherit;padding:.04em .14em;margin:-.04em -.14em} /* label box: the padding is taken back, so nothing moves */
 .ae-menu nav a.is-cur{text-decoration:none}
@@ -123,6 +123,8 @@ html,body{margin:0;background:#F4F4F4}
 /* the bar always sits on its own compositing layer, so its type is drawn the same way with or without the inversion: no change of weight on hover */
 .ae-bar{will-change:transform}
 .ae-bar-in{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* until the page has settled the menu panel stays hidden with no transition, so it never flashes or slides on load */
+.app-ed:not(.ae-ready) .ae-menu-in{transition:none !important;visibility:hidden !important}
 </style>
 </helmet>
 <div class="app app-ed {{ navCls }}" ref="{{ wrapRef }}" style="--accent: {{ acc }}">
@@ -165,7 +167,7 @@ if (o.origin) patch.origin = o.origin;
 if (o.startProj !== undefined) patch.startProj = o.startProj;
 patch.startNo = o.startNo || '';
 /* browser history: every page change is one step, so the phone's / browser's Back button returns to the previous page (and to the same place in it) instead of leaving the site; the address shows the page, so a project can be shared by link */
-if (!o.fromPop) { try { const h = page === 'project' ? '#project-' + (no || this.state.no) : (page === 'all' ? '#all-projects' : ''); const url = (location.pathname || '') + (location.search || '') + h; history.pushState({ dcApp: 1, page, no: no || this.state.no, origin: o.origin || this.state.origin }, '', url); this.depth = (this.depth || 0) + 1; } catch (_) {} }
+if (!o.fromPop && !this.pinned) { try { const h = page === 'project' ? '#project-' + (no || this.state.no) : (page === 'all' ? '#all-projects' : ''); const url = (location.pathname || '') + (location.search || '') + h; history.pushState({ dcApp: 1, page, no: no || this.state.no, origin: o.origin || this.state.origin }, '', url); this.depth = (this.depth || 0) + 1; } catch (_) {} }
 this.setState(patch, () => {
 if (o.restoreY) { setTimeout(() => this.setTop(o.restoreY), 30); } else this.toTop();
 if (then) { /* jumping to a section of the home page: the page stays hidden until it sits at that section and its photos on screen are loaded, so the hero never flashes on the way */
@@ -178,6 +180,8 @@ const vh = window.innerHeight || 900; const imgs = [...(pg() || document).queryS
 top() { const sc = this.scroller(); return sc ? sc.scrollTop : (window.scrollY || 0); }
 setTop(y) { const sc = this.scroller(); if (sc) { sc.style.scrollBehavior = 'auto'; sc.scrollTop = y; sc.style.scrollBehavior = ''; } else { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, y); document.documentElement.style.scrollBehavior = ''; } }
 componentDidMount() {
+/* the menu panel may only animate once the page has settled: no black panel sliding away on load */
+requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => this.setState({ ready: true }), 50)));
 /* SPEED: nothing a visitor clicks should start loading only after the click.
    1) the other pages (their code) are fetched in the background once the first page has settled, so opening a project does not wait for a download;
    2) the opening photos of a project are fetched the moment the pointer/finger reaches its link, and — one at a time, at low priority — for every project once the page is idle.
@@ -256,8 +260,10 @@ if (s.origin === 'all') this.go('all', null, null, Object.assign(o, { restoreY: 
 else if (s.origin === 'section') this.go('home', null, this.homeY ? null : 'projects', Object.assign(o, { startNo: s.no, restoreY: this.homeY || 0 }));
 else if (s.origin === 'direct') this.go('home', null, 'projects', o);
 else this.go('home', null, null, Object.assign(o, { restoreY: s.origin === 'hero' ? (this.homeY || 0) : 0 })); };
-try { history.replaceState(Object.assign({}, history.state || {}, { dcApp: 1, page: this.state.page, no: this.state.no, origin: this.state.origin }), ''); } catch (_) {}
-this.onPop = (e) => { const st = e.state || {}; const hm = /^#(?:project-(\d+)|(all-projects))$/.exec(location.hash || ''); if (!st.dcApp && hm) { if (hm[1]) this.go('project', hm[1], null, { fromPop: true, origin: 'direct' }); else this.go('all', null, null, { fromPop: true }); return; } this.depth = Math.max(0, (this.depth || 0) - 1); const cur = this.state.page;
+/* a board pinned to one project (start="project-NN") keeps to that project: it neither writes the address nor follows Back/links meant for the main site */
+this.pinned = !!(this.props.start && this.props.start !== 'home');
+if (!this.pinned) { try { history.replaceState(Object.assign({}, history.state || {}, { dcApp: 1, page: this.state.page, no: this.state.no, origin: this.state.origin }), ''); } catch (_) {} }
+this.onPop = (e) => { if (this.pinned) return; const st = e.state || {}; const hm = /^#(?:project-(\d+)|(all-projects))$/.exec(location.hash || ''); if (!st.dcApp && hm) { if (hm[1]) this.go('project', hm[1], null, { fromPop: true, origin: 'direct' }); else this.go('all', null, null, { fromPop: true }); return; } this.depth = Math.max(0, (this.depth || 0) - 1); const cur = this.state.page;
 if (st.page === 'project') { this.go('project', st.no, null, { fromPop: true, origin: st.origin }); return; }
 if (cur === 'project') { this.backNow(true); return; }
 if (st.page === 'all') { this.go('all', null, null, { fromPop: true, restoreY: this.allY || 0 }); return; }
@@ -280,7 +286,7 @@ amCls: s.menu ? 'is-open' : '', amHidden: s.menu ? 'false' : 'true',
 isSub: s.page !== 'home',
 acc: '#C5FF1F', /* accent: lime */
 bgLabel: s.menu ? 'Close menu' : 'Open menu',
-navCls: (s.menu ? 'm-open ' : '') + (s.past ? 'is-past ' : '') + (s.ov ? 'is-ov ' : '') + 'pg-' + s.page,
+navCls: (s.menu ? 'm-open ' : '') + (s.past ? 'is-past ' : '') + (s.ov ? 'is-ov ' : '') + (s.ready ? 'ae-ready ' : '') + 'pg-' + s.page,
 /* framing tweaks from a project's preview board (empty on the website: the saved framing in the project data applies) */
 heroD: (this.props.heroX != null && this.props.heroY != null && this.props.heroZ != null) ? [this.props.heroX, this.props.heroY, this.props.heroZ].join(',') : '', heroM: this.props.heroM || '', edth: this.props.edth || '', edthm: this.props.edthm || '', edc: this.props.edc || '', edm: this.props.edm || '', edcov: this.props.edcov || '',
 tog: () => this.setState({ menu: !this.state.menu }), menuOn: s.menu ? 'true' : 'false', setEn: () => this.setState({ lang: 'en' }), setPl: () => this.setState({ lang: 'pl' }), enCls: s.lang === 'en' ? 'is-on' : '', plCls: s.lang === 'pl' ? 'is-on' : '', enOn: s.lang === 'en' ? 'true' : 'false', plOn: s.lang === 'pl' ? 'true' : 'false',
