@@ -144,6 +144,10 @@ html,body{margin:0;background:#F4F4F4}
 .ae-menu nav a b::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E8E8E8;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
 .ae-menu nav a[data-tap] b::before,.ae-menu nav a:active b::before{transform:scaleX(1)}
 @media (hover: hover) and (pointer: fine){.ae-menu nav a:hover b::before{transform:scaleX(1)}}
+
+/* the section you are in carries the marker stroke (as on hover) in the bar and in the burger menu; it is drawn in as you scroll into the section */
+.app-ed .ae-nav a.is-cur{text-decoration:none !important}
+.app-ed .ae-nav a.is-cur::before,.ae-menu nav a.is-cur b::before{transform:scaleX(1)}
 </style>
 </helmet>
 <div class="app app-ed {{ navCls }}" ref="{{ wrapRef }}" style="--accent: {{ acc }}">
