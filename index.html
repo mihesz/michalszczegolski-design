@@ -121,7 +121,7 @@ html,body{margin:0;background:#F4F4F4}
 @media (hover: hover) and (pointer: fine){.ae-nav a:hover,.ae-nav a:focus-visible{background:#C5FF1F;color:#121212;text-decoration-color:transparent;outline:none}
 /* over the portrait the bar stays in difference mode the whole time (no switch, so the type never changes its rendering);
    the hover box is the colour that comes out as the lime #C5FF1F over the photo's backdrop (#F5F5F5), and its type comes out black */
-.app-ed:not(.is-past):not(.m-open) .ae-nav a:hover,.app-ed:not(.is-past):not(.m-open) .ae-nav a:focus-visible{background:#C5FF1F;color:#121212}}
+.app-ed:not(.is-past):not(.m-open) .ae-nav a:hover,.app-ed:not(.is-past):not(.m-open) .ae-nav a:focus-visible,.app-ed:not(.is-past):not(.m-open) .ae-bar-in > a[href="#home"]:hover,.app-ed:not(.is-past):not(.m-open) .ae-lang button:hover{background:#3A00E0 !important;color:#EDEDED !important} /* over the home portrait the bar is in difference mode: these are the inverses of lime #C5FF1F and dark #121212, so what shows is the same lime box as everywhere else */}
 /* the bar always sits on its own compositing layer, so its type is drawn the same way with or without the inversion: no change of weight on hover */
 .ae-bar{will-change:transform}
 .ae-bar-in{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
