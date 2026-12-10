@@ -108,6 +108,10 @@ html,body{margin:0;background:#F4F4F4}
 .ae-mfoot .ae-mlang button{min-height:48px;min-width:48px;text-align:left;font-size:14px}
 .ae-menu-top > span{min-height:20px} /* the word Menu on the same line as the X */
 }
+/* bar over the light portrait: type in difference mode, so the logo, menu and burger turn light over dark parts of the photo */
+.app-ed:not(.is-past):not(.m-open) .ae-bar{mix-blend-mode:difference}
+.app-ed:not(.is-past):not(.m-open) .ae-bar-in{color:#fff}
+.app-ed:not(.is-past):not(.m-open) .ae-bg i{background:#fff}
 </style>
 </helmet>
 <div class="app app-ed {{ navCls }}" ref="{{ wrapRef }}" style="--accent: {{ acc }}">
@@ -120,7 +124,7 @@ html,body{margin:0;background:#F4F4F4}
 
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;start&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;all-projects&quot;,&quot;project-01&quot;],&quot;default&quot;:&quot;home&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;$preview&quot;:{&quot;width&quot;:1920,&quot;height&quot;:1080},&quot;heroX&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:-50,&quot;max&quot;:50,&quot;step&quot;:0.5,&quot;default&quot;:3.5,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Home — portrait (desktop)&quot;},&quot;heroY&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:-50,&quot;max&quot;:50,&quot;step&quot;:0.5,&quot;default&quot;:3,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Home — portrait (desktop)&quot;},&quot;heroZ&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.5,&quot;max&quot;:2,&quot;step&quot;:0.01,&quot;default&quot;:1.03,&quot;section&quot;:&quot;Home — portrait (desktop)&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;start&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;all-projects&quot;,&quot;project-01&quot;],&quot;default&quot;:&quot;home&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;$preview&quot;:{&quot;width&quot;:1920,&quot;height&quot;:1080},&quot;heroX&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:-50,&quot;max&quot;:50,&quot;step&quot;:0.5,&quot;default&quot;:3.5,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Home — portrait (desktop)&quot;},&quot;heroY&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:-50,&quot;max&quot;:50,&quot;step&quot;:0.5,&quot;default&quot;:3,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Home — portrait (desktop)&quot;},&quot;heroZ&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.5,&quot;max&quot;:2,&quot;step&quot;:0.01,&quot;default&quot;:1.16,&quot;section&quot;:&quot;Home — portrait (desktop)&quot;}}">
 class Component extends DCLogic {
 constructor(props) {
 super(props);
@@ -250,7 +254,7 @@ this.go('home', null, null, { fromPop: true, restoreY: this.homeY || 0 }); };
 window.addEventListener('popstate', this.onPop);
 /* the bar is see-through only over the home hero; everywhere else it is a solid strip */
 this.edScr = () => { if (this.edRaf) return; this.edRaf = requestAnimationFrame(() => { this.edRaf = 0; let past = true; const w = this.wrap; if (w && this.state.page === 'home') { const hero = w.querySelector('.he-top'), bar = w.querySelector('.ae-bar-in'); const sc = this.scroller(), t0 = sc ? sc.getBoundingClientRect().top : 0; past = !hero || hero.getBoundingClientRect().bottom - t0 <= (bar ? bar.offsetHeight : 0) + 1; } let cur = ''; if (w && this.state.page === 'home') { const sc = this.scroller(), t0 = sc ? sc.getBoundingClientRect().top : 0, vh = sc ? sc.clientHeight : (window.innerHeight || 800); const map = [['about', 'about'], ['projects', 'projects'], ['services', 'services'], ['process', 'services'], ['experience', 'experience'], ['contact', 'contact']]; map.forEach(([id, key]) => { const el = w.querySelector('#' + id); if (el && el.getBoundingClientRect().top - t0 <= vh * 0.38) cur = key; }); const st = sc || document.scrollingElement; if (st && st.scrollTop + vh >= st.scrollHeight - 4) cur = 'contact'; } /* the section on screen is underlined in the menu */
-if (this.curLock && Date.now() < this.curLock) cur = this.state.cur; let ov = false; if (w && this.state.page === 'home' && !past) { const sc2 = this.scroller(); ov = (sc2 ? sc2.scrollTop : (window.scrollY || 0)) > 8; } if (past !== this.state.past || cur !== this.state.cur || ov !== !!this.state.ov) this.setState({ past, cur, ov }); }); };
+if (this.curLock && Date.now() < this.curLock) cur = this.state.cur; let ov = false; if (w && this.state.page === 'home' && !past) { const sc2 = this.scroller(); ov = (sc2 ? sc2.scrollTop : (window.scrollY || 0)) > 8; } if (past !== this.state.past || cur !== this.state.cur || ov !== !!this.state.ov ) this.setState({ past, cur, ov }); }); };
 document.addEventListener('scroll', this.edScr, { passive: true, capture: true }); window.addEventListener('resize', this.edScr); [200, 900, 2000].forEach((t) => setTimeout(this.edScr, t));
 this.onKey = (e) => { if (e.key === 'Escape' && this.state.menu) this.setState({ menu: false }); };
 window.addEventListener('keydown', this.onKey);

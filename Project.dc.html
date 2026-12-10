@@ -654,6 +654,15 @@ video.pv-yt::-webkit-media-controls,video.pv-yt::-webkit-media-controls-start-pl
 @media (hover: hover) and (pointer: fine){.pv-logo:hover,.pv-logo:focus-visible,.tb-name.tb-name:hover,.tb-name.tb-name:focus-visible,.pv-top .pv-logo.pv-logo:hover,.pv-top .pv-logo.pv-logo:focus-visible,.pv-scroll:hover,.pv-scroll:focus-visible{color:inherit !important;box-shadow:inset 0 -.55em 0 #C5FF1F}.pv-pg:hover .rnd,.pv-prev:hover .rnd{background:#C5FF1F;color:#000}}
 .ap-row.is-hl .rnd{background:#C5FF1F;color:#000}
 .pw.ap-pg.sk-ed .ap-row.is-hl .nm{box-shadow:inset 2px 0 0 #161616}
+/* clean editorial: no grey frames on buttons and labels, one page tone, one hairline tone (#D4D4D4) */
+.pw.sk-ed.sk-ed .tag{background-image:none !important;border-color:transparent !important}
+.pw.sk-ed.sk-ed .btn:not(.pv-talk){border-color:transparent !important;box-shadow:none !important}
+.pw.sk-ed.sk-ed .btn:not(.pv-talk):not(:hover):not(:focus-visible){background:transparent !important}
+.pw.sk-ed.sk-ed .ap-sw{border-color:transparent !important}
+.pw.sk-ed.sk-ed .ap-f.tag.tag.tag{border-width:0 0 1px !important;border-style:solid !important;border-color:transparent transparent #D4D4D4 !important}
+.pw.sk-ed.sk-ed .ap-f.tag.tag.tag[aria-pressed="true"]{border-color:transparent transparent #121212 !important}
+.pw.sk-ed.sk-ed .pv-facts,.pw.sk-ed.sk-ed .pv-fact,.pw.sk-ed.sk-ed .pv-pager,.pw.sk-ed.sk-ed .ap-filters,.pw.sk-ed.sk-ed .pv-kpi,.pw.sk-ed.sk-ed .ft{border-color:#D4D4D4 !important}
+.pw.sk-ed.sk-ed .pv-kpi .ic{border-color:#121212 !important}
 </style>
 </helmet>
 <div class="pw {{ skCls }} {{ fitClass }} {{ waitCls }}" ref="{{ wrapRef }}" style="{{ coverStyle }}">
