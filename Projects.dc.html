@@ -374,6 +374,10 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 @media (max-width: 899px){.pw.sk-ed.sk-ed .ap-card .ph img,.pw.sk-ed.sk-ed .ap-card:hover .ph img{transform:none !important}}
 @container (max-width: 899px){.pw.sk-ed.sk-ed .ap-card .ph img,.pw.sk-ed.sk-ed .ap-card:hover .ph img,.pw.sk-ed.sk-ed .ap-card:focus-visible .ph img{transform:none !important}}
 /*END-SKIN-ED*/
+/* lime only as a fill (with black on it): never as text or a thin line on the light page */
+@media (hover: hover) and (pointer: fine){.pv-logo:hover,.pv-logo:focus-visible,.tb-name.tb-name:hover,.tb-name.tb-name:focus-visible,.pv-top .pv-logo.pv-logo:hover,.pv-top .pv-logo.pv-logo:focus-visible,.pv-scroll:hover,.pv-scroll:focus-visible{color:inherit !important;box-shadow:inset 0 -.55em 0 #C5FF1F}.pv-pg:hover .rnd,.pv-prev:hover .rnd{background:#C5FF1F;color:#000}}
+.ap-row.is-hl .rnd{background:#C5FF1F;color:#000}
+.pw.ap-pg.sk-ed .ap-row.is-hl .nm{box-shadow:inset 2px 0 0 #161616}
 </style>
 </helmet>
 <div class="pw ap-pg {{ skCls }} {{ waitCls }}" ref="{{ wrapRef }}">

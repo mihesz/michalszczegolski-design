@@ -293,6 +293,9 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 /* hover on a project photo: same as the All projects tiles — the photo eases in inside its frame */
 .he-row a.he-ph img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 @media (hover: hover) and (pointer: fine) and (min-width: 900px){.he-row a.he-ph:hover img,.he-row a.he-ph:focus-visible img{transform:scale(1.035)}} /* not on phones */
+/* phone: the project photo always takes the full column width (cropped in height when the screen is short), and the row keeps room for its caption */
+@media (max-width: 699px){.he .he-row > .he-ph{width:100%;aspect-ratio:auto;max-height:none;height:min(calc((100vw - 2 * var(--px)) * 1.25),calc(100vh - 360px))}}
+@supports (height: 100svh){@media (max-width: 699px){.he .he-row > .he-ph{height:min(calc((100vw - 2 * var(--px)) * 1.25),calc(100svh - 360px))}}}
 </style>
 </helmet>
 <div class="he {{ flowCls }} {{ inCls }}" ref="{{ scRef }}" style="--accent: {{ acc }}">
