@@ -311,6 +311,23 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-top .he-role .he-m,.he-top .he-c .he-m,.he-top .he-c.he-m,.he-top .he-role.he-m{font-weight:300}
 .he a.he-scr,.he-nav a,.he-links a,.he-side a:not(.he-ul){padding:.28em .5em;margin:-.28em -.5em}.he .he-mail{padding:.06em .18em;margin:-.06em -.18em}
 @media (hover: hover) and (pointer: fine){.he.he a.he-scr:hover,.he.he .he-nav a:hover,.he.he .he-links a:hover,.he.he .he-side a:not(.he-ul):hover,.he.he .he-ul:hover,.he.he .he-ul:focus-visible,.he.he .he-mail:hover,.he.he a.he-scr:hover span,.he.he a.he-scr:hover svg{background:#C5FF1F !important;color:#121212 !important;box-shadow:none !important;opacity:1 !important;text-decoration-color:transparent !important;outline:none}}
+
+/* What I do / How I work on one rhythm: label, a calmer statement across the page, then the three services and the four steps as equal columns, each under a hairline (icon, title, text, tools at the foot) */
+@media (min-width: 700px){
+.he-dk .he-grid{row-gap:clamp(28px,2.8vw,52px)}
+.he-dk .he-lab,.he-hw .he-lab{margin-bottom:0}
+.he-dk .he-st2{grid-column:1 / 10;font-size:clamp(26px,2.5vw,46px);line-height:1.1;padding-right:0}
+.he-sv{grid-column:1 / 13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:var(--g);margin-top:clamp(12px,1.6vw,32px)}
+.he-sv-r,.he-sv-r:first-child{display:flex;flex-direction:column;gap:clamp(10px,1vw,16px);padding:clamp(18px,1.6vw,28px) 0 0;border-top:1px solid rgba(255,255,255,.16)}
+.he-sv-r .he-ic{width:clamp(30px,2.2vw,40px);height:clamp(30px,2.2vw,40px);margin-bottom:clamp(14px,1.6vw,28px)}
+.he-sv-r h3{order:1;font-size:clamp(20px,1.7vw,30px)}
+.he-sv-r p{order:2;max-width:26em}
+.he-sv-r ul{order:3;margin-top:auto;padding-top:clamp(6px,.6vw,10px)}
+.he-sv-r .he-ic{order:0}
+.he-hw{margin-top:clamp(48px,4vw,80px)}
+.he-step{gap:clamp(10px,1vw,16px)}
+.he-step h3{margin:clamp(14px,1.6vw,28px) 0 0;font-size:clamp(20px,1.7vw,30px)}
+}
 </style>
 </helmet>
 <div class="he {{ flowCls }} {{ inCls }}" ref="{{ scRef }}" style="--accent: {{ acc }}">
@@ -344,7 +361,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 <span class="he-m he-no" aria-hidden="true">{{ r.no }}</span>
 </article>
 </sc-for>
-<div class="he-pj-end" data-end=""><span class="he-m" style="color: var(--mut)">15 projects in total</span><a class="he-ul" href="#all-projects">See all projects ↗</a></div>
+<div class="he-pj-end" data-end=""><span class="he-m" style="color: var(--mut)">19 projects in total</span><a class="he-ul" href="#all-projects">See all projects ↗</a></div>
 </section>
 <section class="he-dk" id="services">
 <div class="he-grid">
