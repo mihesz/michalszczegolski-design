@@ -433,6 +433,8 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 .pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f[aria-pressed="true"] .c{color:rgba(255,255,255,.7) !important}
 @media (hover: hover) and (pointer: fine){.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):hover{background:#C5FF1F !important;color:#121212 !important;box-shadow:none !important}.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):hover .c{color:#121212 !important}}
 
+
+.pw.ap-pg.sk-ed{align-content:start} /* a short filtered list no longer stretches the page rows: the side menu and the list keep their place on every filter */
 </style>
 </helmet>
 <div class="pw ap-pg {{ skCls }} {{ waitCls }}" ref="{{ wrapRef }}">

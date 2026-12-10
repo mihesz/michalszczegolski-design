@@ -770,10 +770,14 @@ video.pv-yt::-webkit-media-controls,video.pv-yt::-webkit-media-controls-start-pl
 .pw.sk-ed.sk-ed .pv-intro > .pv-back-in svg{transition:transform .2s ease}
 @media (hover: hover) and (pointer: fine){.pw.sk-ed.sk-ed .pv-intro > .pv-back-in:hover,.pw.sk-ed.sk-ed .pv-intro > .pv-back-in:focus-visible{color:#121212;outline:none}}
 @container (min-width: 900px){.pw.sk-ed.sk-ed.sk-ed header.pv-top.pv-top > a.btn.pv-back.pv-back-top{display:none !important}}
-@container (max-width: 899px){.pw.sk-ed.sk-ed.sk-ed header.pv-top.pv-top > a.btn.pv-back.pv-back-top{display:none !important}.pw.sk-ed.sk-ed.sk-ed .pv-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}.pw.sk-ed.sk-ed.sk-ed .pv-intro > *{grid-column:1 / -1}.pw.sk-ed.sk-ed.sk-ed .pv-intro > .pv-kick{grid-column:1;grid-row:1}.pw.sk-ed.sk-ed.sk-ed .pv-intro > .pv-back-in{grid-column:2;grid-row:1;justify-self:end;align-self:start;margin:calc(-6px) -.5em 0 16px;padding:.28em .5em;font-size:11px}.pw.sk-ed.sk-ed.sk-ed .pv-intro > .pv-title{grid-row:2}.pw.sk-ed.sk-ed.sk-ed .pv-intro > .pv-sub{grid-row:3}} /* phone: Back to projects on the client / year line, right-aligned opposite it */
+@container (max-width: 899px){.pw.sk-ed.sk-ed.sk-ed header.pv-top.pv-top > a.btn.pv-back.pv-back-top{display:none !important}.pw.sk-ed.sk-ed.sk-ed .pv-intro{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start}.pw.sk-ed.sk-ed.sk-ed .pv-intro > *{grid-column:1 / -1}.pw.sk-ed.sk-ed.sk-ed .pv-intro > .pv-kick{grid-column:1;grid-row:1}.pw.sk-ed.sk-ed.sk-ed .pv-intro > .pv-back-in{grid-column:2;grid-row:1;justify-self:end;align-self:start;margin:-3px -.5em 0 16px;padding:.28em .5em;font-size:11px}.pw.sk-ed.sk-ed.sk-ed .pv-intro > .pv-title{grid-row:2}.pw.sk-ed.sk-ed.sk-ed .pv-intro > .pv-sub{grid-row:3}} /* phone: Back to projects on the client / year line, right-aligned opposite it */
 /* one hover for every text link: the lime box of the top bar menu (padding drawn outside the text, so nothing moves) */
 .pw .pv-scroll,.pw .ft-top{padding:.28em .5em;margin:0 -.5em -.28em}
 @media (hover: hover) and (pointer: fine){.pw.pw.pw .pv-scroll:hover,.pw.pw.pw .pv-scroll:focus-visible,.pw.pw.pw .ft-top:hover,.pw.pw.pw .ft-top:focus-visible,.pw.sk-ed.sk-ed.sk-ed .pv-intro > .pv-back-in:hover,.pw.sk-ed.sk-ed.sk-ed .pv-intro > .pv-back-in:focus-visible,.pw.pw.pw .pv-logo:hover,.pw.pw.pw .tb-name.tb-name:hover{background:#C5FF1F !important;color:#121212 !important;box-shadow:none !important;opacity:1 !important;text-decoration-color:transparent !important;outline:none}}
+
+/* project titles: never a lone word on the last line, and a steady size on phones (no growing with the screen width) */
+.pw.sk-ed.sk-ed .pv-intro .pv-title{text-wrap:balance}
+@container (max-width: 899px){.pw.sk-ed.sk-ed.sk-ed .pv-intro .pv-title{font-size:clamp(28px,7.6vw,34px) !important;line-height:1.06 !important}.pw.sk-ed.sk-ed.sk-ed .pv-intro .pv-sub{font-size:17px !important;line-height:1.45}}
 </style>
 </helmet>
 <div class="pw {{ skCls }} {{ fitClass }} {{ waitCls }}" ref="{{ wrapRef }}" style="{{ coverStyle }}">
