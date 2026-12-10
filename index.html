@@ -82,7 +82,7 @@ html,body{margin:0;background:#F4F4F4}
 .ae-menu nav a:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
 .ae-menu nav i{font-style:normal;color:#757575;letter-spacing:.02em}
 .ae-menu p{color:#757575}
-@media (hover: hover) and (pointer: fine){.ae-nav a:hover{opacity:.6}}
+@media (hover: hover) and (pointer: fine){.ae-nav a:hover{opacity:1}}
 .ae-menu nav a.is-cur{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.18em}
 .ae-nav a.is-cur{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.45em} /* Projects opens the All projects page; it stays marked there and on every project page */
 @media (max-width: 699px){
@@ -112,6 +112,16 @@ html,body{margin:0;background:#F4F4F4}
 .app-ed:not(.is-past):not(.m-open) .ae-bar{mix-blend-mode:difference}
 .app-ed:not(.is-past):not(.m-open) .ae-bar-in{color:#fff}
 .app-ed:not(.is-past):not(.m-open) .ae-bg i{background:#fff}
+/* desktop menu hover: lime box with black type, like "See all projects"; the padding is taken back by the margin, so nothing moves */
+.ae-nav a{padding:.28em .5em;margin:-.28em -.5em;transition:none}
+@media (hover: hover) and (pointer: fine){.ae-nav a:hover,.ae-nav a:focus-visible{background:#C5FF1F;color:#121212;text-decoration-color:transparent;outline:none}
+/* over the portrait the bar inverts its type; while the pointer is on the menu the inversion pauses (type stays dark on the light backdrop, no bar background), so the lime stays lime */
+.app-ed:not(.is-past):not(.m-open) .ae-bar:has(.ae-nav:hover){mix-blend-mode:normal}
+.app-ed:not(.is-past):not(.m-open) .ae-bar:has(.ae-nav:hover) .ae-bar-in{color:var(--ink)}
+.app-ed:not(.is-past):not(.m-open) .ae-bar:has(.ae-nav:hover) .ae-bg i{background:var(--ink)}}
+/* the bar always sits on its own compositing layer, so its type is drawn the same way with or without the inversion: no change of weight on hover */
+.ae-bar{will-change:transform}
+.ae-bar-in{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 </style>
 </helmet>
 <div class="app app-ed {{ navCls }}" ref="{{ wrapRef }}" style="--accent: {{ acc }}">
