@@ -115,10 +115,9 @@ html,body{margin:0;background:#F4F4F4}
 /* desktop menu hover: lime box with black type, like "See all projects"; the padding is taken back by the margin, so nothing moves */
 .ae-nav a{padding:.28em .5em;margin:-.28em -.5em;transition:none}
 @media (hover: hover) and (pointer: fine){.ae-nav a:hover,.ae-nav a:focus-visible{background:#C5FF1F;color:#121212;text-decoration-color:transparent;outline:none}
-/* over the portrait the bar inverts its type; while the pointer is on the menu the inversion pauses (type stays dark on the light backdrop, no bar background), so the lime stays lime */
-.app-ed:not(.is-past):not(.m-open) .ae-bar:has(.ae-nav:hover){mix-blend-mode:normal}
-.app-ed:not(.is-past):not(.m-open) .ae-bar:has(.ae-nav:hover) .ae-bar-in{color:var(--ink)}
-.app-ed:not(.is-past):not(.m-open) .ae-bar:has(.ae-nav:hover) .ae-bg i{background:var(--ink)}}
+/* over the portrait the bar stays in difference mode the whole time (no switch, so the type never changes its rendering);
+   the hover box is the colour that comes out as the lime #C5FF1F over the photo's backdrop (#F5F5F5), and its type comes out black */
+.app-ed:not(.is-past):not(.m-open) .ae-nav a:hover,.app-ed:not(.is-past):not(.m-open) .ae-nav a:focus-visible{background:rgb(48,0,214);color:#F5F5F5}}
 /* the bar always sits on its own compositing layer, so its type is drawn the same way with or without the inversion: no change of weight on hover */
 .ae-bar{will-change:transform}
 .ae-bar-in{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
