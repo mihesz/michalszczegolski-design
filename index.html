@@ -21,7 +21,7 @@
 <style>
 html,body{margin:0;background:#F4F4F4}
 /* Site shell of the editorial version: one top bar and one phone menu for every page; the pages themselves are HomeEditorial, and Projects / Project with skin="ed" */
-.app-ed{--accent:#C5FF1F;--ink:#121212;--bg:#F4F4F4;--mut:#6E6E6E;--hair:#D4D4D4;--g:clamp(14px,1.6vw,32px);--px:clamp(20px,2.2vw,44px);--barh:calc(2 * clamp(12px,1.2vw,22px) + 1.5 * clamp(10px,.7vw,13px) + 1px);position:relative;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app-ed{--accent:#C5FF1F;--ink:#0A0A0A;--bg:#F4F4F4;--mut:#696969;--hair:#D8D8D8;--g:clamp(14px,1.6vw,32px);--px:clamp(20px,2.2vw,44px);--barh:calc(2 * clamp(12px,1.2vw,22px) + 1.5 * clamp(10px,.7vw,13px) + 1px);position:relative;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .app-ed a{color:inherit;text-decoration:none}
 .ae-m{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(11px,.7vw,13px);font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.5;margin:0}
 .app-pg{animation:appIn .45s ease backwards}
@@ -34,7 +34,7 @@ html,body{margin:0;background:#F4F4F4}
 /* page changes: All projects stays unseen until its entrance has hidden its pieces (never a flash of the finished page); the home page shows the hero's dark ground while it loads (never a cream frame between a project and the dark hero) */
 .app-ed .ae-all .pw:not([data-ix]){visibility:hidden}
 .app-ed .ae-home{position:relative}
-.app-ed .ae-home::before{content:"";position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;background:#0c0c0c;pointer-events:none}
+.app-ed .ae-home::before{content:"";position:absolute;left:0;right:0;top:0;height:100vh;height:100svh;background:#0A0A0A;pointer-events:none}
 .app-ed .ae-home > *{position:relative}
 /* top bar: plain text, stays on screen; white and see-through over the home hero, a solid light strip everywhere else */
 .ae-bar{position:sticky;top:0;z-index:20;height:0;color:var(--ink)} /* dark bar text over the light portrait */
@@ -72,24 +72,24 @@ html,body{margin:0;background:#F4F4F4}
 .ae-menu-top > span{display:flex;align-items:center;min-height:48px}
 .ae-mtop-r{display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px}
 .ae-mclose{min-height:48px}
-.ae-menu .ae-mlang button{min-height:48px;padding:0;color:#8C8C8C;font:inherit;font-size:12px;letter-spacing:inherit;text-transform:inherit}
+.ae-menu .ae-mlang button{min-height:48px;padding:0;color:#878787;font:inherit;font-size:12px;letter-spacing:inherit;text-transform:inherit}
 .ae-menu .ae-mlang button.is-on{color:#fff;text-decoration:underline;text-underline-offset:5px}
 .ae-bg{display:none}
 /* phone menu: a square two-line button; the panel slides down over the page */
 .ae-menu{position:sticky;top:0;z-index:30;height:0}
-.ae-menu-in{position:absolute;left:0;top:0;width:100%;height:100vh;height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,1.5vw,28px) var(--px) calc(28px + env(safe-area-inset-bottom,0px));background:#0c0c0c;color:#fff;transform:translateY(-101%);transition:transform .55s cubic-bezier(.65,0,.15,1),visibility 0s linear .55s;visibility:hidden}
+.ae-menu-in{position:absolute;left:0;top:0;width:100%;height:100vh;height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,1.5vw,28px) var(--px) calc(28px + env(safe-area-inset-bottom,0px));background:#0A0A0A;color:#fff;transform:translateY(-101%);transition:transform .55s cubic-bezier(.65,0,.15,1),visibility 0s linear .55s;visibility:hidden}
 .ae-menu.is-open .ae-menu-in{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.65,0,.15,1),visibility 0s linear 0s} /* the panel slides down to open and back up to close (visibility switches off only after the slide) */
-.ae-menu-top{display:flex;justify-content:space-between;align-items:center;color:#8C8C8C}
+.ae-menu-top{display:flex;justify-content:space-between;align-items:center;color:#878787}
 .ae-menu button{appearance:none;border:0;background:none;color:#fff;padding:8px 0;cursor:pointer}
 .ae-menu nav{display:flex;flex-direction:column}
 .ae-menu nav a{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.16);font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.02em;font-size:11vw;line-height:1}
 .ae-menu nav a:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
-.ae-menu nav i{font-style:normal;color:#8C8C8C;letter-spacing:.02em}
-.ae-menu p{color:#8C8C8C}
+.ae-menu nav i{font-style:normal;color:#878787;letter-spacing:.02em}
+.ae-menu p{color:#878787}
 @media (hover: hover) and (pointer: fine){.ae-nav a:hover{opacity:1}}
 .ae-menu nav a b{font-weight:inherit;padding:.04em .14em;margin:-.04em -.14em} /* label box: the padding is taken back, so nothing moves */
 .ae-menu nav a.is-cur{text-decoration:none}
-.ae-menu nav a.is-cur b{background:#C5FF1F;color:#121212} /* current section: lime box with black type, as the desktop menu hover */
+.ae-menu nav a.is-cur b{background:#C5FF1F;color:#0A0A0A} /* current section: lime box with black type, as the desktop menu hover */
 .ae-nav a.is-cur{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.45em} /* Projects opens the All projects page; it stays marked there and on every project page */
 @media (max-width: 699px){
 .ae-nav{display:none}
@@ -123,7 +123,7 @@ html,body{margin:0;background:#F4F4F4}
 @media (hover: hover) and (pointer: fine){.ae-nav a:hover,.ae-nav a:focus-visible{background-color:transparent !important;text-decoration-color:transparent;outline:none}
 /* over the portrait the bar stays in difference mode the whole time (no switch, so the type never changes its rendering);
    the hover box is the colour that comes out as the lime #C5FF1F over the photo's backdrop (#F5F5F5), and its type comes out black */
-.app-ed:not(.is-past):not(.m-open) .ae-nav a:hover,.app-ed:not(.is-past):not(.m-open) .ae-nav a:focus-visible,.app-ed:not(.is-past):not(.m-open) .ae-bar-in > a[href="#home"]:hover,.app-ed:not(.is-past):not(.m-open) .ae-lang button:hover{background-color:transparent !important} /* over the home portrait the bar is in difference mode: these are the inverses of dark #121212 and light #F4F4F4, so what shows is the same dark box as everywhere else */}
+.app-ed:not(.is-past):not(.m-open) .ae-nav a:hover,.app-ed:not(.is-past):not(.m-open) .ae-nav a:focus-visible,.app-ed:not(.is-past):not(.m-open) .ae-bar-in > a[href="#home"]:hover,.app-ed:not(.is-past):not(.m-open) .ae-lang button:hover{background-color:transparent !important} /* over the home portrait the bar is in difference mode: these are the inverses of dark #0A0A0A and light #F4F4F4, so what shows is the same dark box as everywhere else */}
 /* the bar always sits on its own compositing layer, so its type is drawn the same way with or without the inversion: no change of weight on hover */
 .ae-bar{will-change:transform}
 .ae-bar-in{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
@@ -134,14 +134,14 @@ html,body{margin:0;background:#F4F4F4}
 
 /* hover: a dark marker stroke drawn left to right; it inverts what it covers (difference), so the label turns light exactly where the stroke has passed */
 .app-ed .ae-nav a,.app-ed .ae-bar-in > a[href="#home"],.app-ed .ae-lang button{position:relative}
-.app-ed .ae-nav a::before,.app-ed .ae-bar-in > a[href="#home"]::before,.app-ed .ae-lang button::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E8E8E8;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+.app-ed .ae-nav a::before,.app-ed .ae-bar-in > a[href="#home"]::before,.app-ed .ae-lang button::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
 @media (hover: hover) and (pointer: fine){.app-ed .ae-nav a:hover::before,.app-ed .ae-bar-in > a[href="#home"]:hover::before,.app-ed .ae-lang button:hover::before,.app-ed .ae-nav a:focus-visible::before,.app-ed .ae-bar-in > a[href="#home"]:focus-visible::before,.app-ed .ae-lang button:focus-visible::before{transform:scaleX(1)}}
 .app-ed .ae-nav a:active::before,.app-ed .ae-bar-in > a[href="#home"]:active::before,.app-ed .ae-lang button:active::before{transform:scaleX(1)}
 
 /* burger menu: no item stays marked; a tapped item gets the marker stroke (light on the dark panel, the label turns dark under it) before the page changes */
 .ae-menu nav a.is-cur b{background:none !important;color:inherit !important}
 .ae-menu nav a b{position:relative}
-.ae-menu nav a b::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E8E8E8;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+.ae-menu nav a b::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
 .ae-menu nav a[data-tap] b::before,.ae-menu nav a:active b::before{transform:scaleX(1)}
 @media (hover: hover) and (pointer: fine){.ae-menu nav a:hover b::before{transform:scaleX(1)}}
 

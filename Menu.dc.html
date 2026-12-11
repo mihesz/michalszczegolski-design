@@ -35,7 +35,7 @@ html:not(:has(.app-ed)) *,html:not(:has(.app-ed)) *::before,html:not(:has(.app-e
 .mn-b{transition:box-shadow .35s ease}
 .mn.is-off .mn-b{box-shadow:0 0 0 3px #E3E3E3,0 0 0 0 transparent,0 0 0 0 transparent}
 .mn.is-off .am{--rg:3px}
-.mn-b:focus-visible{outline:2px solid #121212;outline-offset:3px}
+.mn-b:focus-visible{outline:2px solid #0A0A0A;outline-offset:3px}
 .am{position:fixed;inset:0;z-index:80;pointer-events:none;visibility:hidden;transition:visibility 0s linear .75s;--m:clamp(14px,1.25vw,24px);--bs:56px;--mw:440px;--mh:588px;font-family:Inter,system-ui,sans-serif}
 .am.is-open{visibility:visible;pointer-events:auto;transition:visibility 0s}
 .am-catch{position:absolute;inset:0}
@@ -67,8 +67,8 @@ html:not(:has(.app-ed)) *,html:not(:has(.app-ed)) *::before,html:not(:has(.app-e
 .am-i.is-sep{margin-top:8px;box-shadow:0 -1px 0 rgba(255,255,255,.1)}
 @media (max-width: 899px){.am{--bs:56px;--mw:calc(100vw - 2 * var(--m));--mh:620px}.am{--rg:8px}.am-i{font-size:32px;height:68px}}
 @media (prefers-reduced-motion: reduce){.am-ring,.am-shape,.am-i,.am-bar{transition:none !important}}
-.mn-b.mn-b,.am-shape.am-shape{background:linear-gradient(rgba(12,12,12,.5),rgba(12,12,12,.5)),url(assets/3f87ba03a506db899c1fddba4fd37080.webp) repeat 0 0 / 256px 256px,#0c0c0c}
-.am.is-open .am-shape.am-shape{background:linear-gradient(rgba(12,12,12,.5),rgba(12,12,12,.5)),url(assets/3f87ba03a506db899c1fddba4fd37080.webp) repeat 0 0 / 256px 256px,#0c0c0c;-webkit-backdrop-filter:none;backdrop-filter:none}
+.mn-b.mn-b,.am-shape.am-shape{background:linear-gradient(rgba(12,12,12,.5),rgba(12,12,12,.5)),url(assets/3f87ba03a506db899c1fddba4fd37080.webp) repeat 0 0 / 256px 256px,#0A0A0A}
+.am.is-open .am-shape.am-shape{background:linear-gradient(rgba(12,12,12,.5),rgba(12,12,12,.5)),url(assets/3f87ba03a506db899c1fddba4fd37080.webp) repeat 0 0 / 256px 256px,#0A0A0A;-webkit-backdrop-filter:none;backdrop-filter:none}
 .mn.is-bare .mn-b.mn-b{background:transparent !important;box-shadow:none !important}
 .mn.is-bare .mn-b i{transition:background-color .3s ease}
 .mn.is-bare.tone-dark .mn-b i{background:#161616}
@@ -150,7 +150,7 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 .mn.is-bare .mn-b.mn-b.mn-b.mn-b,.mn.is-bare.tone-dark .mn-b.mn-b.mn-b.mn-b{background:transparent !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;box-shadow:none !important}
 /* the burger's dark fill is its own layer, so the change between "bare on the photo" and "solid" is animated: the fill grows out of the button's centre (and shrinks back), like every other piece on the site */
 .mn .mn-b.mn-b.mn-b.mn-b.mn-b{background:transparent !important;isolation:isolate}
-.mn .mn-b::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(rgba(12,12,12,.5),rgba(12,12,12,.5)),url(assets/3f87ba03a506db899c1fddba4fd37080.webp) repeat 0 0 / 256px 256px,#0c0c0c;transform:scale(1);opacity:1;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .22s ease !important}
+.mn .mn-b::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(rgba(12,12,12,.5),rgba(12,12,12,.5)),url(assets/3f87ba03a506db899c1fddba4fd37080.webp) repeat 0 0 / 256px 256px,#0A0A0A;transform:scale(1);opacity:1;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .22s ease !important}
 .mn.is-bare .mn-b::before{transform:scale(.35);opacity:0;transition:transform .35s cubic-bezier(.4,0,.6,1),opacity .25s ease .05s !important}
 @media (prefers-reduced-motion: reduce){.mn .mn-b.mn-b::before{transition:none !important}}
 
@@ -185,13 +185,13 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 .am:not(.is-open) .am-bar.am-bar.am-bar{transition:transform .5s cubic-bezier(.65,0,.15,1) .25s !important}
 .am .am-bar.am-bar.am-bar{transition:transform .35s cubic-bezier(.2,.8,.2,1) !important}
 /* lime only as a fill (with black on it): never as text or a thin line on the light page */
-.mn-b:focus-visible{outline-color:#121212}
+.mn-b:focus-visible{outline-color:#0A0A0A}
 
 @keyframes mkWipe{from{background-size:0% 100%}to{background-size:100% 100%}} /* hover = a dark marker stroke drawn left to right across the label */
 
 /* hover: a dark marker stroke drawn left to right; it inverts what it covers (difference), so the label turns light exactly where the stroke has passed */
 .am-i{position:relative}
-.am-i::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E8E8E8;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+.am-i::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
 @media (hover: hover) and (pointer: fine){.am-i:hover::before,.am-i:focus-visible::before{transform:scaleX(1)}}
 .am-i:active::before{transform:scaleX(1)}
 </style>
