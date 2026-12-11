@@ -485,7 +485,7 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 <sc-for list="{{ items }}" as="p" hint-placeholder-count="6">
 <a class="ap-card" href="#project-{{ p.no }}" style="{{ p.gs }}">
 <div class="ph" style="{{ p.phs }}">
-<sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}"><img src="{{ p.img }}" alt="{{ p.alt }}" loading="lazy" decoding="async" style="{{ p.ts }}"></sc-if>
+<sc-if value="{{ p.img }}" hint-placeholder-val="{{ false }}"><img src="{{ p.img }}" alt="{{ p.alt }}" decoding="async" style="{{ p.ts }}"></sc-if>
 <sc-if value="{{ p.noImg }}" hint-placeholder-val="{{ true }}"><span class="ph-l" style="top: auto; bottom: 22px">[IMAGE]</span></sc-if>
 
 <span class="rnd"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12L12 4M6 4h6v6"></path></svg></span>
@@ -709,10 +709,11 @@ const w = this.wrap; if (!w) return;
 const els = w.querySelectorAll('.ap-card:not(.is-in), .ap-row:not(.is-in)');
 if (typeof IntersectionObserver === 'undefined') { els.forEach((el) => el.classList.add('is-in')); return; }
 if (!this.apSeenT) this.apSeenT = setTimeout(() => { if (w && w.dataset) w.dataset.seen = '1'; }, 2600); /* after the opening, thumbnails revealed on scroll wipe in at once */
-if (!this.io) this.io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); this.io.unobserve(en.target); } }), { threshold: 0, rootMargin: '0px 0px -12% 0px' });
+if (!this.io) this.io = new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-in'); this.io.unobserve(en.target); } }), { threshold: 0, rootMargin: '0px 0px 20% 0px' } /* a card that peeks in at the bottom is already there, so the page never looks like it ends at the first screen */);
 els.forEach((el) => this.io.observe(el));
+if (!this.apAllT) this.apAllT = setTimeout(() => { const w2 = this.wrap; if (w2) w2.querySelectorAll('.ap-card:not(.is-in)').forEach((el) => { el.classList.add('is-in'); if (this.io) this.io.unobserve(el); }); }, 1400); /* once the first screen has opened, every other card is in place too: scrolling never finds an empty grid */
 }
-componentWillUnmount() { window.removeEventListener('resize', this.fitRow); (this.fitT || []).forEach(clearTimeout); if (this.raf) cancelAnimationFrame(this.raf); if (this.io) this.io.disconnect(); }
+componentWillUnmount() { window.removeEventListener('resize', this.fitRow); clearTimeout(this.apAllT); (this.fitT || []).forEach(clearTimeout); if (this.raf) cancelAnimationFrame(this.raf); if (this.io) this.io.disconnect(); }
 renderVals() {
 const view = this.state.view || this.props.view || 'grid';
 const f = this.state.filter;
