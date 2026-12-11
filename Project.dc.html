@@ -808,6 +808,12 @@ video.pv-yt::-webkit-media-controls,video.pv-yt::-webkit-media-controls-start-pl
 /* film grain on every photo, the same as the home hero: neutral, moving */
 @keyframes heGrain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,4%)}80%{transform:translate(5%,2%)}100%{transform:translate(0,0)}}
 .pw .ph.ph.ph.ph::after,.pw .pv-th.pv-th::after,.pw .pv-tri .t.t::after,.pv-pop-win.pv-pop-win::after{display:block !important;content:'' !important;position:absolute !important;inset:-10% !important;z-index:3 !important;pointer-events:none !important;opacity:.2 !important;mix-blend-mode:overlay !important;background:none !important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.05' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E") !important;background-size:220px 220px !important;background-repeat:repeat !important;animation:none !important}@media (prefers-reduced-motion: reduce){.pw .ph.ph.ph.ph::after,.pw .pv-th.pv-th::after,.pw .pv-tri .t.t::after,.pv-pop-win.pv-pop-win::after{animation:none !important}}
+
+/* controls that sit on photos (Scroll to explore, viewer arrows and close): a solid black wipe and light type, never a blend that turns grey over a picture */
+.pw.pw.pw .pv-scroll,.pv-pop-nav.pv-pop-nav,.pv-pop-x.pv-pop-x{isolation:isolate}
+.pw.pw.pw .pv-scroll::before,.pv-pop-nav.pv-pop-nav::before,.pv-pop-x.pv-pop-x::before{background:#0A0A0A !important;mix-blend-mode:normal !important;z-index:-1 !important}
+.pw.pw.pw .pv-scroll:hover,.pw.pw.pw .pv-scroll:focus-visible,.pw.pw.pw .pv-scroll:active,.pv-pop-nav.pv-pop-nav:hover,.pv-pop-x.pv-pop-x:hover,.pv-pop-nav.pv-pop-nav:focus-visible,.pv-pop-x.pv-pop-x:focus-visible{color:#F4F4F4 !important;text-shadow:none !important;box-shadow:none !important}
+.pw.pw.pw .pv-scroll:hover svg,.pw.pw.pw .pv-scroll:focus-visible svg{filter:none !important}
 </style>
 </helmet>
 <div class="pw {{ skCls }} {{ fitClass }} {{ waitCls }}" ref="{{ wrapRef }}" style="{{ coverStyle }}">
@@ -844,7 +850,7 @@ video.pv-yt::-webkit-media-controls,video.pv-yt::-webkit-media-controls-start-pl
 
 
 <section class="pv-sec pv-about rv">
-<h2 class="pv-h2">About the project</h2>
+<h2 class="pv-h2">About</h2>
 <div class="pv-about-t"><sc-for list="{{ about }}" as="a" hint-placeholder-count="2"><p>{{ a }}</p></sc-for></div>
 </section>
 

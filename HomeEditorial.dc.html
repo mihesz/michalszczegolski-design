@@ -509,6 +509,11 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 @media (min-width: 1100px){.he-ct .he-st3{grid-column:3 / 13;font-size:clamp(56px,6.2vw,132px);line-height:1}.he-ct .he-mail{font-size:clamp(32px,3.7vw,78px)}.he-ct .he-links a{font-size:clamp(12px,.85vw,16px)}.he-ct .he-grid{row-gap:clamp(28px,3.2vw,64px)}} /* Contact: the message is set large enough to own the screen, no empty field around it */
 @media (max-width: 699px){.he-ct .he-grid{flex:1 0 auto;grid-template-rows:auto auto minmax(0,1fr) auto auto auto minmax(0,1.3fr);row-gap:28px}.he-ct .he-lab{grid-row:1}.he-ct .he-av{grid-row:2}.he-ct .he-st3{grid-row:4;font-size:12.4vw;line-height:1}.he-ct .he-mail{grid-row:5;font-size:6.5vw}.he-ct .he-links{grid-row:6;display:flex;flex-direction:column;align-items:flex-start;gap:18px}.he-ct .he-links a{font-size:12px}} /* phone Contact: the message set large and centred in the screen, links in a neat two-column block */
 @media (max-width: 699px){.he-dk .he-grid{row-gap:28px}.he-dk .he-st2{line-height:1.16}.he-sv{margin-top:32px !important}.he-sv-r,.he-sv-r:first-child{padding-top:28px;padding-bottom:28px}.he-sv-r:first-child{padding-top:0}.he-sv-r p{line-height:1.55}} /* phone What I do: more air between the heading, the statement and each service */
+
+/* the hero's Scroll cue may sit on the photo: solid black wipe, light type */
+.he.he a.he-scr{isolation:isolate}
+.he.he a.he-scr::before{background:#0A0A0A !important;mix-blend-mode:normal !important;z-index:-1 !important}
+.he.he a.he-scr:hover,.he.he a.he-scr:focus-visible,.he.he a.he-scr:active{color:#F4F4F4 !important;mix-blend-mode:normal !important}
 </style>
 </helmet>
 <div class="he {{ flowCls }} {{ inCls }} {{ darkCls }}" ref="{{ scRef }}" style="--accent: {{ acc }}">
