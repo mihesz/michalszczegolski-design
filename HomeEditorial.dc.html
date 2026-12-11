@@ -476,13 +476,36 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 }
 @media (prefers-reduced-motion: reduce){.he-tl *{transition:none !important}.he-tl.is-wait .he-tl-v,.he-tl.is-wait .he-tl-b{transform:none;clip-path:none}.he-tl.is-wait .he-tl-ax span,.he-tl.is-wait .he-tl-d,.he-tl.is-wait .he-tl-c{opacity:1;translate:none}}
 @media (min-width: 700px){.he-ct .he-grid{flex:1 0 auto;grid-template-rows:auto minmax(0,1fr) auto auto auto minmax(0,1fr)}.he-ct .he-lab,.he-ct .he-av{grid-row:1}.he-ct .he-st3{grid-row:3}.he-ct .he-mail{grid-row:4}.he-ct .he-links{grid-row:5}} /* tall screens: the heading stays put, the message sits in the middle of the space above the footer */
-@media (min-width: 700px) and (max-width: 1099px){.he-ex .he-ex-r{display:grid}.he-tl{display:none !important}.he-ex .he-ex-r + .he-ex-cl, .he-ex .he-ex-cl{margin-top:0}} /* narrower screens: the bars would be too short to name, so the jobs read as a list */
 /* section headings always clear the top bar: phones and tablets get a little extra room above them (a transparent edge, so each section keeps its own padding) */
 .he{--nx:0px}
 @media (max-width: 1099px){.he{--nx:28px}}
 @media (max-width: 699px){.he{--nx:36px}}
 #about .he-ab-pin,#projects > .he-pj-top,#services > .he-grid:first-child,#experience > .he-grid:first-child,#contact > .he-grid:first-child{border-top:var(--nx) solid transparent}
 @media (min-width: 700px) and (max-width: 1099px){.he-ct .he-grid{grid-template-rows:auto auto minmax(0,1fr) auto auto auto minmax(0,1fr)}.he-ct .he-av{grid-row:2;grid-column:1 / 13}.he-ct .he-st3{grid-row:4}.he-ct .he-mail{grid-row:5}.he-ct .he-links{grid-row:6}}
+/* timeline on every screen: a bar too short for its name (Greencell) carries it just outside, the date steps aside */
+.he-tl-b b{font-weight:inherit}
+@media (max-width: 1299px){.he-tl-b.is-narrow{overflow:visible;clip-path:inset(0 -320px 0 0)}.he-tl-b.is-narrow b{position:absolute;left:calc(100% + 10px);color:#0A0A0A}.he-tl-d.is-nx{margin-left:clamp(76px,8vw,100px)}}
+@media (max-width: 699px){
+.he-tl{display:block;padding:4px var(--px) 8px}
+.he-tl-in{position:relative}
+.he-tl-v{position:absolute;top:0;bottom:0;width:0;border-left:1px dashed #D8D8D8;pointer-events:none}
+.he-tl-r{position:relative;height:30px;margin-bottom:6px}
+.he-tl-b{position:absolute;top:0;bottom:0;display:flex;align-items:center;padding:0 8px;box-sizing:border-box;background:#0A0A0A;color:#F4F4F4;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:13px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden}
+.he-tl-b.is-open{background:var(--bg);color:#0A0A0A;border:1px solid #0A0A0A}
+.he-tl-d,.he-tl-dt{display:none}
+.he-tl-ax{position:relative;height:28px;margin-top:2px}
+.he-tl-ax span{position:absolute;top:50%;transform:translate(-50%,-50%);color:var(--mut);background:var(--bg);font-size:9px;padding:0 2px}
+.he-tl-ax span:nth-child(even){display:none}
+.he-tl-v,.he-tl-ax span,.he-tl-b{transition-timing-function:cubic-bezier(.22,1,.36,1)}
+.he-tl.is-wait .he-tl-v{transform:scaleY(0)}
+.he-tl-v{transform-origin:50% 0;transition:transform .9s calc(var(--k,0) * .03s)}
+.he-tl.is-wait .he-tl-ax span{opacity:0}
+.he-tl-ax span{transition:opacity .6s calc(.2s + var(--k,0) * .03s)}
+.he-tl.is-wait .he-tl-b{clip-path:inset(0 100% 0 0)}
+.he-tl-b{clip-path:inset(0 0 0 0);transition:clip-path 1s cubic-bezier(.65,0,.2,1) calc(.3s + var(--i,0) * .14s)}
+.he-tl-b.is-narrow{clip-path:inset(0 -320px 0 0)}
+.he-ex .he-ex-r:first-of-type{border-top:1px solid var(--hair)}
+}
 </style>
 </helmet>
 <div class="he {{ flowCls }} {{ inCls }} {{ darkCls }}" ref="{{ scRef }}" style="--accent: {{ acc }}">
@@ -544,7 +567,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 </section>
 <section class="he-ex" id="experience">
 <div class="he-grid"><h2 class="he-m he-lab"><i>(05)</i>Experience</h2></div>
-<div class="he-tl {{ tlCls }}" aria-label="Career timeline" ref="{{ tlRef }}"><div class="he-tl-in"><sc-for list="{{ tlYears }}" as="y"><i class="he-tl-v" style="{{ y.ln }}"></i></sc-for><sc-for list="{{ tlBars }}" as="b"><div class="he-tl-r"><span class="he-tl-b {{ b.cls }}" style="{{ b.st }}">{{ b.name }}</span><span class="he-m he-tl-d {{ b.dcls }}" style="{{ b.dst }}">{{ b.dates }}</span></div></sc-for><div class="he-tl-ax"><sc-for list="{{ tlYears }}" as="y"><span class="he-m" style="{{ y.lb }}">{{ y.y }}</span></sc-for></div></div><div class="he-tl-dt"><sc-for list="{{ tlInfo }}" as="j"><div class="he-tl-c" style="{{ j.cst }}"><h3>{{ j.name }}</h3><p class="he-m">{{ j.role }}<span>{{ j.place }}</span></p><p class="he-tl-p">{{ j.desc }}</p></div></sc-for></div></div> <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="4">
+<div class="he-tl {{ tlCls }}" aria-label="Career timeline" ref="{{ tlRef }}"><div class="he-tl-in"><sc-for list="{{ tlYears }}" as="y"><i class="he-tl-v" style="{{ y.ln }}"></i></sc-for><sc-for list="{{ tlBars }}" as="b"><div class="he-tl-r"><span class="he-tl-b {{ b.cls }}" style="{{ b.st }}"><b>{{ b.name }}</b></span><span class="he-m he-tl-d {{ b.dcls }}" style="{{ b.dst }}">{{ b.dates }}</span></div></sc-for><div class="he-tl-ax"><sc-for list="{{ tlYears }}" as="y"><span class="he-m" style="{{ y.lb }}">{{ y.y }}</span></sc-for></div></div><div class="he-tl-dt"><sc-for list="{{ tlInfo }}" as="j"><div class="he-tl-c" style="{{ j.cst }}"><h3>{{ j.name }}</h3><p class="he-m">{{ j.role }}<span>{{ j.place }}</span></p><p class="he-tl-p">{{ j.desc }}</p></div></sc-for></div></div> <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="4">
 <div class="he-ex-r he-grid"><span class="he-m">{{ j.years }}</span><h3>{{ j.name }}</h3><div class="he-m he-rl">{{ j.role }}<span>{{ j.place }}</span></div><p>{{ j.desc }}</p></div>
 </sc-for>
 <div class="he-ex-cl"><p class="he-m he-ex-cll">Clients &amp; brands</p><div class="he-cl" aria-label="Selected clients and brands"><span>FIBARO</span><span>Greencell</span><span>Tytan Professional</span><span>2s.design</span><span>Elapse</span><span>Dobnel</span><span>Agamemnon X-Bag</span><span>Notomi</span></div></div>
@@ -628,7 +651,7 @@ acc: this.props.accent || '#C5FF1F', scRef: (el) => { this.sc = el; }, own: !thi
 rows: P.map((p, i) => ({ snap: 'top: calc(' + i + ' * max(100vh, 560px))', no: '(0' + (i + 1) + ' / 0' + P.length + ')', code: p[1], yr: p[2], client: p[3], name: p[4], type: 'Industrial design', href: '#project-' + p[0], open: 'Open project: ' + p[4], img: B(p[5]), card: B(p[6]), img2: B(p[7]), s2: p[8], alt: p[9] })),
 tlCls: this.state.tlIn ? 'is-on' : 'is-wait', tlRef: (el) => { if (el === this.tlEl) return; if (this.tlIo) this.tlIo.disconnect(); this.tlEl = el; if (!el || this.state.tlIn) return; if (!('IntersectionObserver' in window)) { this.setState({ tlIn: true }); return; } this.tlIo = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { this.tlIo.disconnect(); this.setState({ tlIn: true }); } }, { threshold: 0.2 }); this.tlIo.observe(el); }, /* the timeline draws itself once, the first time it comes into view */
 tlYears: Array.from({ length: 14 }, (_, k) => ({ y: k < 13 ? String(2014 + k) : '', ln: 'left: ' + (k / 13 * 100).toFixed(4) + '%; --k: ' + k, lb: k < 13 ? 'left: ' + ((k + .5) / 13 * 100).toFixed(4) + '%; --k: ' + k : 'display: none' })),
-tlBars: [['FIBARO', 2014.17, 2019.37, 'Mar 2014 — May 2019'], ['Greencell', 2019.42, 2020.37, 'Jun 2019 — May 2020'], ['2s.design', 2020.67, 2026.87, 'Sep 2020 — Nov 2026'], ['Freelance', 2014, 2026.95, '2014 — Now', 1]].map((b, i) => { const l = (b[1] - 2014) / 13 * 100, w = (b[2] - b[1]) / 13 * 100, r = 100 - l - w, open = !!b[4]; return { name: b[0], dates: b[3], cls: open ? 'is-open' : '', st: 'left: ' + l.toFixed(3) + '%; width: ' + w.toFixed(3) + '%; --i: ' + i, dcls: open ? 'is-in' : '', dst: '--i: ' + i + '; ' + (open ? 'right: calc(' + r.toFixed(3) + '% + 18px)' : (b[2] < 2022.5 ? 'left: calc(' + (l + w).toFixed(3) + '% + 16px)' : 'right: calc(' + (100 - l).toFixed(3) + '% + 16px)')) }; }), /* Experience as a timeline: one bar per job on a 2014 to 2026 axis, freelance alongside the whole way */
+tlBars: [['FIBARO', 2014.17, 2019.37, 'Mar 2014 — May 2019'], ['Greencell', 2019.42, 2020.37, 'Jun 2019 — May 2020'], ['2s.design', 2020.67, 2026.87, 'Sep 2020 — Nov 2026'], ['Freelance', 2014, 2026.95, '2014 — Now', 1]].map((b, i) => { const l = (b[1] - 2014) / 13 * 100, w = (b[2] - b[1]) / 13 * 100, r = 100 - l - w, open = !!b[4]; return { name: b[0], dates: b[3], cls: open ? 'is-open' : (b[2] - b[1] < 1.6 ? 'is-narrow' : ''), st: 'left: ' + l.toFixed(3) + '%; width: ' + w.toFixed(3) + '%; --i: ' + i, dcls: open ? 'is-in' : (b[2] - b[1] < 1.6 ? 'is-nx' : ''), dst: '--i: ' + i + '; ' + (open ? 'right: calc(' + r.toFixed(3) + '% + 18px)' : (b[2] < 2022.5 ? 'left: calc(' + (l + w).toFixed(3) + '% + 16px)' : 'right: calc(' + (100 - l).toFixed(3) + '% + 16px)')) }; }), /* Experience as a timeline: one bar per job on a 2014 to 2026 axis, freelance alongside the whole way */
 tlInfo: [['FIBARO', 'Industrial Designer', 'Poznań', 2], ['Greencell', 'Industrial Designer', 'Kraków', 1], ['2s.design', 'Senior Industrial Designer', 'Warsaw', 0], ['Freelance', 'Industrial, 3D & Digital Designer', 'Independent', 3]].map((a) => ({ name: a[0], role: a[1], place: a[2], desc: [
 'Senior designer at a Warsaw product design studio — leading industrial design for client products, including medical devices, from concept to production.',
 'In-house industrial design for Greencell power and charging products, from concept and form to production-ready design.',
