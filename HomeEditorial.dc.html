@@ -376,8 +376,8 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he .he-pj-rail::after{content:'';flex:0 0 calc(14% - 12px)} /* the last card can come all the way to the left, in line with the others */
 .he.he .he-pj-end{gap:12px;padding-top:8px}
 .he.he .he-pj-end a.he-ul{display:flex;width:100%;justify-content:space-between;align-items:center;box-sizing:border-box;padding:16px 18px;border:1px solid #0A0A0A;background:transparent;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#0A0A0A}
-.he.he .he-pj-end a.he-ul::before{display:none}
-.he.he .he-pj-end a.he-ul:active{background:#0A0A0A;color:#F4F4F4}
+.he.he .he-pj-end a.he-ul::before{display:block}
+.he.he .he-pj-end a.he-ul:active::before{transform:scaleX(1)} /* the same dark marker wipe as every other link, on tap too */
 } /* phone: only View project opens it, so a swipe that ends on the last card never opens it by accident */
 .he-ab.he-abp{padding-bottom:0}
 .he-abp .he-fl{margin-top:clamp(36px,3vw,56px) !important;margin-bottom:clamp(36px,3vw,56px) !important} /* room for the levitation: the floating products never drift into the headline or the facts */
@@ -506,6 +506,9 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-tl-b.is-narrow{clip-path:inset(0 -320px 0 0)}
 .he-ex .he-ex-r:first-of-type{border-top:1px solid var(--hair)}
 }
+@media (min-width: 1100px){.he-ct .he-st3{grid-column:3 / 13;font-size:clamp(56px,6.2vw,132px);line-height:1}.he-ct .he-mail{font-size:clamp(32px,3.7vw,78px)}.he-ct .he-links a{font-size:clamp(12px,.85vw,16px)}.he-ct .he-grid{row-gap:clamp(28px,3.2vw,64px)}} /* Contact: the message is set large enough to own the screen, no empty field around it */
+@media (max-width: 699px){.he-ct .he-grid{flex:1 0 auto;grid-template-rows:auto auto minmax(0,1fr) auto auto auto minmax(0,1.3fr);row-gap:28px}.he-ct .he-lab{grid-row:1}.he-ct .he-av{grid-row:2}.he-ct .he-st3{grid-row:4;font-size:12.4vw;line-height:1}.he-ct .he-mail{grid-row:5;font-size:6.5vw}.he-ct .he-links{grid-row:6;display:flex;flex-direction:column;align-items:flex-start;gap:18px}.he-ct .he-links a{font-size:12px}} /* phone Contact: the message set large and centred in the screen, links in a neat two-column block */
+@media (max-width: 699px){.he-dk .he-grid{row-gap:28px}.he-dk .he-st2{line-height:1.16}.he-sv{margin-top:32px !important}.he-sv-r,.he-sv-r:first-child{padding-top:28px;padding-bottom:28px}.he-sv-r:first-child{padding-top:0}.he-sv-r p{line-height:1.55}} /* phone What I do: more air between the heading, the statement and each service */
 </style>
 </helmet>
 <div class="he {{ flowCls }} {{ inCls }} {{ darkCls }}" ref="{{ scRef }}" style="--accent: {{ acc }}">
