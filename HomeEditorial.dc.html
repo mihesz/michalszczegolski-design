@@ -3,14 +3,11 @@
 <head>
 <meta charset="utf-8">
 <title>Michał Szczególski — Home, editorial version (square, full-bleed)</title>
-<script src="./support.js"></script>
+<script src="./vendor/react.js"></script><script src="./vendor/react-dom.js"></script><script src="./assets/blobs.js"></script><script src="./support.js"></script>
 </head>
 <body>
 <x-dc>
 <helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;family=Inter:wght@400;500&amp;display=swap" rel="stylesheet">
 <style>
 html,body{margin:0;height:100%;background:#F4F4F4}
 /* One system for the whole page: no rounded corners, no insets or notches; a 12-column grid, hairlines, a tight grotesque for display and a monospace for every label */
@@ -24,7 +21,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-m{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(11px,.7vw,13px);font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.5;margin:0}
 .he-d{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.03;margin:0}
 .he-ph{position:relative;display:block;overflow:hidden;background:transparent}
-.he-ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(/_blob/3f87ba03a506db899c1fddba4fd37080) repeat 0 0 / 256px 256px}
+.he-ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/3f87ba03a506db899c1fddba4fd37080.webp) repeat 0 0 / 256px 256px}
 .he-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);padding-left:var(--px);padding-right:var(--px)}
 .he-lab{display:flex;gap:.9em}
 .he-lab i{font-style:normal;color:var(--mut)}
@@ -534,7 +531,7 @@ this.fxPlace = () => { const sc = this.sc, ph = sc && sc.querySelector('.he-top 
 }
 componentWillUnmount() { clearInterval(this.inIv); if (this.zOn) { const zr = this.pg() || document.documentElement; zr.removeAttribute('data-he-ztl'); zr.style.removeProperty('scroll-timeline'); } if (this.io) this.io.disconnect(); document.removeEventListener('scroll', this.onSc, { capture: true }); window.removeEventListener('resize', this.onSc); cancelAnimationFrame(this.raf); if (this.snapOn) this.snapOn.style.scrollSnapType = ''; clearTimeout(this.snapT); cancelAnimationFrame(this.glR); cancelAnimationFrame(this.capR); this.capOn = 0; clearTimeout(this.glT); document.removeEventListener('wheel', this.hsWheel, { capture: true }); document.removeEventListener('scroll', this.scAt, { capture: true }); document.removeEventListener('touchstart', this.rlTs, { capture: true }); document.removeEventListener('touchmove', this.rlTm, { capture: true }); document.removeEventListener('touchstart', this.hsTs, { capture: true }); document.removeEventListener('touchmove', this.hsTm, { capture: true }); }
 renderVals() {
-const B = (id) => '/_blob/' + id;
+const B = (id) => ((window.__BLOB || {})[id] || ('assets/' + id));
 /* the second image of every row is a photo shown on that project's own page */
 const P = [
 ['12', 'PacePal', '’21', 'Concept', 'PacePal', '6985e242642ed59f682ac792a8c9fb87', '9e3905cffbb37945166dc4b279582e98', '3221df2975ef85a679891c529f177f10', 'object-fit: contain; background: #fff', 'PacePal in use in a bedroom'],
@@ -553,7 +550,7 @@ const HERO = { d: '0,0,0.95', m: '0,-15,0.76' }; /* portrait framing 'x,y,zoom' 
 const hp = (s, d) => { const a = String(s || '').split(',').map(Number); return a.length === 3 && a.every((v) => isFinite(v)) ? a : d.split(',').map(Number); };
 const hd = hp(this.props.heroD, HERO.d), hm = hp(this.props.heroM, HERO.m);
 const heroSt = '--hx: ' + hd[0] + '; --hy: ' + hd[1] + '; --hz: ' + hd[2] + '; --hxm: ' + hm[0] + '; --hym: ' + hm[1] + '; --hzm: ' + hm[2]; /* the whole photo is laid out at cover size x zoom: zooming out shows more of it, never a cut edge */
-return { heroSt, heroImg: this.props.heroImg || (this.props.heroAlt === 'dark' ? '/_blob/e476ca4740449931ce30c8de70553fc3' : '/_blob/a6c2dc6ad5127b2bd43fb15744cc22c5'), heroCls: this.props.heroAlt === 'dark' ? 'ph-dark' : 'ph-alt', darkCls: this.props.heroAlt === 'dark' ? 'he-dark' : '',
+return { heroSt, heroImg: this.props.heroImg || (this.props.heroAlt === 'dark' ? 'assets/e476ca4740449931ce30c8de70553fc3.webp' : 'assets/a6c2dc6ad5127b2bd43fb15744cc22c5.webp'), heroCls: this.props.heroAlt === 'dark' ? 'ph-dark' : 'ph-alt', darkCls: this.props.heroAlt === 'dark' ? 'he-dark' : '',
 acc: this.props.accent || '#C5FF1F', scRef: (el) => { this.sc = el; }, own: !this.props.embedded, inCls: this.state.in ? 'he-in' : '', flowCls: this.props.embedded ? 'he-flow' : '', go: go, floats: floats, abCls: pin ? 'he-abp' : '', mailCls: this.state.copied ? 'is-copied' : '', mailSr: this.state.copied ? 'E-mail address copied to clipboard' : '', mailTip: 'Click to copy the address', mailClick: (e) => { /* desktop (mouse): the address is copied, most people write from webmail; phone (touch): the mail app opens as usual. 'Write an e-mail' below always opens the mail app */ const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches; if (!fine) return; e.preventDefault(); const a = 'michalszczegolski@gmail.com'; const ok = () => { clearTimeout(this.cpT); this.setState({ copied: true }); this.cpT = setTimeout(() => this.setState({ copied: false }), 1800); }; /* older copy route: works where the clipboard API is blocked (an embedded frame, a page without https) */ const old = () => { let done = false; try { const ta = document.createElement('textarea'); ta.value = a; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none'; document.body.appendChild(ta); ta.select(); done = document.execCommand('copy'); ta.remove(); } catch (er) {} if (done) ok(); else window.location.href = 'mailto:' + a; }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(a).then(ok, old); else old(); }, tog: () => this.setState({ menu: !this.state.menu }), setEn: () => this.setState({ lang: 'en' }), setPl: () => this.setState({ lang: 'pl' }), enCls: this.state.lang === 'en' ? 'is-on' : '', plCls: this.state.lang === 'pl' ? 'is-on' : '', enOn: this.state.lang === 'en' ? 'true' : 'false', plOn: this.state.lang === 'pl' ? 'true' : 'false', menuOpen: open ? 'true' : 'false', menuHidden: open ? 'false' : 'true', menuCls: open ? 'is-open' : '',
 rows: P.map((p, i) => ({ snap: 'top: calc(' + i + ' * max(100vh, 560px))', no: '(0' + (i + 1) + ' / 0' + P.length + ')', code: p[1], yr: p[2], client: p[3], name: p[4], type: 'Industrial design', href: '#project-' + p[0], open: 'Open project: ' + p[4], img: B(p[5]), card: B(p[6]), img2: B(p[7]), s2: p[8], alt: p[9] })),
 jobs: [
