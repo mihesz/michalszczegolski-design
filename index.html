@@ -247,6 +247,8 @@ this.go('all'); return;
 const m = /^project-(\d+)$/.exec(id);
 if (m) {
 e.preventDefault();
+if (a.classList.contains('he-ph') && a.closest('.he-pj-rail') && getComputedStyle(a.closest('.he-pj-rail')).display === 'flex') return; /* phone cards: the picture is not a link, only the View project button opens a project */
+if (e.detail > 0 && (Date.now() - (window.__pjScrollAt || 0) < 350 || (this.pd && Math.hypot(e.clientX - this.pd[0], e.clientY - this.pd[1]) > 10) || (this.tMv && Date.now() - this.tMv < 900) || (this.tT0 && Date.now() - this.tT0 < 1500 && (Date.now() - this.tT0 > 450 || !(this.tEl && a.contains(this.tEl)))))) return; /* on a phone a project opens only from a short, still tap that began on its View project link */ /* a finger that was scrolling (or still moving) never opens a project */
 let origin = s.origin;
 if (s.page === 'all') origin = 'all';
 else if (s.page === 'home') origin = a.closest && a.closest('.nt-br') ? 'hero' : 'section';
@@ -259,6 +261,7 @@ if (s.page !== 'home' && id && !(this.wrap && this.wrap.querySelector('#' + id))
 window.addEventListener('click', this.onDocClick, true);
 this.onPd = (e) => { this.pd = [e.clientX, e.clientY]; };
 window.addEventListener('pointerdown', this.onPd, true);
+this.onTs = (e) => { const t = e.touches && e.touches[0]; this.tS = t ? [t.clientX, t.clientY] : null; this.tMv = 0; this.tT0 = Date.now(); this.tEl = e.target; }; this.onTm = (e) => { const t = e.touches && e.touches[0]; if (t && this.tS && Math.hypot(t.clientX - this.tS[0], t.clientY - this.tS[1]) > 3) this.tMv = Date.now(); }; window.addEventListener('touchstart', this.onTs, { passive: true, capture: true }); window.addEventListener('touchmove', this.onTm, { passive: true, capture: true }); /* a finger that moved at all during the touch (a swipe at the end of the cards, a scroll lifted mid-way) is a scroll, never a tap on a project */
 this.lastY = 0;
 this.onScr = () => { if (this.scRaf) return; this.scRaf = requestAnimationFrame(() => { this.scRaf = 0; this.onScrNow(); }); };
 this.onScrNow = () => {
@@ -300,7 +303,7 @@ document.addEventListener('scroll', this.edScr, { passive: true, capture: true }
 this.onKey = (e) => { if (e.key === 'Escape' && this.state.menu) this.setState({ menu: false }); };
 window.addEventListener('keydown', this.onKey);
 }
-componentWillUnmount() { document.removeEventListener('scroll', this.edScr, { capture: true }); window.removeEventListener('resize', this.edScr); clearTimeout(this.warmT); window.removeEventListener('pointerover', this.onIntent, { capture: true }); window.removeEventListener('touchstart', this.onIntent, { capture: true }); window.removeEventListener('click', this.onDocClick, true); window.removeEventListener('pointerdown', this.onPd, true); window.removeEventListener('scroll', this.onScr, { capture: true }); window.removeEventListener('keydown', this.onKey); window.removeEventListener('popstate', this.onPop); }
+componentWillUnmount() { window.removeEventListener('touchstart', this.onTs, { capture: true }); window.removeEventListener('touchmove', this.onTm, { capture: true }); document.removeEventListener('scroll', this.edScr, { capture: true }); window.removeEventListener('resize', this.edScr); clearTimeout(this.warmT); window.removeEventListener('pointerover', this.onIntent, { capture: true }); window.removeEventListener('touchstart', this.onIntent, { capture: true }); window.removeEventListener('click', this.onDocClick, true); window.removeEventListener('pointerdown', this.onPd, true); window.removeEventListener('scroll', this.onScr, { capture: true }); window.removeEventListener('keydown', this.onKey); window.removeEventListener('popstate', this.onPop); }
 renderVals() {
 const s = this.state;
 return {
