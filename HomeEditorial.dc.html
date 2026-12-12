@@ -9,6 +9,9 @@
 <x-dc>
 <helmet>
 <style>
+@supports (height:100svh){:root{--svh:100svh}}
+@media (min-width:700px) and (max-aspect-ratio:5/8){:root{--vh:80vw;--svh:80vw}}
+
 html,body{margin:0;height:100%;background:#F4F4F4}
 /* One system for the whole page: no rounded corners, no insets or notches; a 12-column grid, hairlines, a tight grotesque for display and a monospace for every label */
 .he{--accent:#C5FF1F;--ink:#0A0A0A;--bg:#F4F4F4;--mut:#696969;--hair:#D8D8D8;--g:clamp(14px,1.6vw,32px);--px:clamp(20px,2.2vw,44px);position:relative;height:100vh;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -70,7 +73,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-menu nav i{font-style:normal;color:#878787;letter-spacing:.02em}
 .he-menu p{color:#878787}
 /* 1 — hero: full-bleed portrait, small notes on the grid, the surname set across the lower edge */
-.he-top{position:relative;height:100vh;min-height:560px;overflow:hidden;background:#F4F4F4}
+.he-top{position:relative;height:var(--vh,100vh);min-height:560px;overflow:hidden;background:#F4F4F4}
 .he-top .he-ph{position:absolute;inset:0}
 .he-top .he-ph img{position:absolute;inset:0;object-position:50% 30%;--hW:calc((100cqh * 2.6) * var(--hz,1));--hH:calc(var(--hW) / 2.6);inset:auto;width:var(--hW);height:calc(var(--hH) * 1.25);max-width:none;object-fit:fill;left:calc((100cqw - var(--hW)) / 2);top:calc((100cqh - var(--hH)) * .3 - var(--hH) * .25);translate:calc(var(--hx,0) * 1cqw) calc(var(--hy,4) * 1cqh);transform:scale(calc(1.04 + var(--s,0) * .08));transform-origin:50% 48%} /* the photo carries 25% extra backdrop above the original frame, so moving it down never shows an edge */
 .he-top .he-ph{container-type:size;background:#F4F4F4} /* the light portrait's own backdrop */
@@ -114,7 +117,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 /* film grain on every photo, the same as the hero: neutral (does not brighten or darken), moving */
 .he .he-ph:not(.ph-alt):not(.ph-dark)::after{display:block;content:'';position:absolute;inset:-10%;z-index:3;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.05' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='1 0 0 0 0  1 0 0 0 0  1 0 0 0 0  0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url%28%23n%29'/%3E%3C/svg%3E");background-size:220px 220px;background-repeat:repeat;animation:none}@media (prefers-reduced-motion: reduce){.he .he-ph:not(.ph-alt):not(.ph-dark)::after{animation:none}}
 @keyframes heZoom{from{scale:1.04}to{scale:1.12}} /* the hero zoom, tied to the scroll by the browser itself */
-@supports (animation-timeline: scroll()){[data-he-ztl] .he-top .he-ph img:not(.he-ph-bg),[data-he-ztl] .he-fx{transform:none;animation:heZoom linear both;animation-timeline:--hePg;animation-range:0px 100vh}[data-he-ztl] .he.he-in .he-top .he-ph img:not(.he-ph-bg){animation:heWipe 1.2s cubic-bezier(.16,1,.3,1) both,heZoom linear both;animation-timeline:auto,--hePg;animation-range:normal,0px 100vh}}
+@supports (animation-timeline: scroll()){[data-he-ztl] .he-top .he-ph img:not(.he-ph-bg),[data-he-ztl] .he-fx{transform:none;animation:heZoom linear both;animation-timeline:--hePg;animation-range:0px var(--vh,100vh)}[data-he-ztl] .he.he-in .he-top .he-ph img:not(.he-ph-bg){animation:heWipe 1.2s cubic-bezier(.16,1,.3,1) both,heZoom linear both;animation-timeline:auto,--hePg;animation-range:normal,0px var(--vh,100vh)}}
 @keyframes heDrift{0%{transform:translate3d(0,0,0) rotate(0deg)}33%{transform:translate3d(calc(var(--dx,10px) * 1.2),calc(var(--dy,-14px) * 2.2),0) rotate(var(--r,1deg))}66%{transform:translate3d(calc(var(--dx,10px) * -.8),calc(var(--dy,-14px) * .9),0) rotate(calc(var(--r,1deg) * -.6))}100%{transform:translate3d(calc(var(--dx,10px) * .5),calc(var(--dy,-14px) * -1.4),0) rotate(calc(var(--r,1deg) * .4))}} /* levitation: each product drifts slowly on its own path, a little up and down, a little sideways, with a slight tilt */
 @media (prefers-reduced-motion: reduce){.he-fl .he-ph{animation:none}}
 .he-list{grid-column:7 / 10;align-self:start;border-top:1px solid var(--hair);margin:0}
@@ -128,7 +131,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 /* 3 — selected projects: full-height rows that stack; each new row slides over the previous one, whose photo eases back */
 .he-pj{position:relative;z-index:2;background:var(--bg);padding-bottom:0}
 .he-pj-top{display:flex;justify-content:space-between;padding:clamp(40px,5.5vw,110px) var(--px) clamp(20px,2vw,40px)} /* the title sits as far from the section's top as every other section title */
-.he-row{position:sticky;top:0;height:100vh;min-height:560px;align-items:center;background:var(--bg);border-top:1px solid var(--hair);overflow:hidden}
+.he-row{position:sticky;top:0;height:var(--vh,100vh);min-height:560px;align-items:center;background:var(--bg);border-top:1px solid var(--hair);overflow:hidden}
 .he-code{grid-column:1 / 5}
 .he-code .he-d{font-size:clamp(30px,3.4vw,68px)}
 .he-code sup{font-family:'JetBrains Mono',monospace;font-size:.3em;font-weight:500;letter-spacing:0;vertical-align:top;margin-left:.3em;color:var(--mut)}
@@ -244,7 +247,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 @media (max-width: 699px){
 .he-role{bottom:84px;font-size:11vw;line-height:.88}
 .he-role b,.he-role em{font-size:3.2vw}
-.he-top{--wf:min(15.5vw,calc((100vh - 110px) / 7.6))}
+.he-top{--wf:min(15.5vw,calc((var(--vh,100vh) - 110px) / 7.6))}
 /* phone: the surname runs vertically down the right edge */
 .he-c1{display:none}
 .he-c2{bottom:24px}
@@ -270,7 +273,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-code,.he-row > .he-ph,.he-side{grid-column:1}
 .he-code{padding-right:22vw} /* long names never run under the (04 / 06) counter */
 .he-code .he-d{font-size:8.6vw}
-.he-row > .he-ph{aspect-ratio:4 / 5;max-height:calc(100vh - 300px)}
+.he-row > .he-ph{aspect-ratio:4 / 5;max-height:calc(var(--vh,100vh) - 300px)}
 .he-row .he-iw{display:none}
 .he-row .he-ic{display:block}
 .he-side{flex-direction:row;justify-content:space-between;align-items:flex-end}
@@ -299,17 +302,17 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-ex-r h3,.he-code .he-d{letter-spacing:-.012em}
 }
 /* phones whose browser bar sits over the page (Chrome on Android with the address bar at the bottom, Safari): full-screen blocks use the small viewport height, so their lower edge — the surname, the Scroll cue, the lower part of a project row — is never hidden behind the bar and nothing jumps when the bar slides away */
-@supports (height: 100svh){
-.he-top,.he-row{height:100svh}
+@supports (height: var(--svh,var(--vh,100vh))){
+.he-top,.he-row{height:var(--svh,var(--vh,100vh))}
 .he-menu-in{height:100dvh}
-@media (max-width: 699px){.he-top{--wf:min(15.5vw,calc((100svh - 110px) / 7.6))}.he-row > .he-ph{max-height:calc(100svh - 300px)}}
+@media (max-width: 699px){.he-top{--wf:min(15.5vw,calc((var(--svh,var(--vh,100vh)) - 110px) / 7.6))}.he-row > .he-ph{max-height:calc(var(--svh,var(--vh,100vh)) - 300px)}}
 }
 /* hover on a project photo: same as the All projects tiles — the photo eases in inside its frame */
 .he-row a.he-ph img{transition:transform .9s cubic-bezier(.2,.8,.2,1)}
 @media (hover: hover) and (pointer: fine) and (min-width: 900px){.he-row a.he-ph:hover img,.he-row a.he-ph:focus-visible img{transform:scale(1.035)}} /* not on phones */
 /* phone: the project photo always takes the full column width (cropped in height when the screen is short), and the row keeps room for its caption */
-@media (max-width: 699px){.he .he-row > .he-ph{width:100%;aspect-ratio:auto;max-height:none;height:min(calc((100vw - 2 * var(--px)) * 1.25),calc(100vh - 360px))}}
-@supports (height: 100svh){@media (max-width: 699px){.he .he-row > .he-ph{height:min(calc((100vw - 2 * var(--px)) * 1.25),calc(100svh - 360px))}}}
+@media (max-width: 699px){.he .he-row > .he-ph{width:100%;aspect-ratio:auto;max-height:none;height:min(calc((100vw - 2 * var(--px)) * 1.25),calc(var(--vh,100vh) - 360px))}}
+@supports (height: var(--svh,var(--vh,100vh))){@media (max-width: 699px){.he .he-row > .he-ph{height:min(calc((100vw - 2 * var(--px)) * 1.25),calc(var(--svh,var(--vh,100vh)) - 360px))}}}
 /* lime only as a fill (with black on it): never as text or a thin line on the light page */
 .he .he-big em,.he .he-step > .he-m,.he a.he-scr svg{color:inherit}
 /* legibility pass: every section starts with a real title — mono index + Inter Tight title, one size site-wide */
@@ -355,9 +358,9 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-row .he-d,.he-row .he-d sup,.he-row .he-side p,.he-row .he-side p span,.he-row .he-side .he-ul,.he-row .he-no{transition:color .3s ease}
 .he-row [data-ink="l"],.he-row [data-ink="l"] sup,.he-row [data-ink="l"] span{color:#F2F2F2 !important}
 /* About, pinned version: the section holds still while you scroll through it; up to 8 product cards hang in space, then fold edge-on into the middle and one plain rectangle opens: Portfolio */
-.he-abp .he-ab-pin{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-top:56px;box-sizing:border-box}
+.he-abp .he-ab-pin{min-height:var(--vh,100vh);display:flex;flex-direction:column;justify-content:center;padding-top:56px;box-sizing:border-box}
 @media (min-width: 700px){.he-abp .he-ab .he-grid,.he-abp .he-grid{padding-top:0}} /* the bar's height is taken off the top, so the block sits in the middle of the free screen, as far from the bar as from the bottom */ /* parked, the section fills the screen on its own: nothing of the hero above, no gap below */
-@supports (height: 100svh){.he-abp .he-ab-pin{min-height:100svh}}
+@supports (height: var(--svh,var(--vh,100vh))){.he-abp .he-ab-pin{min-height:var(--svh,var(--vh,100vh))}}
 @media (max-width: 699px){.he-abp .he-ab-pin{justify-content:flex-start;padding-top:28px}}
 .he.he .he-pj-end a.he-ul,.he.he .he-pj-end a.he-ul:hover{background-color:#F4F4F4 !important} /* a ground of its own under the link, so the marker wipe turns it black like every other link */
 .he-abp .he-fl .he-ph.is-pt{aspect-ratio:4 / 5}
@@ -367,7 +370,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-ab.he-abp{scroll-snap-align:start}
 .he-top,.he-dk{scroll-snap-align:start} /* resting places just outside the projects run, so the snapping always has somewhere to go up and down: it never traps the page */
 @media (max-width: 699px){.he-snap{display:none}.he-ab.he-abp{scroll-snap-align:none}}
-@media (max-width: 699px){.he .he-pj-rail{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 var(--px);padding:8px var(--px) 28px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.he .he-pj-rail::-webkit-scrollbar{display:none}.he .he-pj-rail > .he-row{position:relative;flex:0 0 86%;height:auto;min-height:0;scroll-snap-align:start;scroll-snap-stop:always;padding:0;align-content:start;row-gap:16px;visibility:visible !important;opacity:1 !important}.he .he-pj-rail > .he-row > *{filter:none !important}.he .he-pj-rail .he-code{padding-right:0}.he .he-pj-rail .he-code .he-d{font-size:7vw}.he .he-pj-rail > .he-row > .he-ph{height:auto !important;aspect-ratio:4 / 5;max-height:none !important;width:100%}.he .he-pj-rail .he-no{position:static;order:-1}.he .he-pj-rail > .he-row > a.he-ph{pointer-events:none}.he .he-pj-rail > .he-row{box-shadow:none}.he .he-pj-rail .he-no,.he .he-pj-rail .he-side p{display:none}.he .he-pj-rail .he-side{justify-content:flex-start}} /* phone card: only the name, the picture and View project; the peeking next card already says there is more */
+@media (max-width: 699px){.he .he-pj-rail{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 var(--px);padding:8px var(--px) 28px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}.he .he-pj-rail::-webkit-scrollbar{display:none}.he .he-pj-rail > .he-row{position:relative;flex:0 0 86%;height:auto;min-height:0;scroll-snap-align:start;scroll-snap-stop:always;padding:0;align-content:start;row-gap:16px;visibility:visible !important;opacity:1 !important}.he .he-pj-rail > .he-row > *{filter:none !important}.he .he-pj-rail .he-code{padding-right:0}.he .he-pj-rail .he-code .he-d{font-size:7vw}.he .he-pj-rail > .he-row > .he-ph{height:auto !important;aspect-ratio:4 / 5;max-height:none !important;width:100%}.he .he-pj-rail .he-no{position:static;order:-1}.he .he-pj-rail > .he-row{box-shadow:none}.he .he-pj-rail .he-no,.he .he-pj-rail .he-side p{display:none}.he .he-pj-rail .he-side{justify-content:flex-start}} /* phone card: only the name, the picture and View project; the peeking next card already says there is more */
 @media (max-width: 699px){.he.he .he-pj-rail .he-side a.he-ul{display:inline-flex;align-items:center;gap:.6em;padding:14px 18px;background:#0A0A0A;color:#F4F4F4;text-decoration:none;font-size:12px;letter-spacing:.08em;transition:background-color .2s ease}.he.he .he-pj-rail .he-side a.he-ul::before{display:none}.he.he .he-pj-rail .he-side a.he-ul:active{background:#373737}} /* phone: the project opens from a clear black button, the picture is not a link */
 /* phone: a clear order of importance in Selected projects: section title first, then the project name, then the actions, small */
 @media (max-width: 699px){
@@ -453,9 +456,9 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 /* menu targets: every section's heading lands at the same height; About and Experience fill the screen */
 .he-ab.he-abp .he-ab-pin{justify-content:flex-start;padding-top:0}
 @media (min-width: 700px){.he-ab.he-abp .he-ab-pin{padding-top:clamp(40px,5.5vw,110px)}}
-.he-ex{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;box-sizing:border-box}
+.he-ex{min-height:var(--vh,100vh);min-height:var(--svh,var(--vh,100vh));display:flex;flex-direction:column;box-sizing:border-box}
 @media (min-width: 700px){.he-ex .he-tl{margin-top:auto}.he-ex .he-ex-cl{margin-bottom:auto}}
-.he-ct{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;box-sizing:border-box}.he-ct .he-ft{margin-top:auto} /* the last section fills the screen too, so Contact's heading lands where the others do */
+.he-ct{min-height:var(--vh,100vh);min-height:var(--svh,var(--vh,100vh));display:flex;flex-direction:column;box-sizing:border-box}.he-ct .he-ft{margin-top:auto} /* the last section fills the screen too, so Contact's heading lands where the others do */
 .he-top .he-ph.ph-alt img{mix-blend-mode:multiply} /* the portrait's white backdrop takes the page's own paper tone, so photo and page are one surface */
 
 /* timeline entrance: the year lines drop in, each bar draws from its start, dates and details follow (transform, opacity and clip only: smooth on 120 Hz) */
@@ -525,9 +528,225 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he .he-cue svg{transition:translate .3s ease}
 .he .he-cue:hover svg{translate:0 2px}
 }
+.he .he-m.he-lab i{display:none} /* section headings carry their name only, no numbers */
+/* hierarchy: a section title clearly outranks the names of the projects inside it */
+.he .he-m.he-lab{font-size:clamp(32px,2.8vw,52px)}
+@media (min-width: 700px){.he .he-row .he-d{font-size:clamp(26px,2.4vw,44px)}}
+@media (max-width: 699px){.he .he-m.he-lab{font-size:32px}.he.he .he-pj-rail .he-code .he-d{font-size:18px !important}.he.he .he-pj-rail .he-code .he-d sup{font-size:10px}}
+@media (max-width: 699px){
+.he-hw{row-gap:0 !important}
+.he-hw .he-lab{margin-bottom:32px !important}
+.he .he-step{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;row-gap:10px;padding:28px 0;border-top:1px solid rgba(255,255,255,.16)}
+.he .he-hw .he-lab + .he-step{border-top:0;padding-top:0}
+.he .he-step > .he-m{grid-column:1;grid-row:1 / 3;align-self:start;font-family:'Inter Tight',sans-serif;font-weight:600;font-size:6vw;line-height:1;letter-spacing:-.01em;color:#878787}
+.he .he-step h3{grid-column:2;margin:0}
+.he .he-step p{grid-column:2;line-height:1.55}
+} /* phone How I work: laid out like What I do, the step number where the icon sits */
+@media (max-width: 699px){.he .he-pj-rail > .he-row > .he-code{grid-row:1}.he .he-pj-rail > .he-row > a.he-ph{grid-row:2}.he .he-pj-rail > .he-row > .he-side{grid-row:2;align-self:end;justify-self:start;position:relative;z-index:2;margin:0 0 12px 12px}.he.he .he-pj-rail .he-side a.he-ul{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}} /* phone cards: View project sits on the picture, bottom left; a hairline keeps it visible on black photos */
+
+/* About: the statement and the photo cluster open the section without a title; the "About" title sits with the facts below them */
+@media (max-width: 699px){
+.he .he-ab .he-grid > .he-st{order:1}
+.he .he-ab .he-grid > .he-fl{order:2}
+.he .he-ab .he-grid > .he-lab{order:3;margin-top:clamp(28px,8vw,48px);padding-top:clamp(28px,8vw,48px) !important;border-top:1px solid var(--hair)}
+.he .he-ab .he-grid > .he-list{order:4}
+.he .he-ab .he-grid > .he-txt{order:5}
+}
+@media (min-width: 700px){
+.he .he-abp .he-grid > .he-lab{grid-column:8 / 12;grid-row:2;align-self:start;padding-top:0}
+.he .he-abp .he-grid > .he-fl{grid-row:2 / 5}
+.he .he-abp .he-grid > .he-list{grid-row:3;margin-top:0 !important}
+.he .he-abp .he-grid > .he-txt{grid-row:4}
+}
+
+/* ---- About, floating version (preview): the statement with the project photos in the air, then the facts ---- */
+/* the section is a long track; the stage is pinned in it, so the sheets fly while the page is scrolled and stand still when it is not */
+.he .hf{position:relative;height:calc(var(--vh,100vh) * 1.5);scroll-snap-align:start}
+.he .hf-pin{--oy:50%;position:sticky;top:0;height:var(--vh,100vh);height:var(--svh,var(--vh,100vh));min-height:560px;overflow:hidden;background:var(--bg);perspective:1000px;perspective-origin:50% var(--oy)}
+.he .hf-ab{scroll-snap-align:start}
+/* the stage: one screen, the statement in two halves and the project photos floating around it */
+/* the statement lies over the photos and inverts where a sheet passes under it */
+.hf-tx{position:absolute;z-index:4;top:31%;font-family:'Inter Tight',Inter,sans-serif;font-weight:600;font-size:clamp(30px,3.9vw,78px);letter-spacing:-.02em;line-height:1.03;color:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;transform:translateY(24px);transition:opacity 1s cubic-bezier(.16,1,.3,1) .15s,transform 1s cubic-bezier(.16,1,.3,1) .15s}
+.hf-tx.a{left:var(--px);color:#7a7a7a}
+.hf-tx.b{right:var(--px);text-align:right;transition-delay:.3s}
+.he .hf.is-in .hf-tx{opacity:1;transform:none}
+/* the whole cloud of photos is one 3D scene: it turns with the pointer, each photo sits at its own depth and flies towards the viewer as the page scrolls */
+.hf-sc{position:absolute;inset:0;z-index:3;transform-style:preserve-3d;transform:rotateY(calc(var(--mx,0) * 9deg)) rotateX(calc(var(--my,0) * -7deg));transition:transform .7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+@property --tz{syntax:"<length>";inherits:true;initial-value:0px}
+@property --tp{syntax:"<number>";inherits:true;initial-value:.5}
+/* a tunnel of sheets: each one is born far away on the axis in the middle of the screen, sits on a ring around that axis and flies towards the viewer, so the photos keep coming out of the centre in a circle and pass by the edges; scrolling pushes the whole stream forward */
+/* the middle of the screen lets the sheets out, like a black hole run backwards: each one is born as a speck exactly in the centre, is thrown out on a spiral, grows and slows as it drifts to the edge and leaves; the opening screen shrinking away is what sets them free, and scrolling on blows them out */
+.hf-c{--A:var(--a0);--W:var(--sw);--K:var(--ekk);--ta:23.5;--tb:8.5;--te:clamp(0,calc((var(--P,1) - var(--b,0)) / .6),1);--an:calc(var(--A) + (1 - var(--te)) * var(--W,210deg));--rn:calc(pow(var(--te),.72) * var(--exn,50) + var(--te) * 16);--x:calc(cos(var(--an)) * var(--rn));--y:calc(sin(var(--an)) * var(--rn) * var(--ek,.58) * var(--K,1));--s:calc(.05 + pow(var(--te),.9) * 1.3);--vf:clamp(0,calc((max(max(var(--x),-1 * var(--x)) / (var(--ta) + var(--cw,10.5) * var(--s) * .5),max(var(--y),-1 * var(--y)) / (var(--tb) + var(--cw,10.5) * var(--s) * .4)) - 1) * 6),1);position:absolute;left:50%;top:var(--oy,50%);width:calc(var(--cw,10.5) * 1vw);perspective:1000px;transform:translate(-50%,-50%) translate(calc(var(--x) * 1vw),calc(var(--y) * 1vw)) scale(var(--s));will-change:transform}
+/* the sheets never cross the statement or each other: a sheet shows only once it is clear of the text block, every sheet is its own flat layer, and the paths were solved so no two visible sheets meet */
+.he .hf-sc{transform-style:flat}
+.hf-dr,.hf-fl{display:block;transform-style:preserve-3d}
+/* each sheet leaves on its own curve — some wind one way, some the other, some go almost straight — at its own speed, and wanders a little on the way */
+.hf-dr{animation:var(--dt,20s) ease-in-out var(--dd,0s) infinite alternate}
+.da .hf-dr{animation-name:afDa}.db .hf-dr{animation-name:afDb}.dc .hf-dr{animation-name:afDc}.dd .hf-dr{animation-name:afDd}
+.hf-fl{animation:afTs var(--t) ease-in-out var(--dl2) infinite alternate}
+.tf .hf-fl{animation:afTf calc(var(--t) * 2) linear var(--dl2) infinite}
+@keyframes afTs{0%{transform:rotateX(-16deg) rotateY(-30deg) rotateZ(-5deg)}30%{transform:rotateX(12deg) rotateY(-6deg) rotateZ(3deg)}62%{transform:rotateX(-7deg) rotateY(26deg) rotateZ(-2deg)}100%{transform:rotateX(18deg) rotateY(38deg) rotateZ(6deg)}}
+@keyframes afTf{0%{transform:rotateY(0deg) rotateX(10deg)}50%{transform:rotateY(180deg) rotateX(-12deg)}100%{transform:rotateY(360deg) rotateX(10deg)}}
+.hf-ci{display:block;position:relative;transform-style:preserve-3d;transform:translate3d(0,-70vh,-900px) rotateX(75deg) rotateZ(calc(var(--rz) * 3));opacity:0;transition:transform 1.9s cubic-bezier(.16,1,.3,1) calc(.1s + var(--i) * 70ms),opacity .6s ease calc(.1s + var(--i) * 70ms)}
+.he .hf.is-in .hf-ci{opacity:1;transform:rotateX(var(--rx)) rotateY(var(--ry)) rotateZ(var(--rz))}
+/* depth of field: sharp around the plane of the text, softer in front of it and far behind it */
+.hf-ci img{display:block;width:100%;height:100%;object-fit:cover;border-radius:1px;backface-visibility:hidden;-webkit-backface-visibility:hidden;box-shadow:0 1vw 2.2vw rgba(10,10,10,.16);-webkit-user-drag:none;user-select:none}
+/* the back of the sheet: plain paper, seen when it flips over */
+.hf-ci::before{content:"";position:absolute;inset:0;border-radius:1px;background:linear-gradient(120deg,#efede8,#dcd9d2);transform:rotateY(180deg);backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* light sliding over the sheet as it turns */
+.hf-ci::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.2),rgba(255,255,255,0) 40%,rgba(0,0,0,.14));pointer-events:none;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+/* soft focus falling off towards the top and the bottom of the screen */
+.hf-bz{position:absolute;left:0;right:0;z-index:5;height:24%;pointer-events:none;-webkit-backdrop-filter:blur(9px);backdrop-filter:blur(9px)}
+.hf-bz.t{top:0;-webkit-mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,0));mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,0))}
+.hf-bz.b{bottom:0;-webkit-mask-image:linear-gradient(to top,#000,rgba(0,0,0,0));mask-image:linear-gradient(to top,#000,rgba(0,0,0,0))}
+.hf-cue{position:absolute;z-index:5;left:50%;bottom:26px;transform:translateX(-50%);font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+
+.hf-ci img,.hf-ci::before,.hf-ci::after{opacity:calc(var(--vf) * min(1,(1 - var(--te)) * 8))}
+/* out of focus means the whole sheet is soft, edges included: the paper back and the light on it blur with the photo */
+
+/* from the opening screen into the cloud: the opening screen itself shrinks to the size of a sheet and takes its place among the project photos, while they come out of the distance around it — the soft ones first, then the sharp ones */
+.he.hf-on .he-top{--tx:30vw;--ty:calc(var(--vh,100vh) * -.3);--sc:.12;--he:calc(var(--hp,0) * var(--hp,0) * (3 - 2 * var(--hp,0)));position:sticky;top:0;z-index:3;transform-origin:50% 50%;transform:translate3d(calc(var(--he) * var(--tx)),calc(var(--he) * var(--ty) - var(--hsy,0) * 1px),0) perspective(1200px) rotateX(calc(var(--he) * 9deg)) rotateY(calc(var(--he) * -18deg)) rotateZ(calc(var(--he) * -5deg)) scale(calc(1 - var(--he) * (1 - var(--sc))));box-shadow:0 calc(var(--he) * 7vw) calc(var(--he) * 16vw) rgba(10,10,10,calc(var(--he) * .22));will-change:transform}
+@media (max-width: 699px){.he.hf-on .he-top{--tx:21vw;--ty:calc(var(--vh,100vh) * -.32);--sc:.27}}
+/* short landscape screens: the stage is exactly one screen tall */
+@media (min-width:700px) and (max-height:540px){.he .hf-pin{min-height:0}.he.hf-on .he-top{--ty:-26vh;--sc:.16}}
+.he.hf-on .he-top .he-role,.he.hf-on .he-top .he-c,.he.hf-on .he-top .he-word{opacity:calc(1 - var(--hp,0) * 2.2)}
+.he.hf-on.hf-arr .he-top{pointer-events:none;animation:hfMe 13s ease-in-out infinite alternate}
+@keyframes hfMe{0%{translate:0 0;rotate:0deg}40%{translate:.7vw -.9vw;rotate:1.6deg}100%{translate:-.6vw .8vw;rotate:-1.4deg}}
+.he.hf-on.hf-past .he-top{visibility:hidden}
+.he.hf-on .hf{z-index:2}
+.he.hf-on .hf-pin{overflow:visible;clip-path:inset(calc(var(--ap,0) * -1px) 0 0 0);perspective-origin:50% calc(var(--oy) - var(--ap,0) * 1px)}
+.he.hf-on .hf-sc{transform:translateY(calc(var(--ap,0) * -1px)) rotateY(calc(var(--mx,0) * 9deg)) rotateX(calc(var(--my,0) * -7deg));transition:none}
+.he.hf-on .hf .hf-tx{opacity:calc((var(--hp,1) - .7) * 3.4);transform:translateY(calc((1 - var(--hp,1)) * 60px));transition:none}
+
+/* frosted glass at the edges of the stage: on each side two strips of backdrop blur, a wide soft one and a narrow strong one, so the sheets melt away smoothly as they leave; only the strips are blurred, never the whole screen */
+.hf-gl{position:absolute;z-index:5;pointer-events:none;opacity:clamp(0,calc((var(--hp,1) - .6) * 2.5),1)}
+.hf-gl.a{-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.hf-gl.b{-webkit-backdrop-filter:blur(16px) saturate(1.15);backdrop-filter:blur(16px) saturate(1.15);background:rgba(243,243,243,.22)}
+.hf-gl.t{top:0;left:0;right:0;height:22%;-webkit-mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,0));mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,0))}.hf-gl.t.b{height:11%}
+.hf-gl.l{left:0;top:0;bottom:0;width:13%;-webkit-mask-image:linear-gradient(to right,#000,rgba(0,0,0,0));mask-image:linear-gradient(to right,#000,rgba(0,0,0,0))}.hf-gl.l.b{width:6%}
+.hf-gl.r{right:0;top:0;bottom:0;width:13%;-webkit-mask-image:linear-gradient(to left,#000,rgba(0,0,0,0));mask-image:linear-gradient(to left,#000,rgba(0,0,0,0))}.hf-gl.r.b{width:6%}
+.hf-gl.d{bottom:0;left:0;right:0;height:22%;-webkit-mask-image:linear-gradient(to top,#000,rgba(0,0,0,0));mask-image:linear-gradient(to top,#000,rgba(0,0,0,0))}.hf-gl.d.b{height:11%}
+@media (max-width: 699px){.hf-gl.l,.hf-gl.r{display:none}.hf-gl.t,.hf-gl.d{height:17%}.hf-gl.t.b,.hf-gl.d.b{height:8%}}
+/* weak or struggling hardware: no backdrop blur and no drifting, the edges simply fade into the page */
+.he.hf-lite .hf-gl.a{display:none}
+.he.hf-lite .hf-gl.b{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--bg)}
+.he.hf-lite .hf-gl.t.b,.he.hf-lite .hf-gl.d.b{height:16%}
+.he.hf-lite .hf-dr{animation:none}
+/* nothing crosses the statement any more, so it is plain text, not a blend layer */
+.he .hf .hf-tx{mix-blend-mode:normal}.he .hf .hf-tx.a{color:#878787}.he .hf .hf-tx.b{color:var(--ink)}
+/* the shadow of the shrinking opening screen is constant, so it is drawn once */
+.he.hf-on .he-top{box-shadow:0 7vw 16vw rgba(10,10,10,.22) !important}
+/* off screen nothing keeps animating */
+.he.hf-past .hf-dr,.he.hf-past .hf-fl,.he.hf-past .he-top{animation-play-state:paused}
+/* the statement is one centred block in the middle of the cloud */
+.he .hf-tx{font-size:clamp(30px,3.9vw,78px);margin:0}
+@media (min-width: 700px){
+.he .hf .hf-tx{left:0;right:0;text-align:center}
+.he .hf .hf-tx.a{top:calc(50% - 2.12em)}
+.he .hf .hf-tx.b{top:50%}
+}
+.he .hf-ab{background:var(--bg);padding:clamp(56px,7vw,140px) 0 clamp(64px,8vw,160px)}
+.he .hf-ab .he-lab{grid-column:1 / 4;align-self:start;padding-top:.5em}
+.he .hf-bio{grid-column:4 / 13;font-weight:500;font-size:clamp(24px,2.5vw,50px);line-height:1.14;letter-spacing:-.022em;text-wrap:pretty}
+.he .hf-bio em{font-style:normal;color:#878787}
+.he .hf-facts{grid-column:4 / 13;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));column-gap:var(--g);margin:clamp(48px,5.5vw,110px) 0 0}
+.he .hf-facts div{border-top:1px solid var(--ink);padding-top:14px}
+.he .hf-facts dt{color:var(--mut)}
+.he .hf-facts dd{margin:clamp(18px,2vw,40px) 0 0;font-size:clamp(20px,1.7vw,34px);line-height:1.05}
+@media (max-width: 699px){
+.he .hf-pin{perspective:1000px;--oy:50%}
+.hf-c{--exn:44;--ek:1.75;--cw:20;--A:var(--a0m);--W:var(--swm);--K:var(--ekm);--ta:80;--tb:19.5}
+.hf-tx{left:var(--px) !important;right:var(--px) !important;text-align:left !important;font-size:8vw}
+.hf-tx.a{top:calc(50% - 2.12em)}
+.hf-tx.b{top:50%}
+.he .hf-ab .he-lab{grid-column:1 / 13;margin-bottom:22px}
+.he .hf-bio{grid-column:1 / 13;font-size:6.2vw;line-height:1.16}
+.he .hf-facts{grid-column:1 / 13;grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px;margin-top:40px}
+.he .hf-facts dd{font-size:5.4vw;margin-top:14px}
+}
+@media (prefers-reduced-motion: reduce){.hf-fl,.hf-dr{animation:none}.hf-ci,.hf-ci img,.hf-tx,.hf-sc{transition:none}}
+
+/* ---- Selected projects as a rail with arrows on a computer (preview): the phone layout, three projects in view ---- */
+.he-pj-nav{display:none}
+.he-pj-wrap{display:contents}
+@media (min-width: 700px){
+.he.hf-v .he-row{grid-template-columns:minmax(0,1fr);align-content:center;row-gap:24px}
+.he.hf-v .he-code,.he.hf-v .he-row > .he-ph,.he.hf-v .he-side{grid-column:1}
+.he.hf-v .he-code{padding-right:22vw}
+.he.hf-v .he-code .he-d{font-size:8.6vw}
+.he.hf-v .he-row > .he-ph{aspect-ratio:4 / 5;max-height:calc(var(--vh,100vh) - 300px)}
+.he.hf-v .he-row .he-iw{display:none}
+.he.hf-v .he-row .he-ic{display:block}
+.he.hf-v .he-side{flex-direction:row;justify-content:space-between;align-items:flex-end}
+.he.hf-v .he-side .he-ph{display:none}
+.he.hf-v .he-no{bottom:auto;top:72px}
+.he.hf-v .he-pj-end{flex-direction:column;align-items:flex-start;gap:14px}
+.he.hf-v .he-pj-end a{font-size:6.8vw}
+.he.hf-v .he-ex-r h3,.he.hf-v .he-code .he-d{letter-spacing:-.012em}
+.he.hf-v .he-row > .he-ph{max-height:calc(var(--svh,var(--vh,100vh)) - 300px)}
+.he.hf-v .he-row > .he-ph{width:100%;aspect-ratio:auto;max-height:none;height:min(calc((100vw - 2 * var(--px)) * 1.25),calc(var(--vh,100vh) - 360px))}
+.he.hf-v .he-row > .he-ph{height:min(calc((100vw - 2 * var(--px)) * 1.25),calc(var(--svh,var(--vh,100vh)) - 360px))}
+.he.hf-v .he-snap{display:none}
+.he.hf-v .he-pj-rail{display:flex;gap:12px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scroll-padding:0 var(--px);padding:8px var(--px) 28px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.he.hf-v .he-pj-rail::-webkit-scrollbar{display:none}
+.he.hf-v .he-pj-rail > .he-row{position:relative;flex:0 0 86%;height:auto;min-height:0;scroll-snap-align:start;scroll-snap-stop:always;padding:0;align-content:start;row-gap:16px;visibility:visible !important;opacity:1 !important}
+.he.hf-v .he-pj-rail > .he-row > *{filter:none !important}
+.he.hf-v .he-pj-rail .he-code{padding-right:0}
+.he.hf-v .he-pj-rail .he-code .he-d{font-size:7vw}
+.he.hf-v .he-pj-rail > .he-row > .he-ph{height:auto !important;aspect-ratio:4 / 5;max-height:none !important;width:100%}
+.he.hf-v .he-pj-rail .he-no{position:static;order:-1}
+.he.hf-v .he-pj-rail > .he-row{box-shadow:none}
+.he.hf-v .he-pj-rail .he-no,.he.hf-v .he-pj-rail .he-side p{display:none}
+.he.hf-v .he-pj-rail .he-side{justify-content:flex-start}
+.he.he.hf-v .he-pj-rail .he-side a.he-ul{display:inline-flex;align-items:center;gap:.6em;padding:14px 18px;background:#0A0A0A;color:#F4F4F4;text-decoration:none;font-size:12px;letter-spacing:.08em;transition:background-color .2s ease}
+.he.he.hf-v .he-pj-rail .he-side a.he-ul::before{display:none}
+.he.he.hf-v .he-pj-rail .he-side a.he-ul:active{background:#373737}
+.he.hf-v .he-pj-rail .he-code .he-d{font-size:22px !important;letter-spacing:-.02em}
+.he.hf-v .he-pj-rail .he-code sup{font-size:10px}
+.he.hf-v .he-pj-rail::after{content:'';flex:0 0 calc(14% - 12px)}
+.he.he.hf-v .he-pj-end{gap:12px;padding-top:8px}
+.he.he.hf-v .he-pj-end a.he-ul{display:flex;width:100%;justify-content:space-between;align-items:center;box-sizing:border-box;padding:16px 18px;border:1px solid #0A0A0A;background:transparent;font-family:'JetBrains Mono',monospace;font-weight:500;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;color:#0A0A0A}
+.he.he.hf-v .he-pj-end a.he-ul::before{display:block}
+.he.he.hf-v .he-pj-end a.he-ul:active::before{transform:scaleX(1)}
+.he.hf-v .he-pj-rail{cursor:grab;-webkit-user-select:none;user-select:none}
+.he.hf-v .he-pj-rail img{-webkit-user-drag:none}
+.he.he.hf-v .he-pj-rail .he-code .he-d{font-size:18px !important}
+.he.he.hf-v .he-pj-rail .he-code .he-d sup{font-size:10px}
+.he.hf-v .he-pj-rail > .he-row > .he-code{grid-row:1}
+.he.hf-v .he-pj-rail > .he-row > a.he-ph{grid-row:2}
+.he.hf-v .he-pj-rail > .he-row > .he-side{grid-row:2;align-self:end;justify-self:start;position:relative;z-index:2;margin:0 0 12px 12px}
+.he.he.hf-v .he-pj-rail .he-side a.he-ul{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}
+.he.hf-v .he-pj-top{position:static !important;padding:clamp(56px,7vw,140px) var(--px) clamp(20px,2vw,40px) !important;height:auto !important}
+.he.hf-v .he-pj-wrap{display:block;position:relative}
+/* the arrows sit on the two sides of the photos, half over the margin */
+.he.hf-v .he-pj-nav{display:block;position:absolute;inset:0;z-index:5;pointer-events:none}
+.he.hf-v .he-pj-nav button{position:absolute;top:calc(50% + 6px);transform:translateY(-50%);width:56px;height:56px;display:grid;place-items:center;border:1px solid var(--ink);background:#F4F4F4;color:var(--ink);cursor:pointer;pointer-events:auto;transition:background-color .25s ease,color .25s ease}
+.he.hf-v .he-pj-nav button.p{left:calc(var(--px) - 28px)}
+.he.hf-v .he-pj-nav button.n{right:calc(var(--px) - 28px)}
+.he.hf-v .he-pj-nav button:hover{background:var(--ink);color:#F4F4F4}
+.he.hf-v .he-pj-rail{gap:clamp(12px,1.2vw,24px);padding:8px var(--px) 36px}
+.he.hf-v .he-pj-rail > .he-row{flex:0 0 calc((100% - 2 * clamp(12px,1.2vw,24px)) / 3.15)}
+.he.hf-v.he .he-pj-rail .he-code .he-d{font-size:clamp(20px,1.5vw,30px) !important}
+.he.hf-v .he-pj-rail::after{flex:0 0 1px}
+.he.hf-v .he-pj-rail .he-cue{display:none !important}
+.he.hf-v .he-pj-end{display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 var(--px) clamp(56px,7vw,140px);text-align:center}
+.he.he.hf-v .he-pj-end a.he-ul{width:auto !important;min-width:0;display:inline-flex;justify-content:center;padding-left:28px !important;padding-right:28px !important}
+}
+
+/* ---- preview: What I do / How I work on the light ground (only the contact block at the end stays dark), and one rhythm between the sections ---- */
+.he.hf-v #services.he-dk{background:var(--bg);color:var(--ink)}
+.he.hf-v #services .he-sv-r,.he.hf-v #services .he-step{border-top-color:rgba(10,10,10,.16)}
+.he.hf-v #services .he-sv-r p,.he.hf-v #services .he-step p{color:#585858}
+.he.hf-v #services .he-ic::before{background:var(--ink)}
+.he.hf-v .hf-ab{padding-top:0;padding-bottom:clamp(56px,5vw,100px)}
+@media (max-width: 699px){.he.hf-v .he-ex{padding-bottom:56px}}
+.he.hf-v .hf-ab > .he-grid{padding-top:clamp(40px,5.5vw,110px);border-top:var(--nx) solid transparent}
+.he.hf-v .hf-ab .he-lab{padding-top:0}
+.he.hf-v .he-pj{padding-bottom:clamp(56px,7vw,140px)}
+@media (min-width: 700px){.he.hf-v .he-pj-top{padding-top:clamp(40px,5.5vw,110px) !important;border-top:var(--nx) solid transparent}.he.hf-v .he-pj-end{padding-bottom:0}}
 </style>
 </helmet>
-<div class="he {{ flowCls }} {{ inCls }} {{ darkCls }}" ref="{{ scRef }}" style="--accent: {{ acc }}">
+<div class="he {{ flowCls }} {{ inCls }} {{ darkCls }} {{ hfRoot }}" ref="{{ scRef }}" style="--accent: {{ acc }}">
 <sc-if value="{{ own }}" hint-placeholder-val="{{ true }}"><header class="he-bar"><div class="he-bar-in he-m"><a href="#top" onClick="{{ go }}">Michał Szczególski</a><nav class="he-nav" aria-label="Sections"><a href="#about" onClick="{{ go }}">About</a><a href="#projects" onClick="{{ go }}">Projects</a><a href="#services" onClick="{{ go }}">What I do</a><a href="#experience" onClick="{{ go }}">Experience</a><a href="#contact" onClick="{{ go }}">Contact</a></nav><span class="he-loc he-lang" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button> / <button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></span><button class="he-bg" type="button" aria-label="Open menu" aria-expanded="{{ menuOpen }}" onClick="{{ tog }}"><i></i><i></i></button></div></header>
 <div class="he-menu {{ menuCls }}" aria-hidden="{{ menuHidden }}"><div class="he-menu-in"><div class="he-menu-top he-m"><span>Menu</span><div class="he-mtop-r"><div class="he-mlang he-m" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button><button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></div><button type="button" class="he-m he-mclose" onClick="{{ tog }}">Close ✕</button></div></div><nav aria-label="Menu"><a href="#about" onClick="{{ go }}"><i class="he-m">(01)</i>About</a><a href="#projects" onClick="{{ go }}"><i class="he-m">(02)</i>Projects</a><a href="#services" onClick="{{ go }}"><i class="he-m">(03)</i>What I do</a><a href="#experience" onClick="{{ go }}"><i class="he-m">(05)</i>Experience</a><a href="#contact" onClick="{{ go }}"><i class="he-m">(06)</i>Contact</a></nav><p class="he-m">Open to freelance projects &amp; full-time roles</p></div></div></sc-if>
 <section class="he-top" id="top">
@@ -538,6 +757,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 <a class="he-m he-c he-c3 he-scr" href="#about" onClick="{{ go }}"><span>Scroll</span><svg width="12" height="22" viewBox="0 0 12 22" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="square" aria-hidden="true"><path d="M6 1v19M1 15l5 5 5-5"></path></svg></a>
 <h1 class="he-d he-word" aria-label="Michał Szczególski">Szczególski</h1>
 </section>
+<sc-if value="{{ abOld }}" hint-placeholder-val="{{ true }}">
 <section class="he-ab {{ abCls }}" id="about" data-ab="">
 <div class="he-ab-tr">
 <div class="he-ab-pin">
@@ -551,9 +771,25 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 </div>
 </div>
 </section>
+</sc-if>
+<sc-if value="{{ abNew }}" hint-placeholder-val="{{ false }}">
+<section class="hf {{ hfCls }}" id="about" ref="{{ hfRef }}" aria-label="Statement with selected products"><div class="hf-pin">
+<p class="hf-tx a">From form, CMF<br>and prototypes</p>
+<p class="hf-tx b">to high-impact renders<br>and digital experiences</p>
+<div class="hf-sc"><sc-for list="{{ fcards }}" as="c" hint-placeholder-count="19"><div class="hf-c {{ c.cls }}" style="{{ c.st }}"><span class="hf-dr" style="{{ c.dst }}"><span class="hf-fl" style="{{ c.ist }}"><span class="hf-ci" style="{{ c.ist }}"><img src="{{ c.img }}" alt="{{ c.alt }}" style="{{ c.pst }}" decoding="async" draggable="false"></span></span></span></div></sc-for></div>
+<div class="hf-gl t a"></div><div class="hf-gl t b"></div><div class="hf-gl d a"></div><div class="hf-gl d b"></div><div class="hf-gl l a"></div><div class="hf-gl l b"></div><div class="hf-gl r a"></div><div class="hf-gl r b"></div>
+</div></section>
+<section class="hf-ab">
+<div class="he-grid">
+<h2 class="he-m he-lab"><i>(01)</i>About</h2>
+<p class="he-d hf-bio">Industrial design across smart-home devices, power and charging products, medical equipment, watches and consumer concepts — <em>in-house, in a design studio and freelance.</em></p>
+<dl class="hf-facts"><div><dt class="he-m">Experience</dt><dd class="he-d">13 years</dd></div><div><dt class="he-m">Based in</dt><dd class="he-d">Warsaw, PL</dd></div><div><dt class="he-m">Core</dt><dd class="he-d">Industrial design</dd></div><div><dt class="he-m">Also</dt><dd class="he-d">3D &amp; AI · Web</dd></div></dl>
+</div>
+</section>
+</sc-if>
 <section class="he-pj" id="projects">
-<div class="he-pj-top"><h2 class="he-m he-lab"><i>(02)</i>Selected projects</h2><span class="he-m" style="color: var(--mut)">2014 — 2026</span></div>
-<div class="he-pj-rail">
+<div class="he-pj-top"><h2 class="he-m he-lab"><i>(02)</i>Selected projects</h2></div>
+<div class="he-pj-wrap"><div class="he-pj-nav"><button class="p" type="button" aria-label="Previous project" onClick="{{ railPrev }}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M13 8H3M7.5 3.5L3 8l4.5 4.5"></path></svg></button><button class="n" type="button" aria-label="Next project" onClick="{{ railNext }}"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M3 8h10M8.5 3.5L13 8l-4.5 4.5"></path></svg></button></div><div class="he-pj-rail">
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6"><i class="he-snap" style="{{ r.snap }}" aria-hidden="true"></i></sc-for>
 <sc-for list="{{ rows }}" as="r" hint-placeholder-count="6">
 <article class="he-row he-grid" data-st="">
@@ -562,7 +798,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 <div class="he-side"><a class="he-ph" href="{{ r.href }}" tabindex="-1" aria-hidden="true"><img src="{{ r.img2 }}" alt="" loading="lazy" decoding="async" style="{{ r.s2 }}"></a><p class="he-m"><span>{{ r.type }}</span></p><a class="he-m he-ul" href="{{ r.href }}">View project ↗</a></div>
 <span class="he-m he-no" aria-hidden="true">{{ r.no }}</span><a class="he-m he-cue" href="#projects" onClick="{{ cueNext }}">Scroll to explore<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5"></path></svg></a></article>
 </sc-for>
-</div>
+</div></div>
 <div class="he-pj-end" data-end=""><span class="he-m" style="color: var(--mut)">19 projects in total</span><a class="he-ul" href="#all-projects">See all projects ↗</a></div>
 </section>
 <section class="he-dk" id="services">
@@ -605,11 +841,27 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1920,"height":1080}}'>
 class Component extends DCLogic {
 state = { menu: false, lang: 'en' };
+railGo(dir) { /* arrows of the projects rail: one project per click */ const rl = this.sc && this.sc.querySelector('.he-pj-rail'); if (!rl) return; const c = rl.querySelector('.he-row'); const w = c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(rl).columnGap) || 0) : rl.clientWidth * .3; rl.scrollBy({ left: dir * w, behavior: 'smooth' }); }
+floatInit() { /* floating About (preview): the stage turns with the pointer, its sheets fly as the page scrolls past, and the opening screen flies into it; only CSS variables and two state classes are written */
+  if (this.hfOn || !this.hf) return; this.hfOn = true; const el = this.hf, root = el.closest('.he'), host = el.closest('.ae-home'); const top = root && root.querySelector('.he-top'); let raf = 0, mx = 0, my = 0, lp = -1, lpast = null, lhs = '';
+  const fly = !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const nv = navigator, lite = (nv.deviceMemory && nv.deviceMemory <= 4) || (nv.hardwareConcurrency && nv.hardwareConcurrency <= 4 && !nv.deviceMemory && !/iP(hone|ad)|Macintosh/.test(nv.userAgent)); this.setState({ hfIn: true, hfFly: fly, hfLite: !!lite });
+  let slow = 0, lt = 0; const put = (now) => { raf = 0; if (now && lt && !this.state.hfLite) { const dt = now - lt; if (dt < 400) { slow = dt > 45 ? slow + 1 : Math.max(0, slow - .25); if (slow >= 14) this.setState({ hfLite: true }); } } lt = now || 0; /* if frames keep coming late while the stage moves, switch to the light version */ const r = el.getBoundingClientRect(), vh = window.innerHeight || 1, pin = el.firstElementChild, ph = (pin && pin.offsetHeight) || vh; if (r.bottom < -vh || r.top > vh * 2) { if (fly && r.bottom < 0 && lpast !== 3) { lpast = 3; this.setState({ hfArr: true, hfPast: true }); } return; }
+    el.style.setProperty('--mx', mx.toFixed(3)); el.style.setProperty('--my', my.toFixed(3));
+    const ap = Math.max(0, r.top), hp = Math.max(0, Math.min(1, 1 - ap / ph)), track = Math.max(1, r.height - ph), pinned = Math.max(0, Math.min(track, -r.top)), P = fly ? (hp * ph + pinned) / (ph + track) : .62;
+    el.style.setProperty('--P', P.toFixed(4)); /* how far the page has come from the opening screen to the end of the pinned stage: the sheets fly by this alone */
+    if (!fly) return; el.style.setProperty('--ap', ap.toFixed(1)); if (hp !== lp) { lp = hp; const v = hp.toFixed(4); el.style.setProperty('--hp', v); if (top) top.style.setProperty('--hp', v); if (host) host.style.setProperty('--hpb', v); }
+    const hs = String(Math.round(Math.max(0, -r.top - track))); if (hs !== lhs) { lhs = hs; if (top) top.style.setProperty('--hsy', hs); } const st = (hp >= 1 ? 1 : 0) + (r.bottom < 0 ? 2 : 0); if (st !== lpast) { lpast = st; this.setState({ hfArr: hp >= 1, hfPast: r.bottom < 0 }); } };
+  const ask = () => { if (!raf) raf = requestAnimationFrame(put); };
+  this.hfMove = (e) => { const r = el.getBoundingClientRect(); mx = ((e.clientX - r.left) / r.width - .5) * 2; my = ((e.clientY - r.top) / r.height - .5) * 2; ask(); };
+  el.addEventListener('pointermove', this.hfMove, { passive: true }); document.addEventListener('scroll', ask, { passive: true, capture: true }); window.addEventListener('resize', ask); ask();
+  this.hfStop = () => { cancelAnimationFrame(raf); el.removeEventListener('pointermove', this.hfMove); document.removeEventListener('scroll', ask, { capture: true }); window.removeEventListener('resize', ask); };
+}
 componentDidMount() {
 /* scroll-linked values go straight to CSS variables (no re-render): --s hero progress, --p arrival of a slanted block, --q how far a project row is covered by the next one */
 /* the scroller is this block on its own board, and the page (or the nearest scrolling ancestor) when embedded in the site */
 this.pg = () => { if (!this.props.embedded) return this.sc; let el = this.sc ? this.sc.parentElement : null; while (el && el !== document.body && el !== document.documentElement) { const oy = getComputedStyle(el).overflowY; if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return el; el = el.parentElement; } return null; };
-const run = () => { this.raf = 0; const sc = this.sc; if (!sc) return; const pg = this.pg();  const vh = (pg ? pg.clientHeight : window.innerHeight) || 1, top = pg ? pg.getBoundingClientRect().top : 0, y = pg ? pg.scrollTop : (window.scrollY || 0); const cl = (v) => Math.max(0, Math.min(1, v)); const sv = (el, k, v) => { const c = el.__v || (el.__v = {}); if (c[k] !== v) { c[k] = v; el.style.setProperty(k, v); } }; /* a value is written only when it changes, so a frame restyles nothing it does not have to */ { this.snapOn = pg || document.documentElement; const ab0 = sc.querySelector('.he-abp'), rw = sc.querySelectorAll('[data-st]'), rl0 = sc.querySelector('.he-pj-rail'); let m = ''; if (ab0 && rw.length && !(rl0 && getComputedStyle(rl0).display === 'flex')) { const a0 = ab0.getBoundingClientRect().top - top + y, l0 = sc.querySelector('.he-pj').getBoundingClientRect().top - top + y + (rw.length - 1) * rw[0].offsetHeight; this.snapA0 = a0; this.snapL0 = l0; if (y >= a0 - 2 && y <= l0 + 2 && Date.now() - (this.snapFree || 0) > 700) m = 'y mandatory'; } if (!this.gl && this.snapOn.style.scrollSnapType !== m) this.snapOn.style.scrollSnapType = m; } /* native scrolling with resting places, only from About to the last project: the browser's own momentum and snapping, settling on each project */
+const run = () => { this.raf = 0; const sc = this.sc; if (!sc) return; const pg = this.pg();  const vh = (pg ? pg.clientHeight : window.innerHeight) || 1, top = pg ? pg.getBoundingClientRect().top : 0, y = pg ? pg.scrollTop : (window.scrollY || 0); const cl = (v) => Math.max(0, Math.min(1, v)); const sv = (el, k, v) => { const c = el.__v || (el.__v = {}); if (c[k] !== v) { c[k] = v; el.style.setProperty(k, v); } }; /* a value is written only when it changes, so a frame restyles nothing it does not have to */ { this.snapOn = pg || document.documentElement; const ab0 = sc.querySelector('.he-abp, .hf'), rw = sc.querySelectorAll('[data-st]'), rl0 = sc.querySelector('.he-pj-rail'); let m = ''; if (ab0 && rw.length && !(rl0 && getComputedStyle(rl0).display === 'flex')) { const a0 = ab0.getBoundingClientRect().top - top + y, l0 = sc.querySelector('.he-pj').getBoundingClientRect().top - top + y + (rw.length - 1) * rw[0].offsetHeight; this.snapA0 = a0; this.snapL0 = l0; if (y >= a0 - 2 && y <= l0 + 2 && Date.now() - (this.snapFree || 0) > 700) m = 'y mandatory'; } if (!this.gl && this.snapOn.style.scrollSnapType !== m) this.snapOn.style.scrollSnapType = m; } /* native scrolling with resting places, only from About to the last project: the browser's own momentum and snapping, settling on each project */
 if (!this.zTl) { this.zTl = 1; if (window.CSS && CSS.supports && CSS.supports('animation-timeline', 'scroll()')) { const zr = pg || document.documentElement; zr.style.setProperty('scroll-timeline', '--hePg y'); zr.setAttribute('data-he-ztl', ''); this.zOn = 1; } } if (!this.zOn) { const sv0 = cl(y / vh).toFixed(3); (this.sEls || (this.sEls = Array.prototype.slice.call(sc.querySelectorAll('.he-top .he-ph img, .he-fx')))).forEach((el) => sv(el, '--s', sv0)); } /* the hero zoom value goes to the photo and its overlay only, not the whole page */ const hero = sc.querySelector('.he-top'), bar = sc.querySelector('.he-bar-in'); sc.classList.toggle('is-past', !!hero && y > hero.offsetHeight - (bar ? bar.offsetHeight : 0) - 1);
 { const sk = Array.prototype.slice.call(sc.querySelectorAll('[data-sk]')), st0 = sk.map((el) => el.getBoundingClientRect().top - top); sk.forEach((el, i) => sv(el, '--p', cl(1 - st0[i] / (vh * 0.85)).toFixed(3))); }
 const rail = sc.querySelector('.he-pj-rail'), side = !!rail && getComputedStyle(rail).display === 'flex'; const rows = side ? [] : Array.prototype.slice.call(sc.querySelectorAll('[data-st]')); /* phone rail: no stacking, no blur */ const end = sc.querySelector('[data-end]'); const ts = rows.map((el, i) => { const nx = rows[i + 1] || end; return nx ? nx.getBoundingClientRect().top - top : vh; }); /* all positions read first, then all values written: no forced restyle between rows */ const qs = rows.map((el, i) => { const t = ts[i]; const q = cl(1 - t / vh); sv(el, '--q', q.toFixed(3)); const fo = 1 - cl((q - 0.86) / 0.13); sv(el, 'opacity', fo < 1 ? fo.toFixed(3) : ''); return q; }); rows.forEach((el, i) => { const hide = i + 1 < rows.length && qs[i + 1] >= 0.999; if (el.style.visibility !== (hide ? 'hidden' : '')) el.style.visibility = hide ? 'hidden' : ''; }); /* only the project right under the current one stays, blurred; older ones step out */ const lum = (img) => { if (img.dataset.lum) return +img.dataset.lum; if (!img.complete || !img.naturalWidth) return 1; try { const c = document.createElement('canvas'); c.width = c.height = 12; const x = c.getContext('2d'); x.drawImage(img, 0, 0, 12, 12); const d = x.getImageData(0, 0, 12, 12).data; let L = 0; for (let k = 0; k < d.length; k += 4) L += 0.2126 * d[k] + 0.7152 * d[k + 1] + 0.0722 * d[k + 2]; img.dataset.lum = (L / (d.length / 4) / 255).toFixed(3); } catch (e) { img.dataset.lum = '1'; } return +img.dataset.lum; }; rows.forEach((el, i) => { const tx = el.querySelectorAll('.he-d, .he-side p, .he-side .he-ul, .he-no'); const pv = null; /* each row has its own ground now: type stays dark */ const ph = pv ? Array.prototype.slice.call(pv.querySelectorAll('.he-ph img')).filter((im) => im.getBoundingClientRect().width > 0 && lum(im) < 0.5).map((im) => { const r = im.getBoundingClientRect(), b = qs[i - 1] * qs[i - 1] * 44 * 0.6; return { l: r.left - b, r: r.right + b, t: r.top - b, b: r.bottom + b }; }) : []; Array.prototype.forEach.call(tx, (t) => { const r = t.getBoundingClientRect(), cy = (r.top + r.bottom) / 2; const on = ph.some((o) => r.right > o.l && r.left < o.r && cy > o.t && cy < o.b); if ((t.dataset.ink === 'l') !== on) { if (on) t.dataset.ink = 'l'; else delete t.dataset.ink; } }); }); /* type over a dark blurred photo turns light, so it always reads */ };
@@ -618,11 +870,11 @@ const rail = sc.querySelector('.he-pj-rail'), side = !!rail && getComputedStyle(
 this.onSc = () => { const pg0 = this.pg ? this.pg() : null, yy = pg0 ? pg0.scrollTop : (window.scrollY || 0); const ly = this.lastY == null ? 0 : this.lastY; if (yy !== ly) this.dir = yy > ly ? 1 : -1; this.lastY = yy; if (!this.raf) this.raf = requestAnimationFrame(run);  };
 /* Selected projects: when scrolling stops between two projects, the page glides to the nearer one, so a project always sits whole on screen */
 /* an eased glide of the page, input held while it runs and for a moment after, so trackpad momentum cannot fight it */
-this.glide = (to, dur, soft) => { const pg = this.pg(); const from = pg ? pg.scrollTop : (window.scrollY || 0); if (Math.abs(to - from) < 2) return; cancelAnimationFrame(this.glR); clearTimeout(this.glT); this.gl = soft ? 2 : 1; if (!soft && 'scrollBehavior' in document.documentElement.style) { const tg = pg || window; tg.scrollTo({ top: to, behavior: 'smooth' }); const tA = performance.now(); let lastY = -1, still = 0; const watch = (now) => { if (this.gl !== 1) return; const yy = pg ? pg.scrollTop : (window.scrollY || 0); still = Math.abs(yy - lastY) < 0.5 ? still + 1 : 0; lastY = yy; if ((Math.abs(yy - to) < 1.5 && still >= 2) || now - tA > 1600) { this.glT = setTimeout(() => { this.gl = 0; }, 140); return; } this.glR = requestAnimationFrame(watch); }; this.glR = requestAnimationFrame(watch); return; } /* the browser's own smooth scroll: it runs on the compositor, at the screen's full refresh rate (120 Hz on ProMotion), even when the page is busy */ const t0 = performance.now(), D = dur || 800; const ez = soft ? (v) => 1 - Math.pow(1 - v, 3) : (v) => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; const set = (v) => { if (pg) pg.scrollTop = v; else window.scrollTo(0, v); }; const tick = (now) => { if (!this.gl) return; const u = Math.min(1, (now - t0) / D); set(from + (to - from) * ez(u)); if (u < 1) this.glR = requestAnimationFrame(tick); else this.glT = setTimeout(() => { this.gl = 0; }, soft ? 60 : 260); }; this.glR = requestAnimationFrame(tick); };
+this.glide = (to, dur, soft) => { const pg = this.pg(); const from = pg ? pg.scrollTop : (window.scrollY || 0); if (Math.abs(to - from) < 2) return; cancelAnimationFrame(this.glR); clearTimeout(this.glT); this.gl = soft ? 2 : 1; if (!soft && !(this.props.abFloat !== '0') && 'scrollBehavior' in document.documentElement.style) { const tg = pg || window; tg.scrollTo({ top: to, behavior: 'smooth' }); const tA = performance.now(); let lastY = -1, still = 0; const watch = (now) => { if (this.gl !== 1) return; const yy = pg ? pg.scrollTop : (window.scrollY || 0); still = Math.abs(yy - lastY) < 0.5 ? still + 1 : 0; lastY = yy; if ((Math.abs(yy - to) < 1.5 && still >= 2) || now - tA > 1600) { this.glT = setTimeout(() => { this.gl = 0; }, 140); return; } this.glR = requestAnimationFrame(watch); }; this.glR = requestAnimationFrame(watch); return; } /* the browser's own smooth scroll: it runs on the compositor, at the screen's full refresh rate (120 Hz on ProMotion), even when the page is busy */ const t0 = performance.now(), D = ((this.props.abFloat !== '0') && !soft) ? 1000 : (dur || 800); const ez = soft ? (v) => 1 - Math.pow(1 - v, 3) : (v) => v < .5 ? 4 * v * v * v : 1 - Math.pow(-2 * v + 2, 3) / 2; const set = (v) => { if (pg) pg.scrollTop = v; else window.scrollTo(0, v); }; const tick = (now) => { if (!this.gl) return; const u = Math.min(1, (now - t0) / D); set(from + (to - from) * ez(u)); if (u < 1) this.glR = requestAnimationFrame(tick); else this.glT = setTimeout(() => { this.gl = 0; }, soft ? 60 : 260); }; this.glR = requestAnimationFrame(tick); };
 this.glStop = () => { cancelAnimationFrame(this.glR); clearTimeout(this.glT); this.gl = 0; };
 /* opening screen <-> About: one move of the wheel or the finger takes the page all the way, both ways */
 /* the one held move: from the opening screen down to About; up, and through the projects, the page scrolls freely */
-this.stops = () => { const sc = this.sc; if (!sc) return []; const pg = this.pg(); const vt = pg ? pg.getBoundingClientRect().top : 0, y = pg ? pg.scrollTop : (window.scrollY || 0); const at = (el) => Math.round(el.getBoundingClientRect().top - vt + y); const out = [0]; const ab = sc.querySelector('.he-abp'); if (ab) out.push(at(ab)); return out; const pj = sc.querySelector('.he-pj'), hd = sc.querySelector('.he-pj-top'), rows = sc.querySelectorAll('[data-st]'); if (pj && rows.length) { const abs = hd && getComputedStyle(hd).position === 'absolute'; const y0 = abs ? at(pj) : Math.round(hd.getBoundingClientRect().bottom - vt + y); if (!abs) out.push(at(pj)); const rh = rows[0].offsetHeight; for (let i = 0; i < rows.length; i++) out.push(y0 + i * rh); } return out; };
+this.stops = () => { const sc = this.sc; if (!sc) return []; const pg = this.pg(); const vt = pg ? pg.getBoundingClientRect().top : 0, y = pg ? pg.scrollTop : (window.scrollY || 0); const at = (el) => Math.round(el.getBoundingClientRect().top - vt + y); const out = [0]; const ab = sc.querySelector('.he-abp, .hf'); if (ab) out.push(at(ab)); return out; const pj = sc.querySelector('.he-pj'), hd = sc.querySelector('.he-pj-top'), rows = sc.querySelectorAll('[data-st]'); if (pj && rows.length) { const abs = hd && getComputedStyle(hd).position === 'absolute'; const y0 = abs ? at(pj) : Math.round(hd.getBoundingClientRect().bottom - vt + y); if (!abs) out.push(at(pj)); const rh = rows[0].offsetHeight; for (let i = 0; i < rows.length; i++) out.push(y0 + i * rh); } return out; };
 this.hsGo = (dy, e) => { const now = performance.now(); const gap = now - (this.wT || 0); this.wT = now; if (this.gl === 2) this.glStop(); if (this.gl === 1 || (this.hold && gap < 160)) { if (e.cancelable) e.preventDefault(); return; } this.hold = 0; if (dy < 0) return; const st = this.stops(); if (st.length < 2) return; const pg = this.pg(); const y = pg ? pg.scrollTop : (window.scrollY || 0); const vh = pg ? pg.clientHeight : window.innerHeight; const n = st.length, last = st[n - 1]; let to = null; if (dy > 0) { if (y >= last - 2) return; let i = 0; while (i < n && st[i] <= y + 2) i++; const from = i > 0 ? st[i - 1] : 0; if (st[i] - from > vh * 1.08 && y < st[i] - vh) return; to = st[i]; } else { if (y <= 2) return; let i = n - 1; while (i >= 0 && st[i] >= y - 2) i--; if (i < 0) return; const nx = i + 1 < n ? st[i + 1] : Infinity; if (nx - st[i] > vh * 1.08 && y > st[i] + vh) return; to = st[i]; } if (e.cancelable) e.preventDefault(); this.hold = 1; this.glide(to, 780); };
 this.hsWheel = (e) => { if (Math.abs(e.deltaY) < 1) return; if (this.snapOn && this.snapL0 != null) { const pg1 = this.pg(), y1 = pg1 ? pg1.scrollTop : (window.scrollY || 0); if ((e.deltaY > 0 && y1 >= this.snapL0 - 2) || (e.deltaY < 0 && y1 <= this.snapA0 + 2)) { this.snapFree = Date.now(); this.snapOn.style.scrollSnapType = ''; } } /* at either end of the projects run the snapping lets go, so the page always scrolls on */ const g = performance.now() - (this.wT || 0), ad = Math.abs(e.deltaY); const fr = ad > (this.hAd || 0) * 1.6 + 2 || (ad >= 100 && Number.isInteger(e.deltaY) && g > 40); this.hAd = ad; if (this.gl === 1 || (this.hold && g < 160 && !fr)) { this.hsGo(e.deltaY, e); return; } if (this.hold && fr) { this.hold = 0; this.capT = 0; } this.hsGo(e.deltaY, e); };
 this.hsTs = (e) => { this.tY = e.touches[0].clientY; this.tDone = 0; this.hold = 0; this.wT = 0; };
@@ -644,7 +896,7 @@ window.addEventListener('resize', this.wordFit); setTimeout(this.wordFit, 50); s
 this.fxPlace = () => { const sc = this.sc, ph = sc && sc.querySelector('.he-top .he-ph'), im = ph && ph.querySelector('img'), r = ph && ph.querySelector('.he-fxr'); if (!ph || !im || !r || !im.naturalWidth) return; const P = ph.getBoundingClientRect(), B = im.getBoundingClientRect(), W = B.width, H = B.height, iw = im.naturalWidth, ih = im.naturalHeight, k = Math.max(W / iw, H / ih), rw = iw * k, rh = ih * k, ox = B.left - P.left + (W - rw) * 0.5, oy = B.top - P.top + (H - rh) * 0.3; /* measured where the portrait actually is (moved and zoomed by its sliders) */ const E = [0.375, 0.305, 0.625, 0.405]; const L = ox + E[0] * rw, Tt = oy + E[1] * rh, Rw = (E[2] - E[0]) * rw, Rh = (E[3] - E[1]) * rh; r.style.setProperty('--fl', L.toFixed(1) + 'px'); r.style.setProperty('--ft', Tt.toFixed(1) + 'px'); r.style.setProperty('--fw', Rw.toFixed(1) + 'px'); r.style.setProperty('--fh', Rh.toFixed(1) + 'px'); };
 { const im0 = this.sc && this.sc.querySelector('.he-top .he-ph img'); if (im0) { if (im0.complete) this.fxPlace(); else im0.addEventListener('load', this.fxPlace, { once: true }); } window.addEventListener('resize', this.fxPlace); setTimeout(this.fxPlace, 300); }
 }
-componentWillUnmount() { clearInterval(this.inIv); if (this.tlIo) this.tlIo.disconnect(); if (this.zOn) { const zr = this.pg() || document.documentElement; zr.removeAttribute('data-he-ztl'); zr.style.removeProperty('scroll-timeline'); } if (this.io) this.io.disconnect(); document.removeEventListener('scroll', this.onSc, { capture: true }); window.removeEventListener('resize', this.onSc); cancelAnimationFrame(this.raf); if (this.snapOn) this.snapOn.style.scrollSnapType = ''; clearTimeout(this.snapT); cancelAnimationFrame(this.glR); cancelAnimationFrame(this.capR); this.capOn = 0; clearTimeout(this.glT); document.removeEventListener('wheel', this.hsWheel, { capture: true }); document.removeEventListener('scroll', this.scAt, { capture: true }); document.removeEventListener('touchstart', this.rlTs, { capture: true }); document.removeEventListener('pointerdown', this.rlMd, true); document.removeEventListener('pointermove', this.rlMm, true); document.removeEventListener('pointerup', this.rlMu, true); document.removeEventListener('touchmove', this.rlTm, { capture: true }); document.removeEventListener('touchstart', this.hsTs, { capture: true }); document.removeEventListener('touchmove', this.hsTm, { capture: true }); }
+componentWillUnmount() { if (this.hfStop) this.hfStop(); clearInterval(this.inIv); if (this.tlIo) this.tlIo.disconnect(); if (this.zOn) { const zr = this.pg() || document.documentElement; zr.removeAttribute('data-he-ztl'); zr.style.removeProperty('scroll-timeline'); } if (this.io) this.io.disconnect(); document.removeEventListener('scroll', this.onSc, { capture: true }); window.removeEventListener('resize', this.onSc); cancelAnimationFrame(this.raf); if (this.snapOn) this.snapOn.style.scrollSnapType = ''; clearTimeout(this.snapT); cancelAnimationFrame(this.glR); cancelAnimationFrame(this.capR); this.capOn = 0; clearTimeout(this.glT); document.removeEventListener('wheel', this.hsWheel, { capture: true }); document.removeEventListener('scroll', this.scAt, { capture: true }); document.removeEventListener('touchstart', this.rlTs, { capture: true }); document.removeEventListener('pointerdown', this.rlMd, true); document.removeEventListener('pointermove', this.rlMm, true); document.removeEventListener('pointerup', this.rlMu, true); document.removeEventListener('touchmove', this.rlTm, { capture: true }); document.removeEventListener('touchstart', this.hsTs, { capture: true }); document.removeEventListener('touchmove', this.hsTm, { capture: true }); }
 renderVals() {
 const B = (id) => ((window.__BLOB || {})[id] || ('assets/' + id));
 /* the second image of every row is a photo shown on that project's own page */
@@ -666,8 +918,8 @@ const hp = (s, d) => { const a = String(s || '').split(',').map(Number); return 
 const hd = hp(this.props.heroD, HERO.d), hm = hp(this.props.heroM, HERO.m);
 const heroSt = '--hx: ' + hd[0] + '; --hy: ' + hd[1] + '; --hz: ' + hd[2] + '; --hxm: ' + hm[0] + '; --hym: ' + hm[1] + '; --hzm: ' + hm[2]; /* the whole photo is laid out at cover size x zoom: zooming out shows more of it, never a cut edge */
 return { heroSt, heroImg: this.props.heroImg || (this.props.heroAlt === 'dark' ? 'assets/e476ca4740449931ce30c8de70553fc3.webp' : 'assets/a6c2dc6ad5127b2bd43fb15744cc22c5.webp'), heroCls: this.props.heroAlt === 'dark' ? 'ph-dark' : 'ph-alt', darkCls: this.props.heroAlt === 'dark' ? 'he-dark' : '',
-acc: this.props.accent || '#C5FF1F', scRef: (el) => { this.sc = el; }, own: !this.props.embedded, inCls: this.state.in ? 'he-in' : '', flowCls: this.props.embedded ? 'he-flow' : '', go: go, cueNext: (e) => { e.preventDefault(); const sc = this.sc; if (!sc) return; const row = e.currentTarget.closest('[data-st]'); const rows = Array.prototype.slice.call(sc.querySelectorAll('[data-st]')); const i = rows.indexOf(row); const pg = this.pg ? this.pg() : sc; const y0 = pg ? pg.scrollTop : (window.scrollY || 0), t0 = pg ? pg.getBoundingClientRect().top : 0; const snaps = sc.querySelectorAll('.he-snap'); const nx = i + 1 < snaps.length ? snaps[i + 1] : (sc.querySelector('#services') || sc.querySelector('.he-pj-end')); if (!nx) return; (pg || window).scrollTo({ top: nx.getBoundingClientRect().top - t0 + y0, behavior: 'smooth' }); }, /* Scroll to explore: on to the next project, after the last one on to the next section */ floats: floats, abCls: pin ? 'he-abp' : '', mailCls: this.state.copied ? 'is-copied' : '', mailSr: this.state.copied ? 'E-mail address copied to clipboard' : '', mailTip: 'Click to copy the address', mailClick: (e) => { /* desktop (mouse): the address is copied, most people write from webmail; phone (touch): the mail app opens as usual. 'Write an e-mail' below always opens the mail app */ const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches; if (!fine) return; e.preventDefault(); const a = 'michalszczegolski@gmail.com'; const ok = () => { clearTimeout(this.cpT); this.setState({ copied: true }); this.cpT = setTimeout(() => this.setState({ copied: false }), 1800); }; /* older copy route: works where the clipboard API is blocked (an embedded frame, a page without https) */ const old = () => { let done = false; try { const ta = document.createElement('textarea'); ta.value = a; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none'; document.body.appendChild(ta); ta.select(); done = document.execCommand('copy'); ta.remove(); } catch (er) {} if (done) ok(); else window.location.href = 'mailto:' + a; }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(a).then(ok, old); else old(); }, tog: () => this.setState({ menu: !this.state.menu }), setEn: () => this.setState({ lang: 'en' }), setPl: () => this.setState({ lang: 'pl' }), enCls: this.state.lang === 'en' ? 'is-on' : '', plCls: this.state.lang === 'pl' ? 'is-on' : '', enOn: this.state.lang === 'en' ? 'true' : 'false', plOn: this.state.lang === 'pl' ? 'true' : 'false', menuOpen: open ? 'true' : 'false', menuHidden: open ? 'false' : 'true', menuCls: open ? 'is-open' : '',
-rows: P.map((p, i) => ({ snap: 'top: calc(' + i + ' * max(100vh, 560px))', no: '(0' + (i + 1) + ' / 0' + P.length + ')', code: p[1], yr: p[2], client: p[3], name: p[4], type: 'Industrial design', href: '#project-' + p[0], open: 'Open project: ' + p[4], img: B(p[5]), card: B(p[6]), img2: B(p[7]), s2: p[8], alt: p[9] })),
+acc: this.props.accent || '#C5FF1F', scRef: (el) => { this.sc = el; }, own: !this.props.embedded, inCls: this.state.in ? 'he-in' : '', flowCls: this.props.embedded ? 'he-flow' : '', go: go, cueNext: (e) => { e.preventDefault(); const sc = this.sc; if (!sc) return; const row = e.currentTarget.closest('[data-st]'); const rows = Array.prototype.slice.call(sc.querySelectorAll('[data-st]')); const i = rows.indexOf(row); const pg = this.pg ? this.pg() : sc; const y0 = pg ? pg.scrollTop : (window.scrollY || 0), t0 = pg ? pg.getBoundingClientRect().top : 0; const snaps = sc.querySelectorAll('.he-snap'); const nx = i + 1 < snaps.length ? snaps[i + 1] : (sc.querySelector('#services') || sc.querySelector('.he-pj-end')); if (!nx) return; (pg || window).scrollTo({ top: nx.getBoundingClientRect().top - t0 + y0, behavior: 'smooth' }); }, /* Scroll to explore: on to the next project, after the last one on to the next section */ floats: floats, abCls: pin ? 'he-abp' : '', abOld: !(this.props.abFloat !== '0'), abNew: !!(this.props.abFloat !== '0'), hfCls: this.state.hfIn ? 'is-in' : '', railPrev: () => this.railGo(-1), railNext: () => this.railGo(1), hfRoot: ((this.props.abFloat !== '0') ? 'hf-v ' : '') + (this.state.hfFly ? 'hf-on' : '') + (this.state.hfArr ? ' hf-arr' : '') + (this.state.hfPast ? ' hf-past' : '') + (this.state.hfLite ? ' hf-lite' : ''), hfRef: (el) => { this.hf = el; if (el) this.floatInit(); }, fcards: !(this.props.abFloat !== '0') ? [] : [{"alt": "OnePlus Watch", "img": "assets/149a0fae49f4d60af4c65d0591438d73.webp", "cls": "ts da", "st": "--a0:216.8deg;--sw:-139deg;--ekk:1.09;--a0m:142.9deg;--swm:-45deg;--ekm:1.11;--b:0.080", "dst": "--dt:19s;--dd:-0s", "ist": "--rx:12deg;--ry:-22deg;--rz:-8deg;--t:13s;--dl2:-0s;aspect-ratio:4 / 3", "pst": "object-position:50% 50%"}, {"alt": "Krispol Starcus", "img": "assets/0bfa6e83cc7ae4dc9cf98c7bd9458836.webp", "cls": "ts db", "st": "--a0:96.9deg;--sw:40deg;--ekk:1.18;--a0m:142.2deg;--swm:98deg;--ekm:1.30;--b:0.337", "dst": "--dt:23s;--dd:-7s", "ist": "--rx:-14deg;--ry:24deg;--rz:7deg;--t:17s;--dl2:-5s;aspect-ratio:1 / 1", "pst": "object-position:50% 42%"}, {"alt": "FIBARO Swipe", "img": "assets/d28719cc917e5f8b35803fba38a34108.jpg", "cls": "ts dc", "st": "--a0:271.7deg;--sw:-234deg;--ekk:1.30;--a0m:316.8deg;--swm:-283deg;--ekm:1.30;--b:0.593", "dst": "--dt:29s;--dd:-14s", "ist": "--rx:10deg;--ry:-26deg;--rz:10deg;--t:11s;--dl2:-10s;aspect-ratio:4 / 3", "pst": "object-position:59% 66%"}, {"alt": "PacePal", "img": "assets/9e5f9762d42f2f9c9a6827eb15672692.webp", "cls": "ts dd", "st": "--a0:216.1deg;--sw:93deg;--ekk:1.30;--a0m:202.7deg;--swm:97deg;--ekm:1.13;--b:0.153", "dst": "--dt:31s;--dd:-4s", "ist": "--rx:-9deg;--ry:20deg;--rz:-5deg;--t:21s;--dl2:-15s;aspect-ratio:4 / 3", "pst": "object-position:37% 62%"}, {"alt": "Smart Badge", "img": "assets/9376322fb016abef6472a726be8fb46e.jpg", "cls": "ts da", "st": "--a0:124.1deg;--sw:-112deg;--ekk:1.16;--a0m:121.2deg;--swm:-52deg;--ekm:1.30;--b:0.410", "dst": "--dt:17s;--dd:-11s", "ist": "--rx:14deg;--ry:26deg;--rz:11deg;--t:15s;--dl2:-5s;aspect-ratio:1 / 1", "pst": "object-position:63% 36%"}, {"alt": "Intercom", "img": "assets/413d2442ce1066a04b070b4b69878e22.jpg", "cls": "tf db", "st": "--a0:105.8deg;--sw:244deg;--ekk:0.96;--a0m:28.3deg;--swm:95deg;--ekm:1.26;--b:0.667", "dst": "--dt:19s;--dd:-1s", "ist": "--rx:12deg;--ry:-22deg;--rz:-8deg;--t:13s;--dl2:-12s;aspect-ratio:1 / 1", "pst": "object-position:67% 56%"}, {"alt": "Home Center 3", "img": "assets/ba0aa6a1978dc5a4ef5adb502d8c2696.webp", "cls": "ts dc", "st": "--a0:263.9deg;--sw:-40deg;--ekk:0.93;--a0m:205.1deg;--swm:-129deg;--ekm:1.30;--b:0.227", "dst": "--dt:23s;--dd:-8s", "ist": "--rx:-14deg;--ry:24deg;--rz:7deg;--t:17s;--dl2:-13s;aspect-ratio:3 / 2", "pst": "object-position:50% 50%"}, {"alt": "Walli", "img": "assets/e2c5d259bd6d3dd496a72110979c914e.webp", "cls": "ts dd", "st": "--a0:320.5deg;--sw:66deg;--ekk:1.00;--a0m:26.4deg;--swm:126deg;--ekm:1.15;--b:0.483", "dst": "--dt:29s;--dd:-15s", "ist": "--rx:10deg;--ry:-26deg;--rz:10deg;--t:11s;--dl2:-2s;aspect-ratio:1 / 1", "pst": "object-position:52% 43%"}, {"alt": "Heat Controller", "img": "assets/a2a2a4e9bf2be1e8aa7fe5dbbdf86437.jpg", "cls": "ts da", "st": "--a0:275.5deg;--sw:-191deg;--ekk:1.30;--a0m:45.6deg;--swm:-249deg;--ekm:1.22;--b:0.740", "dst": "--dt:31s;--dd:-5s", "ist": "--rx:-9deg;--ry:20deg;--rz:-5deg;--t:21s;--dl2:-19s;aspect-ratio:4 / 3", "pst": "object-position:60% 57%"}, {"alt": "PowerPlay Ultra", "img": "assets/34df4084e1f5af7a2b665abc40fde390.webp", "cls": "ts db", "st": "--a0:312.4deg;--sw:154deg;--ekk:1.30;--a0m:39.0deg;--swm:61deg;--ekm:1.30;--b:0.300", "dst": "--dt:17s;--dd:-12s", "ist": "--rx:14deg;--ry:26deg;--rz:11deg;--t:15s;--dl2:-0s;aspect-ratio:4 / 3", "pst": "object-position:52% 50%"}, {"alt": "Cyberpunk Watch", "img": "assets/112a95d396148880bf434ba564fd70ab.webp", "cls": "ts dc", "st": "--a0:310.2deg;--sw:-268deg;--ekk:1.25;--a0m:108.1deg;--swm:-255deg;--ekm:0.83;--b:0.557", "dst": "--dt:19s;--dd:-2s", "ist": "--rx:12deg;--ry:-22deg;--rz:-8deg;--t:13s;--dl2:-11s;aspect-ratio:4 / 3", "pst": "object-position:40% 50%"}, {"alt": "KeyFob", "img": "assets/7714bb71ea646b12587d4ce505af8827.jpg", "cls": "tf dd", "st": "--a0:37.8deg;--sw:57deg;--ekk:1.22;--a0m:242.2deg;--swm:58deg;--ekm:1.30;--b:0.117", "dst": "--dt:23s;--dd:-9s", "ist": "--rx:-14deg;--ry:24deg;--rz:7deg;--t:17s;--dl2:-4s;aspect-ratio:1 / 1", "pst": "object-position:38% 44%"}, {"alt": "The Button", "img": "assets/556623ef60aa3b4ecc14a776e6bd10b9.webp", "cls": "ts da", "st": "--a0:304.8deg;--sw:-68deg;--ekk:1.10;--a0m:221.7deg;--swm:-142deg;--ekm:1.30;--b:0.373", "dst": "--dt:29s;--dd:-16s", "ist": "--rx:10deg;--ry:-26deg;--rz:10deg;--t:11s;--dl2:-5s;aspect-ratio:1 / 1", "pst": "object-position:43% 58%"}, {"alt": "Flexo", "img": "assets/df9a068928e5ac53354dac7e269076a9.jpg", "cls": "ts db", "st": "--a0:246.7deg;--sw:40deg;--ekk:1.26;--a0m:108.1deg;--swm:167deg;--ekm:0.90;--b:0.630", "dst": "--dt:31s;--dd:-6s", "ist": "--rx:-9deg;--ry:20deg;--rz:-5deg;--t:21s;--dl2:-2s;aspect-ratio:4 / 3", "pst": "object-position:54% 52%"}, {"alt": "PowerBoost", "img": "assets/5319ef18c4388730663c14ff8dad67f4.webp", "cls": "ts dc", "st": "--a0:296.4deg;--sw:-40deg;--ekk:0.99;--a0m:147.5deg;--swm:-109deg;--ekm:1.30;--b:0.190", "dst": "--dt:17s;--dd:-13s", "ist": "--rx:14deg;--ry:26deg;--rz:11deg;--t:15s;--dl2:-10s;aspect-ratio:4 / 3", "pst": "object-position:50% 48%"}, {"alt": "CZAS", "img": "assets/ddc184e253318ac214ff2bc647dab019.webp", "cls": "ts dd", "st": "--a0:67.6deg;--sw:176deg;--ekk:1.30;--a0m:356.0deg;--swm:124deg;--ekm:1.17;--b:0.447", "dst": "--dt:19s;--dd:-3s", "ist": "--rx:12deg;--ry:-22deg;--rz:-8deg;--t:13s;--dl2:-10s;aspect-ratio:1 / 1", "pst": "object-position:50% 50%"}, {"alt": "Waxoff", "img": "assets/8d3e50204948072d93c13703407181c6.jpg", "cls": "ts da", "st": "--a0:202.6deg;--sw:-144deg;--ekk:1.30;--a0m:221.2deg;--swm:-147deg;--ekm:1.18;--b:0.703", "dst": "--dt:23s;--dd:-10s", "ist": "--rx:-14deg;--ry:24deg;--rz:7deg;--t:17s;--dl2:-12s;aspect-ratio:1 / 1", "pst": "object-position:48% 49%"}, {"alt": "IQOS Premium", "img": "assets/ed1f3f80d436c3250f662252ef7aade0.webp", "cls": "tf db", "st": "--a0:147.8deg;--sw:44deg;--ekk:1.22;--a0m:133.7deg;--swm:166deg;--ekm:1.30;--b:0.263", "dst": "--dt:29s;--dd:-0s", "ist": "--rx:10deg;--ry:-26deg;--rz:10deg;--t:11s;--dl2:-8s;aspect-ratio:1 / 1", "pst": "object-position:67% 52%"}, {"alt": "VitalCharger", "img": "assets/f9f761cdfb30aded4b0c49b32ec7c6b0.webp", "cls": "ts dc", "st": "--a0:115.1deg;--sw:-94deg;--ekk:1.08;--a0m:269.7deg;--swm:-40deg;--ekm:1.30;--b:0.520", "dst": "--dt:31s;--dd:-7s", "ist": "--rx:-9deg;--ry:20deg;--rz:-5deg;--t:21s;--dl2:-6s;aspect-ratio:1 / 1", "pst": "object-position:50% 48%"}], mailCls: this.state.copied ? 'is-copied' : '', mailSr: this.state.copied ? 'E-mail address copied to clipboard' : '', mailTip: 'Click to copy the address', mailClick: (e) => { /* desktop (mouse): the address is copied, most people write from webmail; phone (touch): the mail app opens as usual. 'Write an e-mail' below always opens the mail app */ const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches; if (!fine) return; e.preventDefault(); const a = 'michalszczegolski@gmail.com'; const ok = () => { clearTimeout(this.cpT); this.setState({ copied: true }); this.cpT = setTimeout(() => this.setState({ copied: false }), 1800); }; /* older copy route: works where the clipboard API is blocked (an embedded frame, a page without https) */ const old = () => { let done = false; try { const ta = document.createElement('textarea'); ta.value = a; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none'; document.body.appendChild(ta); ta.select(); done = document.execCommand('copy'); ta.remove(); } catch (er) {} if (done) ok(); else window.location.href = 'mailto:' + a; }; if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(a).then(ok, old); else old(); }, tog: () => this.setState({ menu: !this.state.menu }), setEn: () => this.setState({ lang: 'en' }), setPl: () => this.setState({ lang: 'pl' }), enCls: this.state.lang === 'en' ? 'is-on' : '', plCls: this.state.lang === 'pl' ? 'is-on' : '', enOn: this.state.lang === 'en' ? 'true' : 'false', plOn: this.state.lang === 'pl' ? 'true' : 'false', menuOpen: open ? 'true' : 'false', menuHidden: open ? 'false' : 'true', menuCls: open ? 'is-open' : '',
+rows: P.map((p, i) => ({ snap: 'top: calc(' + i + ' * max(var(--vh,100vh), 560px))', no: '(0' + (i + 1) + ' / 0' + P.length + ')', code: p[1], yr: p[2], client: p[3], name: p[4], type: 'Industrial design', href: '#project-' + p[0], open: 'Open project: ' + p[4], img: B(p[5]), card: B(p[6]), img2: B(p[7]), s2: p[8], alt: p[9] })),
 tlCls: this.state.tlIn ? 'is-on' : 'is-wait', tlRef: (el) => { if (el === this.tlEl) return; if (this.tlIo) this.tlIo.disconnect(); this.tlEl = el; if (!el || this.state.tlIn) return; if (!('IntersectionObserver' in window)) { this.setState({ tlIn: true }); return; } this.tlIo = new IntersectionObserver((es) => { if (es.some((x) => x.isIntersecting)) { this.tlIo.disconnect(); this.setState({ tlIn: true }); } }, { threshold: 0.2 }); this.tlIo.observe(el); }, /* the timeline draws itself once, the first time it comes into view */
 tlYears: Array.from({ length: 14 }, (_, k) => ({ y: k < 13 ? String(2014 + k) : '', ln: 'left: ' + (k / 13 * 100).toFixed(4) + '%; --k: ' + k, lb: k < 13 ? 'left: ' + ((k + .5) / 13 * 100).toFixed(4) + '%; --k: ' + k : 'display: none' })),
 tlBars: [['FIBARO', 2014.17, 2019.37, 'Mar 2014 — May 2019'], ['Greencell', 2019.42, 2020.37, 'Jun 2019 — May 2020'], ['2s.design', 2020.67, 2026.87, 'Sep 2020 — Nov 2026'], ['Freelance', 2014, 2026.95, '2014 — Now', 1]].map((b, i) => { const l = (b[1] - 2014) / 13 * 100, w = (b[2] - b[1]) / 13 * 100, r = 100 - l - w, open = !!b[4]; return { name: b[0], dates: b[3], cls: open ? 'is-open' : (b[2] - b[1] < 1.6 ? 'is-narrow' : ''), st: 'left: ' + l.toFixed(3) + '%; width: ' + w.toFixed(3) + '%; --i: ' + i, dcls: open ? 'is-in' : (b[2] - b[1] < 1.6 ? 'is-nx' : ''), dst: '--i: ' + i + '; ' + (open ? 'right: calc(' + r.toFixed(3) + '% + 18px)' : (b[2] < 2022.5 ? 'left: calc(' + (l + w).toFixed(3) + '% + 16px)' : 'right: calc(' + (100 - l).toFixed(3) + '% + 16px)')) }; }), /* Experience as a timeline: one bar per job on a 2014 to 2026 axis, freelance alongside the whole way */
@@ -677,9 +929,9 @@ tlInfo: [['FIBARO', 'Industrial Designer', 'Poznań', 2], ['Greencell', 'Industr
 'In-house industrial design for the FIBARO smart home ecosystem — sensors, controllers and the Home Center 3 hub, taken from first concept to production.',
 'Clients: Elapse, Dobnel, Agamemnon X-Bag, Notomi.'][a[3]], cst: '--i: ' + ['FIBARO', 'Greencell', '2s.design', 'Freelance'].indexOf(a[0]) })),
 jobs: [
-{ years: '2020 — 2026', name: '2s.design', role: 'Senior Industrial Designer', place: 'Sep 2020 — Nov 2026 · Warsaw', desc: 'Senior designer at a Warsaw product design studio — leading industrial design for client products, including medical devices, from concept to production.' },
-{ years: '2019 — 2020', name: 'Greencell', role: 'Industrial Designer', place: 'Jun 2019 — May 2020 · Kraków', desc: 'In-house industrial design for Greencell power and charging products, from concept and form to production-ready design.' },
 { years: '2014 — 2019', name: 'FIBARO', role: 'Industrial Designer', place: 'Mar 2014 — May 2019 · Poznań', desc: 'In-house industrial design for the FIBARO smart home ecosystem — sensors, controllers and the Home Center 3 hub, taken from first concept to production.' },
+{ years: '2019 — 2020', name: 'Greencell', role: 'Industrial Designer', place: 'Jun 2019 — May 2020 · Kraków', desc: 'In-house industrial design for Greencell power and charging products, from concept and form to production-ready design.' },
+{ years: '2020 — 2026', name: '2s.design', role: 'Senior Industrial Designer', place: 'Sep 2020 — Nov 2026 · Warsaw', desc: 'Senior designer at a Warsaw product design studio — leading industrial design for client products, including medical devices, from concept to production.' },
 { years: '2014 — Now', name: 'Freelance', role: 'Industrial, 3D & Digital Designer', place: '2014 — Now · Independent', desc: 'Clients: Elapse, Dobnel, Agamemnon X-Bag, Notomi.' }
 ] };
 }
