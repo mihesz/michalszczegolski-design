@@ -156,14 +156,36 @@ html,body{margin:0;background:#F4F4F4}
 .app-ed .ae-nav a.is-cur{text-decoration:none !important}
 .app-ed .ae-nav a.is-cur::before,.ae-menu nav a.is-cur b::before{transform:scaleX(1)}
 .ae-menu nav i{display:none} /* menu: names only, no numbers */
+@media (min-width: 700px){.app-ed .ae-bar-in.ae-m{font-size:clamp(12px,.8vw,18px)}}
+/* phone menu: it comes down from the top as a panel of its own height, pushes the whole page down and dims it a little; a tap on the dimmed page closes it */
+.ae-dim{display:none}
+@media (max-width: 699px){
+.ae-menu-in{height:auto;max-height:100vh;max-height:100dvh;overflow-y:auto;justify-content:flex-start;gap:26px;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+.ae-dim{display:block;position:absolute;left:0;top:0;width:100%;height:100vh;height:100dvh;background:rgba(10,10,10,.42);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .55s}
+.ae-menu.is-open .ae-dim{opacity:1;visibility:visible;transition:opacity .5s ease,visibility 0s linear 0s}
+.app-ed .app-pg:not(.ae-bar):not(.ae-menu){transition:translate .55s cubic-bezier(.65,0,.15,1)}
+.app-ed.m-open .app-pg:not(.ae-bar):not(.ae-menu){translate:0 var(--mh,62vh)}
+}
+@media (max-width: 699px) and (prefers-reduced-motion: reduce){.app-ed .app-pg:not(.ae-bar):not(.ae-menu),.ae-dim{transition:none}}
+/* lanyard opening screen: the strap runs up to the top edge, so the menu parts into two groups around it */
+.ae-ng{display:contents}
+@media (min-width: 1100px){
+.app-ed.is-ly .ae-bar-in > *{grid-row:1}
+.app-ed.is-ly .ae-nav{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(14px,2.2vw,44px);pointer-events:none;transition:column-gap .6s cubic-bezier(.65,0,.15,1)}
+.app-ed.is-ly.pg-home:not(.is-past) .ae-nav{column-gap:calc(max(200px,min(38vh,30vw)) * .095 + 2 * clamp(22px,2.2vw,44px))} /* the menu parts only while the strap is on screen; once the badge has scrolled away the two halves close up again */
+@media (prefers-reduced-motion: reduce){.app-ed.is-ly .ae-nav{transition:none}}
+.app-ed.is-ly .ae-ng{display:flex;gap:clamp(14px,2.2vw,44px)}
+.app-ed.is-ly .ae-ng:first-child{justify-content:flex-end}
+.app-ed.is-ly .ae-nav a{pointer-events:auto}
+}
 </style>
 </helmet>
 <div class="app app-ed {{ navCls }}" ref="{{ wrapRef }}" style="--accent: {{ acc }}">
-<header class="ae-bar app-pg"><div class="ae-bar-in ae-m"><a href="#home">Michał Szczególski</a><nav class="ae-nav" aria-label="Sections"><a href="#about" class="{{ cAbout }}">About</a><a href="#all-projects" class="{{ projCur }}">Projects</a><a href="#services" class="{{ cSvc }}">What I do</a><a href="#experience" class="{{ cExp }}">Experience</a><a href="#contact" class="{{ cCon }}">Contact</a></nav><span class="ae-loc ae-lang" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button> / <button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></span><button class="ae-bg" type="button" aria-label="{{ bgLabel }}" aria-expanded="{{ menuOn }}" onClick="{{ tog }}"><i></i><i></i></button></div></header>
-<div class="ae-menu app-pg {{ amCls }}" aria-hidden="{{ amHidden }}"><div class="ae-menu-in"><div class="ae-menu-top ae-m"><span>Menu</span></div><nav aria-label="Menu"><a href="#about" class="{{ cAbout }}"><i class="ae-m">(01)</i><b>About</b></a><a href="#all-projects" class="{{ projCurM }}"><i class="ae-m">(02)</i><b>Projects</b></a><a href="#services" class="{{ cSvc }}"><i class="ae-m">(03)</i><b>What I do</b></a><a href="#experience" class="{{ cExp }}"><i class="ae-m">(04)</i><b>Experience</b></a><a href="#contact" class="{{ cCon }}"><i class="ae-m">(05)</i><b>Contact</b></a></nav><div class="ae-mfoot"><div class="ae-mlang ae-m" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button><button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></div><p class="ae-m">Open to freelance projects &amp; full-time roles</p></div></div></div>
-<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><div class="app-pg ae-home"><dc-import name="HomeEditorial" embedded="1" ab-float="{{ abFloat }}" accent="{{ acc }}" hero-d="{{ heroD }}" hero-m="{{ heroM }}" hero-img="{{ heroImg }}" hint-size="1920px,12000px"></dc-import></div></sc-if>
+<header class="ae-bar app-pg"><div class="ae-bar-in ae-m"><a href="#home">Michał Szczególski</a><nav class="ae-nav" aria-label="Sections"><span class="ae-ng"><a href="#about" class="{{ cAbout }}">About</a><a href="#all-projects" class="{{ projCur }}">Projects</a><a href="#services" class="{{ cSvc }}">What I do</a></span><span class="ae-ng"><a href="#experience" class="{{ cExp }}">Experience</a><a href="#contact" class="{{ cCon }}">Contact</a></span></nav><span class="ae-loc ae-lang" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button> / <button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></span><button class="ae-bg" type="button" aria-label="{{ bgLabel }}" aria-expanded="{{ menuOn }}" onClick="{{ tog }}"><i></i><i></i></button></div></header>
+<div class="ae-menu app-pg {{ amCls }}" aria-hidden="{{ amHidden }}"><div class="ae-dim" onClick="{{ tog }}"></div><div class="ae-menu-in"><div class="ae-menu-top ae-m"><span>Menu</span></div><nav aria-label="Menu"><a href="#about" class="{{ cAbout }}"><i class="ae-m">(01)</i><b>About</b></a><a href="#all-projects" class="{{ projCurM }}"><i class="ae-m">(02)</i><b>Projects</b></a><a href="#services" class="{{ cSvc }}"><i class="ae-m">(03)</i><b>What I do</b></a><a href="#experience" class="{{ cExp }}"><i class="ae-m">(04)</i><b>Experience</b></a><a href="#contact" class="{{ cCon }}"><i class="ae-m">(05)</i><b>Contact</b></a></nav><div class="ae-mfoot"><div class="ae-mlang ae-m" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button><button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></div><p class="ae-m">Open to freelance projects &amp; full-time roles</p></div></div></div>
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><div class="app-pg ae-home"><dc-import name="HomeEditorial" embedded="1" ab-float="{{ abFloat }}" lanyard="{{ lanyard }}" glass="{{ glass }}" ly-photo="{{ lyPhoto }}" rs="{{ rs }}" accent="{{ acc }}" hero-d="{{ heroD }}" hero-m="{{ heroM }}" hero-img="{{ heroImg }}" hint-size="1920px,12000px"></dc-import></div></sc-if>
 <sc-if value="{{ isAll }}" hint-placeholder-val="{{ false }}"><div class="app-pg ae-all"><dc-import name="Projects" skin="ed" edth="{{ edth }}" edthm="{{ edthm }}" hint-size="1920px,2400px"></dc-import></div></sc-if>
-<sc-if value="{{ isProj }}" hint-placeholder-val="{{ false }}"><div class="app-pg"><dc-import name="Project" no="{{ no }}" back="{{ origin }}" baked="1" skin="ed" edc="{{ edc }}" edm="{{ edm }}" edcov="{{ edcov }}" hint-size="1920px,5200px"></dc-import></div></sc-if>
+<sc-if value="{{ isProj }}" hint-placeholder-val="{{ false }}"><div class="app-pg"><dc-import name="Project" no="{{ no }}" rs="{{ rs }}" back="{{ origin }}" baked="1" skin="ed" edc="{{ edc }}" edm="{{ edm }}" edcov="{{ edcov }}" hint-size="1920px,5200px"></dc-import></div></sc-if>
 
 
 </div>
@@ -263,7 +285,7 @@ else if (s.page === 'home') origin = a.closest && a.closest('.nt-br') ? 'hero' :
 this.go('project', m[1], null, { origin });
 return;
 }
-if (s.page === 'home' && id) { const el = this.wrap && this.wrap.querySelector('#' + id); if (el) { e.preventDefault(); const sc = this.scroller(); const y0 = this.top(), t0 = sc ? sc.getBoundingClientRect().top : 0; const to = id === 'top' ? 0 : el.getBoundingClientRect().top - t0 + y0 + (el.hasAttribute('data-sk') ? this.wrap.clientWidth * 0.12 : 0); (sc || window).scrollTo({ top: to, behavior: 'smooth' }); return; } }
+if (s.page === 'home' && id) { const el = this.wrap && this.wrap.querySelector('#' + id); if (el) { e.preventDefault(); const sc = this.scroller(); const y0 = this.top(), t0 = sc ? sc.getBoundingClientRect().top : 0; const to = id === 'top' ? 0 : el.getBoundingClientRect().top - t0 + y0 - (s.menu && window.matchMedia('(max-width: 699px)').matches ? (parseFloat(this.wrap.style.getPropertyValue('--mh')) || 0) : 0) /* the open phone menu has pushed the page down by its own height */ + (el.hasAttribute('data-sk') ? this.wrap.clientWidth * 0.12 : 0); (sc || window).scrollTo({ top: to, behavior: 'smooth' }); return; } }
 if (s.page !== 'home' && id && !(this.wrap && this.wrap.querySelector('#' + id))) { e.preventDefault(); this.go('home', null, id); }
 };
 window.addEventListener('click', this.onDocClick, true);
@@ -321,10 +343,10 @@ amCls: s.menu ? 'is-open' : '', amHidden: s.menu ? 'false' : 'true',
 isSub: s.page !== 'home',
 acc: '#C5FF1F', /* accent: lime */
 bgLabel: s.menu ? 'Close menu' : 'Open menu',
-navCls: (s.menu ? 'm-open ' : '') + (s.past ? 'is-past ' : '') + (s.ov ? 'is-ov ' : '') + (s.ready ? 'ae-ready ' : '') + 'pg-' + s.page,
+navCls: (s.menu ? 'm-open ' : '') + (s.past ? 'is-past ' : '') + (s.ov ? 'is-ov ' : '') + (s.ready ? 'ae-ready ' : '') + (this.props.lanyard !== '0' ? 'is-ly ' : '') + 'pg-' + s.page,
 /* framing tweaks from a project's preview board (empty on the website: the saved framing in the project data applies) */
-heroD: (this.props.heroX != null && this.props.heroY != null && this.props.heroZ != null) ? [this.props.heroX, this.props.heroY, this.props.heroZ].join(',') : '', heroM: this.props.heroM || '', heroImg: this.props.heroImg || '', abFloat: this.props.abFloat || '', edth: this.props.edth || '', edthm: this.props.edthm || '', edc: this.props.edc || '', edm: this.props.edm || '', edcov: this.props.edcov || '',
-tog: () => this.setState({ menu: !this.state.menu }), menuOn: s.menu ? 'true' : 'false', setEn: () => this.setState({ lang: 'en' }), setPl: () => this.setState({ lang: 'pl' }), enCls: s.lang === 'en' ? 'is-on' : '', plCls: s.lang === 'pl' ? 'is-on' : '', enOn: s.lang === 'en' ? 'true' : 'false', plOn: s.lang === 'pl' ? 'true' : 'false',
+heroD: (this.props.heroX != null && this.props.heroY != null && this.props.heroZ != null) ? [this.props.heroX, this.props.heroY, this.props.heroZ].join(',') : '', heroM: this.props.heroM || '', heroImg: this.props.heroImg || '', abFloat: this.props.abFloat || '', lanyard: this.props.lanyard === '0' ? '0' : '1', lyPhoto: this.props.lyPhoto || '', rs: this.props.rs || '', glass: this.props.glass === '0' ? '' : '1', edth: this.props.edth || '', edthm: this.props.edthm || '', edc: this.props.edc || '', edm: this.props.edm || '', edcov: this.props.edcov || '',
+tog: () => { const w = this.wrap, m = w && w.querySelector('.ae-menu-in'); if (m) w.style.setProperty('--mh', m.offsetHeight + 'px'); /* phone: the page is pushed down by exactly the height of the menu */ this.setState({ menu: !this.state.menu }); }, menuOn: s.menu ? 'true' : 'false', setEn: () => this.setState({ lang: 'en' }), setPl: () => this.setState({ lang: 'pl' }), enCls: s.lang === 'en' ? 'is-on' : '', plCls: s.lang === 'pl' ? 'is-on' : '', enOn: s.lang === 'en' ? 'true' : 'false', plOn: s.lang === 'pl' ? 'true' : 'false',
 projCur: (s.page === 'all' || (s.page === 'home' && s.cur === 'projects')) ? 'is-cur' : '' /* a project page marks no item, as in the burger menu */, projCurM: (s.page === 'all' || (s.page === 'home' && s.cur === 'projects')) ? 'is-cur' : '' /* burger menu: a project page marks no item */,
 cAbout: s.page === 'home' && s.cur === 'about' ? 'is-cur' : '', cSvc: s.page === 'home' && s.cur === 'services' ? 'is-cur' : '', cExp: s.page === 'home' && s.cur === 'experience' ? 'is-cur' : '', cCon: s.page === 'home' && s.cur === 'contact' ? 'is-cur' : '',
 menuItems: [['About', 'about'], ['What I do', 'services'], ['Projects', 'all-projects'], ['How I work', 'process'], ['Experience', 'experience'], ['Contact', 'contact']].map(([l, id], k) => ({ label: l, href: '#' + id, n: '0' + (k + 1), nCls: '', cls: '' })),
