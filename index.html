@@ -10,7 +10,7 @@
 <style>
 @supports (height:100svh){:root{--svh:100svh}}
 @media (min-width:700px) and (max-aspect-ratio:5/8){:root{--vh:80vw;--svh:80vw}}
-html,body{margin:0;background:#F4F4F4}.sc-placeholder{visibility:hidden}/* white text in difference mode is drawn without subpixel smoothing and reads heavier (most on Windows): one step lighter there, so it looks the same weight as on the light bar */
+html,body{margin:0;background:#E4E4E4}.sc-placeholder{visibility:hidden}/* white text in difference mode is drawn without subpixel smoothing and reads heavier (most on Windows): one step lighter there, so it looks the same weight as on the light bar */
 .app-ed:not(.is-past):not(.m-open) .ae-bar-in,.app-ed:not(.is-past):not(.m-open) .ae-bar-in *{font-weight:300 !important}
 
 @keyframes mkWipe{from{background-size:0% 100%}to{background-size:100% 100%}} /* hover = a dark marker stroke drawn left to right across the label */
@@ -26,9 +26,9 @@ html,body{margin:0;background:#F4F4F4}.sc-placeholder{visibility:hidden}/* white
 <x-dc>
 <helmet>
 <style>
-html,body{margin:0;background:#F4F4F4}
+html,body{margin:0;background:#E4E4E4}
 /* Site shell of the editorial version: one top bar and one phone menu for every page; the pages themselves are HomeEditorial, and Projects / Project with skin="ed" */
-.app-ed{--accent:#C5FF1F;--ink:#0A0A0A;--bg:#F4F4F4;--mut:#696969;--hair:#D8D8D8;--g:clamp(14px,1.6vw,32px);--px:clamp(20px,2.2vw,44px);--barh:calc(2 * clamp(12px,1.2vw,22px) + 1.5 * clamp(10px,.7vw,13px) + 1px);position:relative;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app-ed{--accent:#C5FF1F;--ink:#0A0A0A;--bg:#E4E4E4;--mut:#5F5F5F;--hair:#CECECE;--g:clamp(14px,1.6vw,32px);--px:clamp(20px,2.2vw,44px);--barh:calc(2 * clamp(12px,1.2vw,22px) + 1.5 * clamp(10px,.7vw,13px) + 1px);position:relative;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .app-ed a{color:inherit;text-decoration:none}
 .ae-m{font-family:'Inter Tight',Inter,sans-serif;font-size:clamp(11px,.7vw,13px);font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.5;margin:0}
 .app-pg{animation:appIn .45s ease backwards}
@@ -185,6 +185,8 @@ html,body{margin:0;background:#F4F4F4}
 }
 /* display face */
 .app-ed .ae-menu nav a{font-family:'Hanken Grotesk','Inter Tight',sans-serif}
+/* project pages and All projects: the bar always has the page colour behind it, so text scrolling up never runs under the name and menu */
+.app-ed.app-ed:not(.pg-home) .ae-bar-in::before{transform:none !important;border-bottom-color:transparent !important}
 </style>
 </helmet>
 <div class="app app-ed {{ navCls }}" ref="{{ wrapRef }}" style="--accent: {{ acc }}">
@@ -240,6 +242,8 @@ const vh = window.innerHeight || 900; const imgs = [...(pg() || document).queryS
 top() { const sc = this.scroller(); return sc ? sc.scrollTop : (window.scrollY || 0); }
 setTop(y) { const sc = this.scroller(); if (sc) { sc.style.scrollBehavior = 'auto'; sc.scrollTop = y; sc.style.scrollBehavior = ''; } else { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, y); document.documentElement.style.scrollBehavior = ''; } }
 componentDidMount() {
+/* the pages below start exactly under the bar: its real height is measured (it grows with the text size), never guessed */
+{ const bi = document.querySelector('.app-ed .ae-bar-in'), ro = bi && bi.closest('.app-ed'); if (bi && ro) { const bh = () => { const h = bi.offsetHeight; if (h) ro.style.setProperty('--barh', h + 'px'); }; bh(); try { new ResizeObserver(bh).observe(bi); } catch (e) {} window.addEventListener('resize', bh); } }
 /* the menu panel may only animate once the page has settled: no black panel sliding away on load */
 requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => this.setState({ ready: true }), 50)));
 /* SPEED: nothing a visitor clicks should start loading only after the click.

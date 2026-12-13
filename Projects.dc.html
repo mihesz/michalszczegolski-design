@@ -246,7 +246,7 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 @container (max-width: 899px){.ap-grid.ap-grid{row-gap:32px !important}}
 /*SKIN-ED*/
 /* ===== skin="ed": the editorial version of the site (AppEd). Same content, data and framing logic as the original; square corners, full-bleed photos, Inter Tight + JetBrains Mono, and the site's shared top bar instead of the name pill and burger ===== */
-.pw.sk-ed.sk-ed{--m:0px;--g:4px;--r0:0px;--pad:clamp(20px,2.2cqw,44px);--ink:#0A0A0A;--mut:#696969;--hair:#D8D8D8;background:#F4F4F4;color:#0A0A0A}
+.pw.sk-ed.sk-ed{--m:0px;--g:4px;--r0:0px;--pad:clamp(20px,2.2cqw,44px);--ink:#0A0A0A;--mut:#696969;--hair:#D8D8D8;background:#E4E4E4;color:#0A0A0A}
 .pw.sk-ed.sk-ed > *{--col:100000px}
 .pw.sk-ed.sk-ed.sk-ed.sk-ed *,.pw.sk-ed.sk-ed.sk-ed.sk-ed *::before,.pw.sk-ed.sk-ed.sk-ed.sk-ed *::after{border-radius:0 !important}
 .pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .btn::before,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ft-top::before,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-f::before,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-f[aria-pressed="true"]{border-radius:.62em !important;corner-shape:squircle} /* the hover marker is the one rounded thing in this square skin, as on the home page */
@@ -445,7 +445,7 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 .pw .btn.btn:not(.pv-talk):not(.pv-back-top)::before,.pw .ft-top::before,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"])::before,.pw .ap-f.tag.tag:not([aria-pressed="true"])::before{content:"";position:absolute;inset:0;border-radius:.62em;corner-shape:squircle;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
 @media (hover: hover) and (pointer: fine){.pw .btn.btn:not(.pv-talk):not(.pv-back-top):hover::before,.pw .ft-top:hover::before,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):hover::before,.pw .ap-f.tag.tag:not([aria-pressed="true"]):hover::before,.pw .btn.btn:not(.pv-talk):not(.pv-back-top):focus-visible::before,.pw .ft-top:focus-visible::before,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):focus-visible::before,.pw .ap-f.tag.tag:not([aria-pressed="true"]):focus-visible::before{transform:scaleX(1)}}
 .pw .btn.btn:not(.pv-talk):not(.pv-back-top):active::before,.pw .ft-top:active::before,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):active::before,.pw .ap-f.tag.tag:not([aria-pressed="true"]):active::before{transform:scaleX(1)}
-.pw .btn.btn:not(.pv-talk):not(.pv-back-top):hover,.pw .btn.btn:not(.pv-talk):not(.pv-back-top):focus-visible,.pw .btn.btn:not(.pv-talk):not(.pv-back-top):active,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):hover,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):active,.pw .ap-f.tag.tag:not([aria-pressed="true"]):hover{background-color:#F4F4F4 !important;background-image:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important} /* the marker inverts against the page colour, so the button carries it */
+.pw .btn.btn:not(.pv-talk):not(.pv-back-top):hover,.pw .btn.btn:not(.pv-talk):not(.pv-back-top):focus-visible,.pw .btn.btn:not(.pv-talk):not(.pv-back-top):active,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):hover,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):active,.pw .ap-f.tag.tag:not([aria-pressed="true"]):hover{background-color:#E4E4E4 !important;background-image:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important} /* the marker inverts against the page colour, so the button carries it */
 
 /* film grain on every photo, the same as the home hero: neutral, moving */
 @keyframes heGrain{0%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-5%)}60%{transform:translate(-2%,4%)}80%{transform:translate(5%,2%)}100%{transform:translate(0,0)}}
@@ -464,6 +464,13 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 .pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-grid{gap:var(--g-t) !important}
 .pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-sw button,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .btn,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-f.tag{border-radius:var(--r-s) !important;corner-shape:squircle}
 @media (max-width: 699px){.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-grid{padding-left:10px !important;padding-right:10px !important}}
+/* one type scale for the whole site */
+.pw.sk-ed{--t1:clamp(34px,4vw,76px);--t2:clamp(30px,2.8vw,54px);--t3:clamp(21px,1.7vw,32px);--t4:clamp(17px,1.3vw,24px);--tb:clamp(16px,1.15vw,19px);--tl:clamp(12px,.9vw,16px)}
+.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed h1.ap-title,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed h1.ap-title span{font-size:var(--t1) !important}
+.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-lab{font-size:var(--t3) !important}
+@media (min-width: 700px){.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-cap .nm,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-cap .nm-f{font-size:var(--t4) !important}}
+.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .meta,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .meta span,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .btn,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .tag,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .tag span,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-sw-t,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ft span,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ft-top{font-size:var(--tl) !important}
+.pw.sk-ed{--hair:#CECECE;--mut:#5F5F5F}
 </style>
 </helmet>
 <div class="pw ap-pg {{ skCls }} {{ waitCls }}" ref="{{ wrapRef }}">

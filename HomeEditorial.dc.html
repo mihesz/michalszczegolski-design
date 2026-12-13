@@ -12,9 +12,9 @@
 @supports (height:100svh){:root{--svh:100svh}}
 @media (min-width:700px) and (max-aspect-ratio:5/8){:root{--vh:80vw;--svh:80vw}}
 
-html,body{margin:0;height:100%;background:#F4F4F4}
+html,body{margin:0;height:100%;background:#E4E4E4}
 /* One system for the whole page: no rounded corners, no insets or notches; a 12-column grid, hairlines, a tight grotesque for display and a monospace for every label */
-.he{--accent:#C5FF1F;--ink:#0A0A0A;--bg:#F4F4F4;--mut:#696969;--hair:#D8D8D8;--g:clamp(14px,1.6vw,32px);--px:clamp(20px,2.2vw,44px);position:relative;height:100vh;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.he{--accent:#C5FF1F;--ink:#0A0A0A;--bg:#E4E4E4;--mut:#5F5F5F;--hair:#CECECE;--g:clamp(14px,1.6vw,32px);--px:clamp(20px,2.2vw,44px);position:relative;height:100vh;overflow-x:hidden;overflow-y:auto;scrollbar-width:none;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .he::-webkit-scrollbar{display:none}
 /* embedded in the site (AppEd): the page scrolls, not this block, and the site supplies the top bar and menu */
 .he.he-flow{height:auto;min-height:100vh;overflow:visible;overflow-x:clip}
@@ -73,10 +73,10 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-menu nav i{font-style:normal;color:#878787;letter-spacing:.02em}
 .he-menu p{color:#878787}
 /* 1 — hero: full-bleed portrait, small notes on the grid, the surname set across the lower edge */
-.he-top{position:relative;height:var(--vh,100vh);min-height:560px;overflow:hidden;background:#F4F4F4}
+.he-top{position:relative;height:var(--vh,100vh);min-height:560px;overflow:hidden;background:#E4E4E4}
 .he-top .he-ph{position:absolute;inset:0}
 .he-top .he-ph img{position:absolute;inset:0;object-position:50% 30%;--hW:calc((100cqh * 2.6) * var(--hz,1));--hH:calc(var(--hW) / 2.6);inset:auto;width:var(--hW);height:calc(var(--hH) * 1.25);max-width:none;object-fit:fill;left:calc((100cqw - var(--hW)) / 2);top:calc((100cqh - var(--hH)) * .3 - var(--hH) * .25);translate:calc(var(--hx,0) * 1cqw) calc(var(--hy,4) * 1cqh);transform:scale(calc(1.04 + var(--s,0) * .08));transform-origin:50% 48%} /* the photo carries 25% extra backdrop above the original frame, so moving it down never shows an edge */
-.he-top .he-ph{container-type:size;background:#F4F4F4} /* the light portrait's own backdrop */
+.he-top .he-ph{container-type:size;background:#E4E4E4} /* the light portrait's own backdrop */
 .he-top .he-ph::before{display:none} /* light portrait: no darkening layer */
 /* hero type over the light portrait: white set in difference mode reads dark on the backdrop and light on the black sweater */
 .he-top .he-word,.he-top .he-role,.he-top .he-c{color:#fff;mix-blend-mode:difference}
@@ -362,7 +362,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 @media (min-width: 700px){.he-abp .he-ab .he-grid,.he-abp .he-grid{padding-top:0}} /* the bar's height is taken off the top, so the block sits in the middle of the free screen, as far from the bar as from the bottom */ /* parked, the section fills the screen on its own: nothing of the hero above, no gap below */
 @supports (height: var(--svh,var(--vh,100vh))){.he-abp .he-ab-pin{min-height:var(--svh,var(--vh,100vh))}}
 @media (max-width: 699px){.he-abp .he-ab-pin{justify-content:flex-start;padding-top:28px}}
-.he.he .he-pj-end a.he-ul,.he.he .he-pj-end a.he-ul:hover{background-color:#F4F4F4 !important} /* a ground of its own under the link, so the marker wipe turns it black like every other link */
+.he.he .he-pj-end a.he-ul,.he.he .he-pj-end a.he-ul:hover{background-color:#E4E4E4 !important} /* a ground of its own under the link, so the marker wipe turns it black like every other link */
 .he-abp .he-fl .he-ph.is-pt{aspect-ratio:4 / 5}
 /* Selected projects rail: on a computer the rows stack as before; on a phone they become a sideways swipe, one project per swipe, the next one peeking in */
 .he-pj-rail{display:contents}
@@ -739,7 +739,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he.hf-v .he-pj-wrap{display:block;position:relative}
 /* the arrows sit on the two sides of the photos, half over the margin */
 .he.hf-v .he-pj-nav{display:block;position:absolute;inset:0;z-index:5;pointer-events:none}
-.he.hf-v .he-pj-nav button{position:absolute;top:calc(50% + 6px);transform:translateY(-50%);width:56px;height:56px;display:grid;place-items:center;border:1px solid var(--ink);background:#F4F4F4;color:var(--ink);cursor:pointer;pointer-events:auto;transition:background-color .25s ease,color .25s ease}
+.he.hf-v .he-pj-nav button{position:absolute;top:calc(50% + 6px);transform:translateY(-50%);width:56px;height:56px;display:grid;place-items:center;border:1px solid var(--ink);background:#E4E4E4;color:var(--ink);cursor:pointer;pointer-events:auto;transition:background-color .25s ease,color .25s ease}
 .he.hf-v .he-pj-nav button.p{left:calc(var(--px) - 28px)}
 .he.hf-v .he-pj-nav button.n{right:calc(var(--px) - 28px)}
 .he.hf-v .he-pj-nav button:hover{background:var(--ink);color:#F4F4F4}
@@ -823,11 +823,11 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .ly-back{position:absolute;inset:0;display:flex;flex-direction:column;background:#0D0D0D;color:#F4F4F4;clip-path:url(#lySq);user-select:none;-webkit-user-select:none;pointer-events:none;transform:perspective(1100px) rotateY(-90deg);transition:transform .28s cubic-bezier(.6,0,.9,.5)} /* the other side of the badge: each face turns to its edge and the other one opens from there */
 .ly.ly-flip .ly-back{pointer-events:auto;transform:perspective(1100px) rotateY(0deg);transition:transform .34s cubic-bezier(.2,.7,.3,1) .28s}
 .ly-back .ly-top{color:#F4F4F4}
-.ly-qr{flex:1 1 0;min-height:0;margin:0 calc(var(--cw) * .06);border-radius:calc(var(--cw) * .04);background:#F4F4F4;display:grid;place-items:center}
+.ly-qr{flex:1 1 0;min-height:0;margin:0 calc(var(--cw) * .06);border-radius:calc(var(--cw) * .04);background:#F6F6F6;display:grid;place-items:center}
 .ly-qr svg{display:block;height:86%;max-width:88%;aspect-ratio:1}
 .ly-qr{cursor:pointer;text-decoration:none}
 .ly-savebtn{display:flex;align-items:center;justify-content:space-between;margin-top:calc(var(--cw) * .06);padding:calc(var(--cw) * .04) calc(var(--cw) * .05);border-radius:999px;background:#C5FF1F;color:#0A0A0A !important;font-size:calc(var(--cw) * .034) !important;text-decoration:none;cursor:pointer}
-.ly-savebtn:hover{background:#F4F4F4}
+.ly-savebtn:hover{background:#E4E4E4}
 .ly-back .ly-role{color:#9a9a9a}
 .ly-back .ly-links{grid-template-columns:1fr;margin-top:calc(var(--cw) * .045)}
 .ly-back .ly-links div{border-top-color:rgba(244,244,244,.35);padding:calc(var(--cw) * .018) 0 calc(var(--cw) * .024);display:grid;grid-template-columns:24% 1fr;align-items:baseline}
@@ -865,7 +865,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 
 /* layout editing on the lanyard screens (preview only): switch it on, then drag the badge, the surname or the photo to move them and scroll over one to resize it; the result is kept in this browser and shown as numbers */
 .ly-ed{position:absolute;z-index:9;left:var(--px);top:clamp(58px,4.4vw,80px);display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;max-width:min(92%,760px);font-size:10px !important;letter-spacing:.04em !important;color:#0A0A0A}
-.ly-ed button{font:inherit;letter-spacing:inherit;text-transform:uppercase;padding:.5em .8em;border:1px solid #0A0A0A;background:#F4F4F4;color:#0A0A0A;cursor:pointer}
+.ly-ed button{font:inherit;letter-spacing:inherit;text-transform:uppercase;padding:.5em .8em;border:1px solid #0A0A0A;background:#E4E4E4;color:#0A0A0A;cursor:pointer}
 .ly-ed button:hover{background:#0A0A0A;color:#F4F4F4}
 .ly-ed .ly-ed-h,.ly-ed .ly-ed-v,.ly-ed .ly-ed-r{display:none}
 .he.ly-edit .ly-ed .ly-ed-h,.he.ly-edit .ly-ed .ly-ed-v,.he.ly-edit .ly-ed .ly-ed-r{display:inline-block}
@@ -921,7 +921,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he.he-glass .ly-card{background:linear-gradient(155deg,rgba(255,255,255,.74) 0%,rgba(248,248,246,.56) 55%,rgba(255,255,255,.66) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.8),inset 0 calc(var(--cw) * .012) calc(var(--cw) * .03) rgba(255,255,255,.75),inset 0 calc(var(--cw) * -.02) calc(var(--cw) * .05) rgba(10,10,10,.07)}
 .he.he-glass .ly-back{background:linear-gradient(155deg,rgba(24,24,24,.78),rgba(8,8,8,.66));box-shadow:inset 0 0 0 1px rgba(255,255,255,.28),inset 0 calc(var(--cw) * .012) calc(var(--cw) * .03) rgba(255,255,255,.14)}
 .he.he-glass .ly-card::before{opacity:.18}
-.he.he-ly .he-top{background:linear-gradient(180deg,#DEDEDE 0%,#DEDEDE 38%,#E9E9E9 58%,#F4F4F4 76%,#F4F4F4 100%)}
+.he.he-ly .he-top{background:linear-gradient(180deg,#DEDEDE 0%,#DEDEDE 38%,#E1E1E1 58%,#E4E4E4 76%,#E4E4E4 100%)}
 .he.he-ly .he-top .ly{--bg:#DEDEDE} /* the top of the opening screen is a little darker than the page, so the glass badge stands out, and it clears to the page colour behind the surname, so nothing cuts when the screen scrolls away; the slot of the loop shows the same tone */
 .ly .ly-strap{background:linear-gradient(90deg,#0a0a0a,#1d1d1d 26%,#171717 55%,#080808) 50% 0 / calc(var(--cw) * .155) 100% no-repeat;box-shadow:none}
 .ly .ly-tab{border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 155 335' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='155' y2='0'%3E%3Cstop offset='0' stop-color='%230a0a0a'/%3E%3Cstop offset='.26' stop-color='%231d1d1d'/%3E%3Cstop offset='.55' stop-color='%23171717'/%3E%3Cstop offset='1' stop-color='%23080808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M0 77.5A77.5 77.5 0 0 1 21.6 23.8A30 30 0 0 0 30 3V0H125V3A30 30 0 0 0 133.4 23.8A77.5 77.5 0 0 1 155 77.5V257.5A77.5 77.5 0 0 1 0 257.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 calc(var(--cw) * .012) calc(var(--cw) * .018) rgba(10,10,10,.28))} /* strap and loop are one moulded piece: the strap widens into the loop through two soft shoulders, with one shading running across both */
@@ -953,6 +953,14 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he .he-ph .he-vp,.he .he-pj-nav button,.he .he-pj-end a,.he .he-tl-b,.he .he-cue,.he .hf-cue{border-radius:var(--r-s);corner-shape:squircle}
 .he.he .he-pj-end a.he-ul,.he.he .he-row a.he-ul,.he.he a.he-m.he-ul{border-radius:var(--r-s);corner-shape:squircle}
 .he .he-ct{border-radius:clamp(20px,2.2vw,44px) clamp(20px,2.2vw,44px) 0 0;corner-shape:squircle}
+/* one type scale for the whole site: page title, section title, sub-heading, card title, body, label */
+.he{--t1:clamp(34px,4vw,76px);--t2:clamp(30px,2.8vw,54px);--t3:clamp(21px,1.7vw,32px);--t4:clamp(17px,1.3vw,24px);--tb:clamp(16px,1.15vw,19px);--tl:clamp(12px,.9vw,16px)}
+.he.he.he h2.he-m.he-lab{font-size:var(--t2) !important}
+.he.he.he .he-code h3.he-d,.he.he.he .he-sv-r h3,.he.he.he .he-step h3,.he.he.he .hf-facts dd{font-size:var(--t3) !important}
+.he.he.he .he-tl-c h3,.he.he.he .he-cl span{font-size:var(--t4) !important}
+.he.he.he .he-sv-r p,.he.he.he .he-step p,.he.he.he .he-tl-p{font-size:var(--tb) !important;line-height:1.5}
+.he.he.he .he-m:not(.he-lab):not(.ly-tip):not(.ly-qrt):not(.ly-top):not(.ly-role):not(.ly-savebtn),.he.he.he .he-m:not(.he-lab) li{font-size:var(--tl)}
+.he.he.he .he-code h3 sup{font-size:calc(var(--tl) * .85) !important}
 @keyframes lyWordM{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion: reduce){.ly-word{animation:none}}
 </style>
