@@ -1120,6 +1120,9 @@ html,body{margin:0;height:100%;background:#E4E4E4}
 
 
 
+
+/* the loop's slot: a deep recess in the strap end, the same at any angle of the card (no painted card edge seen through it) */
+.ly .ly-tab::before,.ly.ly-flip .ly-tab::before{background:linear-gradient(180deg,#020202 0,#0b0b0b 45%,#161616 100%) !important;box-shadow:inset calc(var(--cw) * .004) calc(var(--cw) * .008) calc(var(--cw) * .012) rgba(0,0,0,.9),inset calc(var(--cw) * -.002) calc(var(--cw) * -.003) calc(var(--cw) * .004) rgba(255,255,255,.08),0 0 0 calc(var(--cw) * .0045) #141414,calc(var(--cw) * .003) calc(var(--cw) * .004) 0 calc(var(--cw) * .0045) rgba(255,255,255,.09) !important}
 </style>
 </helmet>
 <div class="he {{ flowCls }} {{ inCls }} {{ darkCls }} {{ hfRoot }}" ref="{{ scRef }}" style="--accent: {{ acc }}">
