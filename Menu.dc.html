@@ -191,7 +191,7 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 
 /* hover: a dark marker stroke drawn left to right; it inverts what it covers (difference), so the label turns light exactly where the stroke has passed */
 .am-i{position:relative}
-.am-i::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+.am-i::before{content:"";position:absolute;inset:0;border-radius:.62em;corner-shape:squircle;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
 @media (hover: hover) and (pointer: fine){.am-i:hover::before,.am-i:focus-visible::before{transform:scaleX(1)}}
 .am-i:active::before{transform:scaleX(1)}
 </style>

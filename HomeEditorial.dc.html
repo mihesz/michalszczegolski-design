@@ -31,7 +31,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-ul{border-bottom:1px solid currentColor;padding-bottom:2px}
 /* contact address: on a desktop a click copies it; a small label says so on hover and confirms the copy */
 .he-mail{position:relative;cursor:pointer}
-.he-mail::after{content:'Click to copy';position:absolute;left:0;bottom:calc(100% + .5em);font:500 11px/1 'JetBrains Mono',ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;word-break:normal;white-space:nowrap;padding:.5em .7em;background:#fff;color:#0A0A0A;opacity:0;translate:0 4px;transition:opacity .2s,translate .2s;pointer-events:none}
+.he-mail::after{content:'Click to copy';position:absolute;left:0;bottom:calc(100% + .5em);font:500 11px/1 'Inter Tight',Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;word-break:normal;white-space:nowrap;padding:.5em .7em;background:#fff;color:#0A0A0A;opacity:0;translate:0 4px;transition:opacity .2s,translate .2s;pointer-events:none}
 .he-mail:hover::after,.he-mail:focus-visible::after{opacity:1;translate:0 0}
 .he-mail.is-copied::after{content:'Copied \2713';background:#C5FF1F;color:#0A0A0A;opacity:1;translate:0 0}
 @media (hover: none), (pointer: coarse){.he-mail::after{display:none}}
@@ -931,7 +931,6 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he.he-glass .ly-card{transform:scaleX(1)}.he.he-glass .ly.ly-flip .ly-card{transform:scaleX(0)}
 .he.he-glass .ly-back{transform:scaleX(0)}.he.he-glass .ly.ly-flip .ly-back{transform:scaleX(1)} /* glass faces turn by closing to their edge in the plane: a face turned in depth left its frosted rectangle behind on the page */
 .ly-card::before,.ly-back::before{--gs:calc(var(--cw) * .2 + 122px);background-size:var(--gs) var(--gs)} /* the grain is as coarse relative to the badge on a large screen as it is on a phone, instead of staying pixel-fine and disappearing */
-.ly .he-m{font-family:'JetBrains Mono',ui-monospace,monospace} /* the mono face is kept only for what is printed on the badge */
 @media (min-width: 700px){.he.he-glass .ly-card::before{opacity:.3}}
 @keyframes lyWordM{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion: reduce){.ly-word{animation:none}}
