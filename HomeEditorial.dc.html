@@ -345,7 +345,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 
 /* hover: a dark marker stroke drawn left to right; it inverts what it covers (difference), so the label turns light exactly where the stroke has passed */
 .he.he .he-links a,.he.he .he-ul{position:relative}
-.he.he .he-links a::before,.he.he .he-ul::before,.he.he .he-mail::before,.he.he a.he-scr::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+.he.he .he-links a::before,.he.he .he-ul::before,.he.he .he-mail::before,.he.he a.he-scr::before{content:"";position:absolute;inset:0;border-radius:.62em;corner-shape:squircle;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
 @media (hover: hover) and (pointer: fine){.he.he .he-links a:hover::before,.he.he .he-ul:hover::before,.he.he .he-mail:hover::before,.he.he a.he-scr:hover::before,.he.he .he-links a:focus-visible::before,.he.he .he-ul:focus-visible::before,.he.he .he-mail:focus-visible::before,.he.he a.he-scr:focus-visible::before{transform:scaleX(1)}}
 .he.he .he-links a:active::before,.he.he .he-ul:active::before,.he.he .he-mail:active::before,.he.he a.he-scr:active::before{transform:scaleX(1)}
 
@@ -522,7 +522,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he-cue{display:none}
 @media (min-width: 700px){
 .he .he-cue{position:absolute;left:50%;bottom:clamp(18px,2vw,40px);translate:-50% 0;z-index:3;display:flex;align-items:center;gap:10px;padding:.28em .5em;color:#0A0A0A;isolation:isolate;text-decoration:none}
-.he .he-cue::before{content:"";position:absolute;inset:0;z-index:-1;background:#0A0A0A;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+.he .he-cue::before{content:"";position:absolute;inset:0;border-radius:.62em;corner-shape:squircle;z-index:-1;background:#0A0A0A;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
 .he .he-cue:hover::before,.he .he-cue:focus-visible::before{transform:scaleX(1)}
 .he .he-cue:hover,.he .he-cue:focus-visible{color:#F4F4F4;outline:none}
 .he .he-cue svg{transition:translate .3s ease}
@@ -602,7 +602,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .hf-bz.t{top:0;-webkit-mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,0));mask-image:linear-gradient(to bottom,#000,rgba(0,0,0,0))}
 .hf-bz.b{bottom:0;-webkit-mask-image:linear-gradient(to top,#000,rgba(0,0,0,0));mask-image:linear-gradient(to top,#000,rgba(0,0,0,0))}
 .he .hf-cue{position:absolute;z-index:6;left:50%;bottom:clamp(18px,2vw,40px);translate:-50% 0;display:flex;align-items:center;gap:10px;padding:.28em .5em;color:#0A0A0A;isolation:isolate;text-decoration:none;opacity:1;transition:opacity .5s ease,color .2s ease}
-.he .hf-cue::before{content:"";position:absolute;inset:0;z-index:-1;background:#0A0A0A;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+.he .hf-cue::before{content:"";position:absolute;inset:0;border-radius:.62em;corner-shape:squircle;z-index:-1;background:#0A0A0A;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
 .he .hf-cue:hover,.he .hf-cue:focus-visible{color:#F4F4F4}.he .hf-cue:hover::before,.he .hf-cue:focus-visible::before{transform:scaleX(1)}
 .he.hf-out .hf-cue{opacity:0;pointer-events:none} /* the cue says there is more below while the stage stands still, and goes once the sheets start to leave */
 
@@ -893,6 +893,9 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .ly-cw{transition:filter .3s ease .2s}
 .ly.ly-flip .ly-cw{filter:drop-shadow(0 0 1px rgba(244,244,244,.6)) drop-shadow(0 0 calc(var(--cw) * .022) rgba(244,244,244,.3)) drop-shadow(0 calc(var(--cw) * .07) calc(var(--cw) * .09) rgba(10,10,10,.24))} /* the dark side gets a light rim and halo, so it stands apart from the black surname behind it */
 .ly-strap{outline:1px solid transparent;backface-visibility:hidden} /* keeps the long edges of the strap smooth while it hangs a fraction of a degree off vertical */
+/* About gets a screen of its own after the panorama: its content sits in the middle of the screen with air above and below, and the next section starts below the fold */
+@media (min-width: 700px){.he.hf-v.hf-v .hf-ab{min-height:var(--vh,100vh);display:flex;flex-direction:column;justify-content:center;padding-top:clamp(72px,7vw,140px);padding-bottom:clamp(72px,7vw,140px) !important}.he.hf-v.hf-v .hf-ab > .he-grid{width:100%;box-sizing:border-box;padding-top:0}}
+@media (max-width: 699px){.he.hf-v.hf-v .hf-ab{padding-top:64px;padding-bottom:120px !important}}
 /* panorama: the product thumbnails stand in a ring around the viewer, like a curved screen behind the statement: the middle ones face forward, the outer ones turn in and come closer; scrolling turns the ring, and at the end it fades to the plain background */
 .hf-co{display:none}
 .he.hf-cor .hf-c,.he.hf-cor .hf-gl{display:none !important}

@@ -141,14 +141,14 @@ html,body{margin:0;background:#F4F4F4}
 
 /* hover: a dark marker stroke drawn left to right; it inverts what it covers (difference), so the label turns light exactly where the stroke has passed */
 .app-ed .ae-nav a,.app-ed .ae-bar-in > a[href="#home"],.app-ed .ae-lang button{position:relative}
-.app-ed .ae-nav a::before,.app-ed .ae-bar-in > a[href="#home"]::before,.app-ed .ae-lang button::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+.app-ed .ae-nav a::before,.app-ed .ae-bar-in > a[href="#home"]::before,.app-ed .ae-lang button::before{content:"";position:absolute;inset:0;border-radius:.62em;corner-shape:squircle;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
 @media (hover: hover) and (pointer: fine){.app-ed .ae-nav a:hover::before,.app-ed .ae-bar-in > a[href="#home"]:hover::before,.app-ed .ae-lang button:hover::before,.app-ed .ae-nav a:focus-visible::before,.app-ed .ae-bar-in > a[href="#home"]:focus-visible::before,.app-ed .ae-lang button:focus-visible::before{transform:scaleX(1)}}
 .app-ed .ae-nav a:active::before,.app-ed .ae-bar-in > a[href="#home"]:active::before,.app-ed .ae-lang button:active::before{transform:scaleX(1)}
 
 /* burger menu: no item stays marked; a tapped item gets the marker stroke (light on the dark panel, the label turns dark under it) before the page changes */
 .ae-menu nav a.is-cur b{background:none !important;color:inherit !important}
 .ae-menu nav a b{position:relative}
-.ae-menu nav a b::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+.ae-menu nav a b::before{content:"";position:absolute;inset:0;border-radius:.62em;corner-shape:squircle;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
 .ae-menu nav a[data-tap] b::before,.ae-menu nav a:active b::before{transform:scaleX(1)}
 @media (hover: hover) and (pointer: fine){.ae-menu nav a:hover b::before{transform:scaleX(1)}}
 
