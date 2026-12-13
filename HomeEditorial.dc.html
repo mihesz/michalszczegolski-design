@@ -893,28 +893,30 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .ly-cw{transition:filter .3s ease .2s}
 .ly.ly-flip .ly-cw{filter:drop-shadow(0 0 1px rgba(244,244,244,.6)) drop-shadow(0 0 calc(var(--cw) * .022) rgba(244,244,244,.3)) drop-shadow(0 calc(var(--cw) * .07) calc(var(--cw) * .09) rgba(10,10,10,.24))} /* the dark side gets a light rim and halo, so it stands apart from the black surname behind it */
 .ly-strap{outline:1px solid transparent;backface-visibility:hidden} /* keeps the long edges of the strap smooth while it hangs a fraction of a degree off vertical */
-/* corridor: the product thumbnails stand along two walls that run to a vanishing point behind the statement; scrolling walks through it, and the walls pass by on both sides until only the background is left */
+/* corridor: the product thumbnails tile two walls that meet at a vanishing point in the middle of the screen, behind the statement; scrolling slides the tiles along the walls, outwards past the viewer, until only the background is left */
 .hf-co{display:none}
 .he.hf-cor .hf-c,.he.hf-cor .hf-gl{display:none !important}
-.he.hf-cor .hf-co{display:block;position:absolute;inset:0;--cu:1vw;--pp:45;perspective:calc(var(--pp) * var(--cu));perspective-origin:50% 50%}
-.hf-cw{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc((min(var(--P,0),.606) / .606 - 1) * 46 * var(--cu) + max(0,var(--P,0) - .606) / .394 * var(--tv,206) * var(--cu)));transition:transform .55s cubic-bezier(.22,.7,.25,1);will-change:transform}
-.hf-wall{position:absolute;inset:0;transform-style:preserve-3d}
-.hf-wall.l{--sx:-1}.hf-wall.r{--sx:1}
-.hf-k{position:absolute;left:50%;top:50%;width:calc(14 * var(--cu));height:calc(17.5 * var(--cu));margin:calc(-8.75 * var(--cu)) 0 0 calc(-7 * var(--cu));transform:translate3d(calc(var(--sx) * var(--wx,40) * var(--cu)),0,calc(var(--i,0) * -6.5 * var(--cu))) rotateY(calc(var(--sx) * -68deg));background:#e2e2e0}
+.he.hf-cor .hf-co{display:block;position:absolute;inset:0;--cu:1vw;--pp:45;--d0:250;--tv:270;--ch:25;--cwd:20;--cg:.7;perspective:calc(var(--pp) * var(--cu));perspective-origin:50% 50%}
+.hf-cw{position:absolute;inset:0;transform-style:preserve-3d;transform:translateZ(calc((min(var(--P,0),.606) / .606 - 1) * 60 * var(--cu)));transition:transform .55s cubic-bezier(.22,.7,.25,1)}
+.hf-wall{position:absolute;top:50%;height:calc(var(--ch) * var(--cu));margin-top:calc(var(--ch) * var(--cu) / -2)}
+.hf-wall.l{right:50%;transform-origin:100% 50%;transform:translateZ(calc(var(--d0) * var(--cu) * -1)) rotateY(72deg)}
+.hf-wall.r{left:50%;transform-origin:0 50%;transform:translateZ(calc(var(--d0) * var(--cu) * -1)) rotateY(-72deg)}
+.hf-tr{display:flex;height:100%;gap:calc(var(--cg) * var(--cu));--sl:calc(max(0,var(--P,0) - .606) / .394 * var(--tv) * var(--cu));transition:transform .55s cubic-bezier(.22,.7,.25,1);will-change:transform}
+.hf-wall.l .hf-tr{flex-direction:row;transform:translateX(calc(var(--sl) * -1))}
+.hf-wall.r .hf-tr{flex-direction:row-reverse;transform:translateX(var(--sl))}
+.hf-k{flex:none;display:block;width:calc(var(--cwd) * var(--cu));height:100%;border-radius:calc(1.5 * var(--cu));overflow:hidden;background:#e2e2e0}
 .hf-k img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
-.hf-wall.l .hf-k:nth-child(1){--i:0}.hf-wall.r .hf-k:nth-child(1){--i:7}.hf-wall.l .hf-k:nth-child(2){--i:1}.hf-wall.r .hf-k:nth-child(2){--i:8}.hf-wall.l .hf-k:nth-child(3){--i:2}.hf-wall.r .hf-k:nth-child(3){--i:9}.hf-wall.l .hf-k:nth-child(4){--i:3}.hf-wall.r .hf-k:nth-child(4){--i:10}.hf-wall.l .hf-k:nth-child(5){--i:4}.hf-wall.r .hf-k:nth-child(5){--i:11}.hf-wall.l .hf-k:nth-child(6){--i:5}.hf-wall.r .hf-k:nth-child(6){--i:12}.hf-wall.l .hf-k:nth-child(7){--i:6}.hf-wall.r .hf-k:nth-child(7){--i:13}.hf-wall.l .hf-k:nth-child(8){--i:7}.hf-wall.r .hf-k:nth-child(8){--i:14}.hf-wall.l .hf-k:nth-child(9){--i:8}.hf-wall.r .hf-k:nth-child(9){--i:15}.hf-wall.l .hf-k:nth-child(10){--i:9}.hf-wall.r .hf-k:nth-child(10){--i:16}.hf-wall.l .hf-k:nth-child(11){--i:10}.hf-wall.r .hf-k:nth-child(11){--i:17}.hf-wall.l .hf-k:nth-child(12){--i:11}.hf-wall.r .hf-k:nth-child(12){--i:18}.hf-wall.l .hf-k:nth-child(13){--i:12}.hf-wall.r .hf-k:nth-child(13){--i:19}.hf-wall.l .hf-k:nth-child(14){--i:13}.hf-wall.r .hf-k:nth-child(14){--i:20}.hf-wall.l .hf-k:nth-child(15){--i:14}.hf-wall.r .hf-k:nth-child(15){--i:21}.hf-wall.l .hf-k:nth-child(16){--i:15}.hf-wall.r .hf-k:nth-child(16){--i:22}.hf-wall.l .hf-k:nth-child(17){--i:16}.hf-wall.r .hf-k:nth-child(17){--i:23}.hf-wall.l .hf-k:nth-child(18){--i:17}.hf-wall.r .hf-k:nth-child(18){--i:0}.hf-wall.l .hf-k:nth-child(19){--i:18}.hf-wall.r .hf-k:nth-child(19){--i:1}.hf-wall.l .hf-k:nth-child(20){--i:19}.hf-wall.r .hf-k:nth-child(20){--i:2}.hf-wall.l .hf-k:nth-child(21){--i:20}.hf-wall.r .hf-k:nth-child(21){--i:3}.hf-wall.l .hf-k:nth-child(22){--i:21}.hf-wall.r .hf-k:nth-child(22){--i:4}.hf-wall.l .hf-k:nth-child(23){--i:22}.hf-wall.r .hf-k:nth-child(23){--i:5}.hf-wall.l .hf-k:nth-child(24){--i:23}.hf-wall.r .hf-k:nth-child(24){--i:6}
+.hf-wall.r .hf-k:nth-child(-n+6){order:2}
 .he.hf-cor .hf .hf-tx{left:50%;right:auto;width:max-content;max-width:calc(100% - 2 * var(--px));translate:-50% 0;text-align:center;z-index:5}
-.he.hf-cor .hf .hf-tx.a{top:calc(50% - 2.12em - 9.5vw)}
-.he.hf-cor .hf .hf-tx.b{top:calc(50% + 9.5vw)}
+.he.hf-cor .hf .hf-tx.a{top:calc(50% - 2.12em - 7vw)}
+.he.hf-cor .hf .hf-tx.b{top:calc(50% + 7vw)}
 @media (max-width: 699px){
-.he.hf-cor .hf-co{--cu:2.7vw;--pp:30;--wx:24;--tv:112}
-.hf-wall .hf-k:nth-child(n+13){display:none}
-.hf-wall.r .hf-k:nth-child(1){--i:6}.hf-wall.r .hf-k:nth-child(2){--i:7}.hf-wall.r .hf-k:nth-child(3){--i:8}.hf-wall.r .hf-k:nth-child(4){--i:9}.hf-wall.r .hf-k:nth-child(5){--i:10}.hf-wall.r .hf-k:nth-child(6){--i:11}.hf-wall.r .hf-k:nth-child(7){--i:0}.hf-wall.r .hf-k:nth-child(8){--i:1}.hf-wall.r .hf-k:nth-child(9){--i:2}.hf-wall.r .hf-k:nth-child(10){--i:3}.hf-wall.r .hf-k:nth-child(11){--i:4}.hf-wall.r .hf-k:nth-child(12){--i:5}
+.he.hf-cor .hf-co{--cu:4.2vw}
 .he.hf-cor .hf .hf-tx{left:50% !important;right:auto !important;text-align:center !important}
-.he.hf-cor .hf .hf-tx.a{top:calc(50% - 2.12em - 28vw)}
-.he.hf-cor .hf .hf-tx.b{top:calc(50% + 28vw)}
+.he.hf-cor .hf .hf-tx.a{top:calc(50% - 2.12em - 21vw)}
+.he.hf-cor .hf .hf-tx.b{top:calc(50% + 21vw)}
 }
-@media (prefers-reduced-motion: reduce){.hf-cw{transition:none}}
+@media (prefers-reduced-motion: reduce){.hf-cw,.hf-tr{transition:none}}
 /* glass variant (preview): the body of the badge is frosted glass that lets the surname show through, blurred */
 .he.he-glass .ly-cw,.he.he-glass .ly.ly-flip .ly-cw{filter:none}
 .he.he-glass .ly-cw::before{content:"";position:absolute;inset:0;border-radius:calc(var(--cw) * .085);box-shadow:0 calc(var(--cw) * .07) calc(var(--cw) * .12) rgba(10,10,10,.2),0 2px 6px rgba(10,10,10,.1)}
@@ -984,7 +986,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 <sc-if value="{{ abNew }}" hint-placeholder-val="{{ false }}">
 <section class="hf {{ hfCls }}" id="about" ref="{{ hfRef }}" aria-label="Statement with selected products"><div class="hf-pin">
 <sc-if value="{{ rsOff }}" hint-placeholder-val="{{ true }}"><p class="hf-tx a">From form, CMF<br>and prototypes</p></sc-if><sc-if value="{{ rsOff }}" hint-placeholder-val="{{ true }}"><p class="hf-tx b">to high-impact renders<br>and digital experiences</p></sc-if><sc-if value="{{ rsOn }}" hint-placeholder-val="{{ false }}"><p class="hf-tx a">19 projects<br>since 2014</p></sc-if><sc-if value="{{ rsOn }}" hint-placeholder-val="{{ false }}"><p class="hf-tx b">13 built for clients,<br>6 self-initiated concepts</p></sc-if>
-<div class="hf-sc"><sc-for list="{{ fcards }}" as="c" hint-placeholder-count="12"><div class="hf-c {{ c.cls }}" style="{{ c.st }}"><span class="hf-dr" style="{{ c.dst }}"><span class="hf-fl" style="{{ c.ist }}"><span class="hf-ci" style="{{ c.ist }}"><img src="{{ c.img }}" alt="{{ c.alt }}" style="{{ c.pst }}" decoding="async" draggable="false"></span></span></span></div></sc-for><div class="hf-co" aria-hidden="true"><div class="hf-cw"><div class="hf-wall l"><sc-for list="{{ fcards }}" as="c" hint-placeholder-count="12"><span class="hf-k"><img src="{{ c.img }}" alt="" decoding="async" draggable="false"></span></sc-for><sc-for list="{{ fcards }}" as="c" hint-placeholder-count="12"><span class="hf-k"><img src="{{ c.img }}" alt="" decoding="async" draggable="false"></span></sc-for></div><div class="hf-wall r"><sc-for list="{{ fcards }}" as="c" hint-placeholder-count="12"><span class="hf-k"><img src="{{ c.img }}" alt="" decoding="async" draggable="false"></span></sc-for><sc-for list="{{ fcards }}" as="c" hint-placeholder-count="12"><span class="hf-k"><img src="{{ c.img }}" alt="" decoding="async" draggable="false"></span></sc-for></div></div></div></div>
+<div class="hf-sc"><sc-for list="{{ fcards }}" as="c" hint-placeholder-count="12"><div class="hf-c {{ c.cls }}" style="{{ c.st }}"><span class="hf-dr" style="{{ c.dst }}"><span class="hf-fl" style="{{ c.ist }}"><span class="hf-ci" style="{{ c.ist }}"><img src="{{ c.img }}" alt="{{ c.alt }}" style="{{ c.pst }}" decoding="async" draggable="false"></span></span></span></div></sc-for><div class="hf-co" aria-hidden="true"><div class="hf-cw"><div class="hf-wall l"><div class="hf-tr"><sc-for list="{{ fcards }}" as="c" hint-placeholder-count="12"><span class="hf-k"><img src="{{ c.img }}" alt="" decoding="async" draggable="false"></span></sc-for></div></div><div class="hf-wall r"><div class="hf-tr"><sc-for list="{{ fcards }}" as="c" hint-placeholder-count="12"><span class="hf-k"><img src="{{ c.img }}" alt="" decoding="async" draggable="false"></span></sc-for></div></div></div></div></div>
 <a class="he-m hf-cue" href="#about" onClick="{{ hfNext }}">Scroll<svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M8 3v10M3.5 8.5L8 13l4.5-4.5"></path></svg></a><div class="hf-gl t a"></div><div class="hf-gl t b"></div><div class="hf-gl d a"></div><div class="hf-gl d b"></div><div class="hf-gl l a"></div><div class="hf-gl l b"></div><div class="hf-gl r a"></div><div class="hf-gl r b"></div>
 </div></section>
 <section class="hf-ab">
