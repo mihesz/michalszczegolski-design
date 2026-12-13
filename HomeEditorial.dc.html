@@ -21,7 +21,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he *{box-sizing:border-box}
 .he a{color:inherit;text-decoration:none}
 .he img{display:block;width:100%;height:100%;object-fit:cover;-webkit-user-drag:none;user-select:none}
-.he-m{font-family:'Inter Tight',Inter,sans-serif;font-size:clamp(11px,.7vw,13px);font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.5;margin:0}
+.he-m{font-family:'Inter Tight',Inter,sans-serif;font-size:clamp(12px,.8vw,15px);font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.5;margin:0}
 .he-d{font-family:'Inter Tight',Inter,sans-serif;font-weight:600;letter-spacing:-.02em;line-height:1.03;margin:0}
 .he-ph{position:relative;display:block;overflow:hidden;background:transparent}
 .he-ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:url(assets/3f87ba03a506db899c1fddba4fd37080.webp) repeat 0 0 / 256px 256px}
@@ -945,6 +945,14 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .ly.ly-touch .ly-qr svg{width:86%}
 .ly.ly-touch .ly-back .ly-body{flex:none}
 .ly-qr{position:relative;z-index:7} /* the code panel lies above the grain and the passing light, so nothing disturbs scanning */
+@media (max-width: 699px){@supports (height: 100svh){:root{--svh:100svh}}} /* phones: everything that must stay above the browser's address bar is measured against the small viewport, the part of the screen that is always visible */
+/* soft system: the sections below the opening screen take the rounded, object-like look of the badge */
+.he{--r-l:clamp(12px,1.15vw,24px);--r-s:.62em}
+.he .he-pj-rail .he-ph{border-radius:var(--r-l);corner-shape:squircle;overflow:hidden}
+.he .he-pj-rail .he-ph img{border-radius:0}
+.he .he-ph .he-vp,.he .he-pj-nav button,.he .he-pj-end a,.he .he-tl-b,.he .he-cue,.he .hf-cue{border-radius:var(--r-s);corner-shape:squircle}
+.he.he .he-pj-end a.he-ul,.he.he .he-row a.he-ul,.he.he a.he-m.he-ul{border-radius:var(--r-s);corner-shape:squircle}
+.he .he-ct{border-radius:clamp(20px,2.2vw,44px) clamp(20px,2.2vw,44px) 0 0;corner-shape:squircle}
 @keyframes lyWordM{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion: reduce){.ly-word{animation:none}}
 </style>
