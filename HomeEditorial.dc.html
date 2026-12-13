@@ -877,7 +877,7 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he.ly-edit .ly-photo{outline-offset:-3px}
 .he.ly-edit .he-top{touch-action:none}
 @media (max-width: 699px){.ly-ed{top:auto;bottom:10px;left:10px;max-width:calc(100% - 20px)}}
-@media (max-width: 699px){.ly{top:0;--lt:0px;--cw0:min(74cqw,calc((var(--vh,100vh) - 190px) / 1.9));--sl:calc(var(--vh,100vh) * .05 + 85px)}.ly-photo img{object-position:50% 10%;transform-origin:50% 10%;scale:1.1}.ly-word{width:var(--wl);bottom:auto;animation:lyWordM .9s cubic-bezier(.16,1,.3,1) .35s both}}
+@media (max-width: 699px){.ly{top:0;--lt:0px;--cw0:min(74cqw,calc((var(--svh,var(--vh,100vh)) - 170px) / 1.9));--sl:calc(var(--svh,var(--vh,100vh)) * .15)}.ly-photo img{object-position:50% 10%;transform-origin:50% 10%;scale:1.1}.ly-word{width:var(--wl);bottom:auto;animation:lyWordM .9s cubic-bezier(.16,1,.3,1) .35s both}}
 @media (max-width: 699px){.he.he-ly .he-top .he-c.he-c3{display:inline-flex;flex-direction:column;align-items:center;gap:10px;left:var(--px);right:auto;bottom:22px}} /* phone: the scroll cue stands in the bottom left corner, level with the end of the surname */
 /* turning the badge over: the loop and the stud go edge-on with the card and open again on the other side, and the strap twists above them */
 .ly.ly-turn .ly-tab,.ly.ly-turn .ly-btn{animation:lyTurn .62s both}
@@ -923,6 +923,13 @@ html,body{margin:0;height:100%;background:#F4F4F4}
 .he.he-glass .ly-card::before{opacity:.18}
 .he.he-ly .he-top{background:linear-gradient(180deg,#DEDEDE 0%,#DEDEDE 38%,#E9E9E9 58%,#F4F4F4 76%,#F4F4F4 100%)}
 .he.he-ly .he-top .ly{--bg:#DEDEDE} /* the top of the opening screen is a little darker than the page, so the glass badge stands out, and it clears to the page colour behind the surname, so nothing cuts when the screen scrolls away; the slot of the loop shows the same tone */
+.ly .ly-strap{background:linear-gradient(90deg,#0a0a0a,#1d1d1d 26%,#171717 55%,#080808) 50% 0 / calc(var(--cw) * .155) 100% no-repeat;box-shadow:none}
+.ly .ly-tab{border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 155 335' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='155' y2='0'%3E%3Cstop offset='0' stop-color='%230a0a0a'/%3E%3Cstop offset='.26' stop-color='%231d1d1d'/%3E%3Cstop offset='.55' stop-color='%23171717'/%3E%3Cstop offset='1' stop-color='%23080808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url%28%23g%29' d='M0 77.5A77.5 77.5 0 0 1 21.6 23.8A30 30 0 0 0 30 3V0H125V3A30 30 0 0 0 133.4 23.8A77.5 77.5 0 0 1 155 77.5V257.5A77.5 77.5 0 0 1 0 257.5Z'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;box-shadow:none;filter:drop-shadow(0 calc(var(--cw) * .012) calc(var(--cw) * .018) rgba(10,10,10,.28))} /* strap and loop are one moulded piece: the strap widens into the loop through two soft shoulders, with one shading running across both */
+.ly,.ly *,.ly *::before,.ly *::after,.ly-tip{corner-shape:round} /* the round parts of the badge stay true circles and capsules wherever the page is shown; only the photo and the code panel take the softer corner */
+.ly .ly-photo,.ly .ly-qr{corner-shape:squircle}
+.ly.ly-turn .ly-cw::before{animation:lyTurn .62s both} /* the shadow under the glass turns with the card, so no empty outline is left while the faces are edge-on */
+.he.he-glass .ly-card{transform:scaleX(1)}.he.he-glass .ly.ly-flip .ly-card{transform:scaleX(0)}
+.he.he-glass .ly-back{transform:scaleX(0)}.he.he-glass .ly.ly-flip .ly-back{transform:scaleX(1)} /* glass faces turn by closing to their edge in the plane: a face turned in depth left its frosted rectangle behind on the page */
 @keyframes lyWordM{from{opacity:0;translate:0 28px}to{opacity:1;translate:0 0}}
 @media (prefers-reduced-motion: reduce){.ly-word{animation:none}}
 </style>
