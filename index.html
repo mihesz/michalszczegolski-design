@@ -188,29 +188,25 @@ html,body{margin:0;background:#E4E4E4}
 /* project pages and All projects: the bar always has the page colour behind it, so text scrolling up never runs under the name and menu */
 .app-ed.app-ed:not(.pg-home):not(.m-open) .ae-bar-in::before{transform:none !important;border-bottom-color:transparent !important}
 
-/* ===== dark theme (proposal): the page is turned to its negative at the root; photos, films, the QR code, lime fills and the switch are turned back, so they keep their own colours ===== */
-html.th-dark{filter:invert(1) hue-rotate(180deg);background:#E4E4E4}
-html.th-dark .pv-cover,html.th-dark .pv-mosaic > .ph,html.th-dark .pv-other .ph,html.th-dark .pv-th,html.th-dark .ap-card .ph,html.th-dark .ap-ixp .ph,html.th-dark a.he-ph,html.th-dark .ly-photo,html.th-dark .hf-ci,html.th-dark .hf-k,html.th-dark .v2-im,html.th-dark .pv-pop-win,html.th-dark .pv-mpop-s,html.th-dark .ed-lb,html.th-dark .he-top .he-ph img,html.th-dark .ly-qr,html.th-dark .ly-savebtn,html.th-dark .v2-cv,html.th-dark .am-lang button,html.th-dark .ly-open i,html.th-dark .am-n,html.th-dark .ae-tg,html.th-dark .ap-card .ap-cap{filter:invert(1) hue-rotate(180deg) !important}
-html.th-dark .pv-cover,html.th-dark .pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .pv-top .pv-cover > .ph,html.th-dark .pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .pv-top .pv-cover > .ph[style]{background:#1B1B1B !important}
-html.th-dark .v2-th.is-slot .v2-im{background:rgba(255,255,255,.04) !important;border-color:#575757 !important}
-::view-transition-old(root),::view-transition-new(root){animation-duration:.45s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
-/* the switch: a frosted glass track standing upright, a glossy red knob that slides down for dark */
-.ae-tg{position:relative;flex:none;width:22px;height:40px;margin:0 clamp(14px,1.2vw,22px) 0 0;padding:0;border:0;border-radius:999px;cursor:pointer;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,.35));-webkit-backdrop-filter:blur(8px) saturate(1.4);backdrop-filter:blur(8px) saturate(1.4);box-shadow:inset 0 1px 2px rgba(255,255,255,.9),inset 0 -1px 3px rgba(0,0,0,.08),0 6px 16px rgba(0,0,0,.12);align-self:center;-webkit-tap-highlight-color:transparent}
-.ae-tg::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.6),inset 0 0 0 1.5px rgba(0,0,0,.04);pointer-events:none}
-.ae-tg i{position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 38% 30%,#FF8A7A 0,#F2402E 32%,#C41E12 70%,#8E120A 100%);box-shadow:inset 0 -2px 3px rgba(0,0,0,.25),inset 0 1px 1px rgba(255,255,255,.55),0 3px 6px rgba(150,20,10,.35),0 1px 1px rgba(0,0,0,.2);transition:translate .42s cubic-bezier(.34,1.4,.5,1)}
-.ae-tg i::before{content:"";position:absolute;inset:3px;border-radius:50%;background:repeating-radial-gradient(circle at 50% 50%,rgba(0,0,0,.08) 0 .6px,transparent .6px 1.6px);opacity:.8}
-.ae-tg.is-dark i{translate:0 18px}
-.ae-tg:focus-visible{outline:2px solid #0A0A0A;outline-offset:3px}
-@media (hover:hover) and (pointer:fine){.ae-tg:hover i{scale:1.04}}
 
-.ae-tgbar{position:sticky;top:0;height:0;z-index:41}
-.ae-tgbar .ae-tg{position:absolute;top:calc(var(--barh,56px) / 2 - 20px);right:var(--px);margin:0}
-.app-ed.has-tg .ae-lang{margin-right:calc(22px + clamp(16px,1.4vw,26px))}
-@media (max-width: 699px){.ae-tgbar .ae-tg{right:calc(var(--px) + 52px)}}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 </style>
 </helmet>
 <div class="app app-ed {{ navCls }}" ref="{{ wrapRef }}" style="--accent: {{ acc }}">
-<header class="ae-bar app-pg"><div class="ae-bar-in ae-m"><a href="#home">Michał Szczególski</a><nav class="ae-nav" aria-label="Sections"><span class="ae-ng"><a href="#about" class="{{ cAbout }}">About</a><a href="#all-projects" class="{{ projCur }}">Projects</a><a href="#services" class="{{ cSvc }}">What I do</a></span><span class="ae-ng"><a href="#experience" class="{{ cExp }}">Experience</a><a href="#contact" class="{{ cCon }}">Contact</a></span></nav><span class="ae-loc ae-lang" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button> / <button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></span><button class="ae-bg" type="button" aria-label="{{ bgLabel }}" aria-expanded="{{ menuOn }}" onClick="{{ tog }}"><i></i><i></i></button></div></header><sc-if value="{{ tgOn }}" hint-placeholder-val="{{ false }}"><div class="ae-tgbar app-pg"><button type="button" class="ae-tg {{ tgCls }}" role="switch" aria-checked="{{ darkOn }}" aria-label="Dark theme" title="{{ tgTip }}" onClick="{{ setTheme }}"><i></i></button></div></sc-if>
+<header class="ae-bar app-pg"><div class="ae-bar-in ae-m"><a href="#home">Michał Szczególski</a><nav class="ae-nav" aria-label="Sections"><span class="ae-ng"><a href="#about" class="{{ cAbout }}">About</a><a href="#all-projects" class="{{ projCur }}">Projects</a><a href="#services" class="{{ cSvc }}">What I do</a></span><span class="ae-ng"><a href="#experience" class="{{ cExp }}">Experience</a><a href="#contact" class="{{ cCon }}">Contact</a></span></nav><span class="ae-loc ae-lang" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button> / <button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></span><button class="ae-bg" type="button" aria-label="{{ bgLabel }}" aria-expanded="{{ menuOn }}" onClick="{{ tog }}"><i></i><i></i></button></div></header>
 <div class="ae-menu app-pg {{ amCls }}" aria-hidden="{{ amHidden }}"><div class="ae-dim" onClick="{{ tog }}"></div><div class="ae-menu-in"><div class="ae-menu-top ae-m"><span>Menu</span></div><nav aria-label="Menu"><a href="#about" class="{{ cAbout }}"><i class="ae-m">(01)</i><b>About</b></a><a href="#all-projects" class="{{ projCurM }}"><i class="ae-m">(02)</i><b>Projects</b></a><a href="#services" class="{{ cSvc }}"><i class="ae-m">(03)</i><b>What I do</b></a><a href="#experience" class="{{ cExp }}"><i class="ae-m">(04)</i><b>Experience</b></a><a href="#contact" class="{{ cCon }}"><i class="ae-m">(05)</i><b>Contact</b></a></nav><div class="ae-mfoot"><div class="ae-mlang ae-m" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button><button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></div><p class="ae-m">Open to freelance projects &amp; full-time roles</p></div></div></div>
 <sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><div class="app-pg ae-home"><dc-import name="HomeEditorial" embedded="1" v2="{{ v2 }}" ab-float="{{ abFloat }}" lanyard="{{ lanyard }}" glass="{{ glass }}" ly-photo="{{ lyPhoto }}" rs="{{ rs }}" accent="{{ acc }}" hero-d="{{ heroD }}" hero-m="{{ heroM }}" hero-img="{{ heroImg }}" hint-size="1920px,12000px"></dc-import></div></sc-if>
 <sc-if value="{{ isAll }}" hint-placeholder-val="{{ false }}"><div class="app-pg ae-all"><dc-import name="Projects" skin="ed" edth="{{ edth }}" edthm="{{ edthm }}" hint-size="1920px,2400px"></dc-import></div></sc-if>
@@ -262,9 +258,6 @@ const vh = window.innerHeight || 900; const imgs = [...(pg() || document).queryS
 top() { const sc = this.scroller(); return sc ? sc.scrollTop : (window.scrollY || 0); }
 setTop(y) { const sc = this.scroller(); if (sc) { sc.style.scrollBehavior = 'auto'; sc.scrollTop = y; sc.style.scrollBehavior = ''; } else { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, y); document.documentElement.style.scrollBehavior = ''; } }
 componentDidMount() {
-/* theme: the dark version is a proposal (board with themeTg); the class sits on the page root so every part of the site follows it */
-this.applyTheme = () => { document.documentElement.classList.toggle('th-dark', !!this.state.dark); };
-if (this.state.dark === undefined) this.setState({ dark: this.props.theme === 'dark' }, () => this.applyTheme()); else this.applyTheme();
 /* the pages below start exactly under the bar: its real height is measured (it grows with the text size), never guessed */
 { const bi = document.querySelector('.app-ed .ae-bar-in'), ro = bi && bi.closest('.app-ed'); if (bi && ro) { const bh = () => { const h = bi.offsetHeight; if (h) ro.style.setProperty('--barh', h + 'px'); }; bh(); try { new ResizeObserver(bh).observe(bi); } catch (e) {} window.addEventListener('resize', bh); } }
 /* the menu panel may only animate once the page has settled: no black panel sliding away on load */
@@ -377,9 +370,9 @@ amCls: s.menu ? 'is-open' : '', amHidden: s.menu ? 'false' : 'true',
 isSub: s.page !== 'home',
 acc: '#C5FF1F', /* accent: lime */
 bgLabel: s.menu ? 'Close menu' : 'Open menu',
-navCls: (s.menu ? 'm-open ' : '') + (s.past ? 'is-past ' : '') + (s.ov ? 'is-ov ' : '') + (s.ready ? 'ae-ready ' : '') + (this.props.lanyard !== '0' ? 'is-ly ' : '') + (this.props.themeTg === '1' ? 'has-tg ' : '') + 'pg-' + s.page,
+navCls: (s.menu ? 'm-open ' : '') + (s.past ? 'is-past ' : '') + (s.ov ? 'is-ov ' : '') + (s.ready ? 'ae-ready ' : '') + (this.props.lanyard !== '0' ? 'is-ly ' : '') + 'pg-' + s.page,
 /* framing tweaks from a project's preview board (empty on the website: the saved framing in the project data applies) */
-heroD: (this.props.heroX != null && this.props.heroY != null && this.props.heroZ != null) ? [this.props.heroX, this.props.heroY, this.props.heroZ].join(',') : '', heroM: this.props.heroM || '', heroImg: this.props.heroImg || '', abFloat: this.props.abFloat || '', lanyard: this.props.lanyard === '0' ? '0' : '1', lyPhoto: this.props.lyPhoto || '', rs: this.props.rs || '', glass: this.props.glass === '0' ? '' : '1', tgOn: this.props.themeTg === '1', darkOn: this.state.dark ? 'true' : 'false', tgCls: this.state.dark ? 'is-dark' : '', tgTip: this.state.dark ? 'Light theme' : 'Dark theme', setTheme: () => { const go = () => this.setState({ dark: !this.state.dark }, () => this.applyTheme && this.applyTheme()); if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(go); else go(); }, v2: this.props.v2 === '1' ? '1' : '', edth: this.props.edth || '', edthm: this.props.edthm || '', edc: this.props.edc || '', edg: this.props.edg || '', edm: this.props.edm || '', edcov: this.props.edcov || '',
+heroD: (this.props.heroX != null && this.props.heroY != null && this.props.heroZ != null) ? [this.props.heroX, this.props.heroY, this.props.heroZ].join(',') : '', heroM: this.props.heroM || '', heroImg: this.props.heroImg || '', abFloat: this.props.abFloat || '', lanyard: this.props.lanyard === '0' ? '0' : '1', lyPhoto: this.props.lyPhoto || '', rs: this.props.rs || '', glass: this.props.glass === '0' ? '' : '1', v2: this.props.v2 === '1' ? '1' : '', edth: this.props.edth || '', edthm: this.props.edthm || '', edc: this.props.edc || '', edg: this.props.edg || '', edm: this.props.edm || '', edcov: this.props.edcov || '',
 tog: () => { const w = this.wrap, m = w && w.querySelector('.ae-menu-in'); if (m) w.style.setProperty('--mh', m.offsetHeight + 'px'); /* phone: the page is pushed down by exactly the height of the menu */ this.setState({ menu: !this.state.menu }); }, menuOn: s.menu ? 'true' : 'false', setEn: () => this.setState({ lang: 'en' }), setPl: () => this.setState({ lang: 'pl' }), enCls: s.lang === 'en' ? 'is-on' : '', plCls: s.lang === 'pl' ? 'is-on' : '', enOn: s.lang === 'en' ? 'true' : 'false', plOn: s.lang === 'pl' ? 'true' : 'false',
 projCur: (s.page === 'all' || (s.page === 'home' && s.cur === 'projects')) ? 'is-cur' : '' /* a project page marks no item, as in the burger menu */, projCurM: (s.page === 'all' || (s.page === 'home' && s.cur === 'projects')) ? 'is-cur' : '' /* burger menu: a project page marks no item */,
 cAbout: s.page === 'home' && s.cur === 'about' ? 'is-cur' : '', cSvc: s.page === 'home' && s.cur === 'services' ? 'is-cur' : '', cExp: s.page === 'home' && s.cur === 'experience' ? 'is-cur' : '', cCon: s.page === 'home' && s.cur === 'contact' ? 'is-cur' : '',
