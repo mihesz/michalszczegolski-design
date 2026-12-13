@@ -857,6 +857,8 @@ video.pv-yt::-webkit-media-controls,video.pv-yt::-webkit-media-controls-start-pl
 .pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .pv-mosaic{gap:var(--g-t) !important}
 @media (max-width: 699px){.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .pv-mosaic{padding-left:10px !important;padding-right:10px !important;box-sizing:border-box}}
 .pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .pv-all,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .pv-talk,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .pv-pager button,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .pv-pager .pv-ar{border-radius:var(--r-s) !important;corner-shape:squircle}
+@media (min-width: 700px){.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .pv-scroll{bottom:calc(var(--g-t) + clamp(20px,1.7vw,32px)) !important}}
+@media (max-width: 699px){.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .pv-scroll{bottom:24px !important}}
 </style>
 </helmet>
 <div class="pw {{ skCls }} {{ fitClass }} {{ waitCls }}" ref="{{ wrapRef }}" style="{{ coverStyle }}">
