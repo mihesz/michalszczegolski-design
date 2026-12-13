@@ -30,7 +30,7 @@ html,body{margin:0;background:#F4F4F4}
 /* Site shell of the editorial version: one top bar and one phone menu for every page; the pages themselves are HomeEditorial, and Projects / Project with skin="ed" */
 .app-ed{--accent:#C5FF1F;--ink:#0A0A0A;--bg:#F4F4F4;--mut:#696969;--hair:#D8D8D8;--g:clamp(14px,1.6vw,32px);--px:clamp(20px,2.2vw,44px);--barh:calc(2 * clamp(12px,1.2vw,22px) + 1.5 * clamp(10px,.7vw,13px) + 1px);position:relative;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 .app-ed a{color:inherit;text-decoration:none}
-.ae-m{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:clamp(11px,.7vw,13px);font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.5;margin:0}
+.ae-m{font-family:'Inter Tight',Inter,sans-serif;font-size:clamp(11px,.7vw,13px);font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.5;margin:0}
 .app-pg{animation:appIn .45s ease backwards}
 @keyframes appIn{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion: reduce){.app-pg{animation:none}}
@@ -156,7 +156,10 @@ html,body{margin:0;background:#F4F4F4}
 .app-ed .ae-nav a.is-cur{text-decoration:none !important}
 .app-ed .ae-nav a.is-cur::before,.ae-menu nav a.is-cur b::before{transform:scaleX(1)}
 .ae-menu nav i{display:none} /* menu: names only, no numbers */
-@media (min-width: 700px){.app-ed .ae-bar-in.ae-m{font-size:clamp(12px,.8vw,18px)}}
+/* the bar speaks in the same typeface as the headings; the mono face stays for the badge and the small data labels */
+.app-ed .ae-bar-in.ae-m{font-family:'Inter Tight',Inter,sans-serif;text-transform:none;letter-spacing:-.005em;font-size:15px;line-height:1.4}
+.app-ed.app-ed.app-ed.app-ed .ae-bar-in,.app-ed.app-ed.app-ed.app-ed .ae-bar-in *{font-weight:500 !important}
+@media (min-width: 700px){.app-ed .ae-bar-in.ae-m{font-size:clamp(14px,.92vw,20px)}}
 /* phone menu: it comes down from the top as a panel of its own height, pushes the whole page down and dims it a little; a tap on the dimmed page closes it */
 .ae-dim{display:none}
 @media (max-width: 699px){
@@ -172,7 +175,7 @@ html,body{margin:0;background:#F4F4F4}
 @media (min-width: 1100px){
 .app-ed.is-ly .ae-bar-in > *{grid-row:1}
 .app-ed.is-ly .ae-nav{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(14px,2.2vw,44px);pointer-events:none;transition:column-gap .6s cubic-bezier(.65,0,.15,1)}
-.app-ed.is-ly.pg-home:not(.is-past) .ae-nav{column-gap:calc(max(200px,min(38vh,30vw)) * .095 + 2 * clamp(22px,2.2vw,44px))} /* the menu parts only while the strap is on screen; once the badge has scrolled away the two halves close up again */
+.app-ed.is-ly.pg-home:not(.is-past) .ae-nav{column-gap:calc(max(200px,min(38vh,46vw)) * .095 + 2 * clamp(22px,2.2vw,44px))} /* the menu parts only while the strap is on screen; once the badge has scrolled away the two halves close up again */
 @media (prefers-reduced-motion: reduce){.app-ed.is-ly .ae-nav{transition:none}}
 .app-ed.is-ly .ae-ng{display:flex;gap:clamp(14px,2.2vw,44px)}
 .app-ed.is-ly .ae-ng:first-child{justify-content:flex-end}
