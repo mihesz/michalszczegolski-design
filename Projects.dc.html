@@ -19,6 +19,7 @@ html:not(:has(.app-ed)) *,html:not(:has(.app-ed)) *::before,html:not(:has(.app-e
 
 /* G2 corners site-wide: every radius becomes a curvature-continuous superellipse; true circles and pills stay round */
 *,*::before,*::after{corner-shape:superellipse(1.5)}
+.pw .btn,.pw .btn::before,.pw .tag,.pw .tag::before,.pw .ap-sw button,.pw .ap-sw button::before,.pw .pv-back-in,.pw .pv-back-in::before,.pw .pv-scroll,.pw .pv-scroll::before,.pw .ft-top,.pw .ft-top::before,.pw .pv-ar,.pw .pv-ar::before,.pw .pv-pager button,.pw .pv-pager button::before,.pv-pop-nav,.pv-pop-nav::before,.pv-pop-x,.pv-pop-x::before{corner-shape:round !important} /* buttons are true pills, hover fill included */
 /* logo + burger are rounded rectangles (20px, same superellipse family) that grow into 28px panels — no circle/pill morphs */
 .mn-b.mn-b,.tb-name.tb-name,.pv-logo.pv-logo,.am-btn.am-btn{border-radius:20px}
 .hero-notch .ms-menu:not(.is-open) .ms-shape.ms-shape.ms-shape,.ms-menu:not(.is-open) .ms-shape{border-radius:20px}
@@ -249,9 +250,9 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 .pw.sk-ed.sk-ed{--m:0px;--g:4px;--r0:0px;--pad:clamp(20px,2.2cqw,44px);--ink:#0A0A0A;--mut:#696969;--hair:#D8D8D8;background:#E4E4E4;color:#0A0A0A}
 .pw.sk-ed.sk-ed > *{--col:100000px}
 .pw.sk-ed.sk-ed.sk-ed.sk-ed *,.pw.sk-ed.sk-ed.sk-ed.sk-ed *::before,.pw.sk-ed.sk-ed.sk-ed.sk-ed *::after{border-radius:0 !important}
-.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .btn::before,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ft-top::before,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-f::before,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-f[aria-pressed="true"]{border-radius:.62em !important;corner-shape:squircle} /* the hover marker is the one rounded thing in this square skin, as on the home page */
+.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .btn::before,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ft-top::before,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-f::before,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-f[aria-pressed="true"]{border-radius:999px !important} /* the hover marker is the one rounded thing in this square skin, as on the home page */
 .pw.sk-ed.sk-ed .pn,.pw.sk-ed.sk-ed .mn,.pw.sk-ed.sk-ed .tb,.pw.sk-ed.sk-ed .gl-rim{display:none !important}
-.pw.sk-ed.sk-ed .h-big,.pw.sk-ed.sk-ed .pv-card h3,.pw.sk-ed.sk-ed .pv-kpis .pv-kpi b,.pw.sk-ed.sk-ed .ap-row .nm,.pw.sk-ed.sk-ed .pv-pgn,.pw.sk-ed.sk-ed .pv-other-t b,.pw.sk-ed.sk-ed .ap-cap .nm,.pw.sk-ed.sk-ed .pv-fact b{font-family:'Inter Tight',Inter,sans-serif !important;font-weight:600 !important;text-transform:none !important;letter-spacing:-.01em !important}
+.pw.sk-ed.sk-ed .h-big,.pw.sk-ed.sk-ed .pv-card h3,.pw.sk-ed.sk-ed .pv-kpis .pv-kpi b,.pw.sk-ed.sk-ed .ap-row .nm,.pw.sk-ed.sk-ed .pv-pgn,.pw.sk-ed.sk-ed .pv-other-t b,.pw.sk-ed.sk-ed .pw.sk-ed.sk-ed .pv-fact b{font-family:'Inter Tight',Inter,sans-serif !important;font-weight:600 !important;text-transform:none !important;letter-spacing:-.01em !important}
 .pw.sk-ed.sk-ed .meta,.pw.sk-ed.sk-ed .tag,.pw.sk-ed.sk-ed .btn,.pw.sk-ed.sk-ed .pv-scroll,.pw.sk-ed.sk-ed .ft,.pw.sk-ed.sk-ed .pv-card .n,.pw.sk-ed.sk-ed .chip,.pw.sk-ed.sk-ed .ap-sw button,.pw.sk-ed.sk-ed .ap-row .v,.pw.sk-ed.sk-ed .ap-row .yr,.pw.sk-ed.sk-ed .ap-lh,.pw.sk-ed.sk-ed .pv-h2{font-family:'Inter Tight',Inter,sans-serif !important;font-weight:500 !important;letter-spacing:.04em !important;text-transform:uppercase !important}
 /* icons: a plain line glyph in a hairline square, no lime */
 .pw.sk-ed.sk-ed .ic{background:transparent !important;border:1px solid color-mix(in srgb,currentColor 24%,transparent)}
@@ -283,6 +284,7 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 @container (max-width: 899px){.pw.sk-ed.sk-ed .ap-title{font-size:9.5cqw !important}.pw.sk-ed.sk-ed .ap-sub{font-size:4.6cqw}} /* phone: same sizes as a project page's title and lead */
 /* ALL PROJECTS — editorial bento: edge to edge, thin seams in the page colour, tiles of one 16:10 shape in three sizes, the name on the photo */
 .ap-cap .cl{display:none}
+.pw .ap-cap .nm{font-family:'Hanken Grotesk','Inter Tight',Inter,sans-serif !important;font-weight:600 !important;letter-spacing:-.015em !important;text-transform:none !important} /* names set as on the Selected projects cards */
 .pw.sk-ed.sk-ed .ap-grid.ap-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px !important;padding:clamp(24px,2.2cqw,40px) 0 0 !important;grid-auto-flow:dense}
 .pw.sk-ed.sk-ed .ap-card.ap-card{position:relative;display:block;overflow:hidden;gap:0 !important;min-width:0}
 .pw.sk-ed.sk-ed .ap-card .ph.ph.ph{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;scale:1 !important;border-radius:0}
@@ -442,7 +444,7 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 
 /* hover: a dark marker stroke drawn left to right; it inverts what it covers (difference), so the label turns light exactly where the stroke has passed */
 .pw .btn.btn:not(.pv-talk):not(.pv-back-top),.pw .ft-top,.pw .ap-f.tag.tag{position:relative}
-.pw .btn.btn:not(.pv-talk):not(.pv-back-top)::before,.pw .ft-top::before,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"])::before,.pw .ap-f.tag.tag:not([aria-pressed="true"])::before{content:"";position:absolute;inset:0;border-radius:.62em;corner-shape:squircle;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+.pw .btn.btn:not(.pv-talk):not(.pv-back-top)::before,.pw .ft-top::before,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"])::before,.pw .ap-f.tag.tag:not([aria-pressed="true"])::before{content:"";position:absolute;inset:0;border-radius:999px;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
 @media (hover: hover) and (pointer: fine){.pw .btn.btn:not(.pv-talk):not(.pv-back-top):hover::before,.pw .ft-top:hover::before,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):hover::before,.pw .ap-f.tag.tag:not([aria-pressed="true"]):hover::before,.pw .btn.btn:not(.pv-talk):not(.pv-back-top):focus-visible::before,.pw .ft-top:focus-visible::before,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):focus-visible::before,.pw .ap-f.tag.tag:not([aria-pressed="true"]):focus-visible::before{transform:scaleX(1)}}
 .pw .btn.btn:not(.pv-talk):not(.pv-back-top):active::before,.pw .ft-top:active::before,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):active::before,.pw .ap-f.tag.tag:not([aria-pressed="true"]):active::before{transform:scaleX(1)}
 .pw .btn.btn:not(.pv-talk):not(.pv-back-top):hover,.pw .btn.btn:not(.pv-talk):not(.pv-back-top):focus-visible,.pw .btn.btn:not(.pv-talk):not(.pv-back-top):active,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):hover,.pw.ap-pg.sk-ed .ap-side .ap-f.ap-f.ap-f:not([aria-pressed="true"]):active,.pw .ap-f.tag.tag:not([aria-pressed="true"]):hover{background-color:#E4E4E4 !important;background-image:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important} /* the marker inverts against the page colour, so the button carries it */
@@ -459,10 +461,10 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 /* display face */
 .pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed h1,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed h2,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed h3,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-lab,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-lab.ap-lab,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .nm,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .pv-h2,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .h-big{font-family:'Hanken Grotesk','Inter Tight',sans-serif !important}
 /* soft system: rounded tiles with a little air between them, rounded buttons and tags, as on the home page */
-.pw.sk-ed{--r-l:clamp(16px,1.7vw,32px);--r-s:.62em;--g-t:clamp(8px,.85vw,16px)}
+.pw.sk-ed{--r-l:clamp(16px,1.7vw,32px);--r-s:999px;--g-t:clamp(8px,.85vw,16px)}
 .pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-card,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-card .ph{border-radius:var(--r-l) !important;corner-shape:squircle;overflow:hidden}
 .pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-grid{gap:var(--g-t) !important}
-.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-sw button,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .btn,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-f.tag{border-radius:var(--r-s) !important;corner-shape:squircle}
+.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-sw button,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .btn,.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-f.tag{border-radius:var(--r-s) !important;corner-shape:round}
 @media (max-width: 699px){.pw.sk-ed.sk-ed.sk-ed.sk-ed.sk-ed .ap-grid{padding-left:20px !important;padding-right:20px !important}}
 /* one type scale for the whole site */
 .pw.sk-ed{--t1:clamp(34px,4vw,76px);--t2:clamp(30px,2.8vw,54px);--t3:clamp(21px,1.7vw,32px);--t4:clamp(17px,1.3vw,24px);--tb:clamp(16px,1.15vw,19px);--tl:clamp(12px,.9vw,16px)}
@@ -526,7 +528,7 @@ html,body,*{scrollbar-width:none !important;-ms-overflow-style:none}
 
 <span class="rnd"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 12L12 4M6 4h6v6"></path></svg></span>
 </div>
-<div class="ap-cap"><span class="nm"><span class="nm-f">{{ p.name }}</span><span class="nm-s">{{ p.nmS }}</span></span><span class="meta"><span class="cl">{{ p.client }} · </span>{{ p.year }}</span></div>
+<div class="ap-cap"><span class="nm"><span class="nm-f">{{ p.nmS }}</span><span class="nm-s">{{ p.nmS }}</span></span><span class="meta"><span class="cl">{{ p.client }} · </span>{{ p.year }}</span></div>
 </a>
 </sc-for>
 </div>
@@ -774,7 +776,7 @@ const gsL = (() => { if (this.props.skin !== 'ed') return []; const n = items0.l
   while (o.length < n) { const left = n - o.length; if (left === 1) { o.push('grid-column:1 / span 12;grid-row:span 1;aspect-ratio:2.4 / 1'); break; } if (left === 2) { o.push(S(1, 0, 6, 1), S(7, 0, 6, 1)); break; }
     const b = k % 4; if (b === 0) o.push(S(1, 0, 8, 2), S(9, 0, 4, 1), S(9, 0, 4, 1)); else if (b === 2) o.push(S(5, 0, 8, 2), S(1, 0, 4, 1), S(1, 0, 4, 1)); else o.push(S(1, 0, 4, 1), S(5, 0, 4, 1), S(9, 0, 4, 1)); k++; }
   return o; })();
-const items = items0.map((d, i) => Object.assign({}, d, { gs: gsL[i] || '', n: String(i + 1).padStart(2, '0'), nmS: String(d.name || '').replace(/^(FIBARO|Greencell) /, ''), phs: ((this.props.skin === 'ed' && d.gxs) || tfr(d)[1] < 1) && d.img ? (d.cbg ? '--phc: ' + d.cbg + '; background: ' + d.cbg + ' !important' : '--phb: url(' + (d.thumb || d.img) + '); background: url(' + (d.thumb || d.img) + ') 1% 1% / 40000% 40000% no-repeat !important') : '', /* scaled down: the frame takes the photo's own corner colour */ ts: (this.props.skin === 'ed' && d.gxs) ? (() => { const cv = (q) => { const z = +q[4]; if (!(z >= 1)) return q; const c = (t, o) => Math.max(-(z - 1) * (1 - o), Math.min((z - 1) * o, t)); return [q[0], q[1], c(+q[2], +q[0]), c(+q[3], +q[1]), z]; }; /* a zoomed-in photo is never moved so far that the tile's edge shows */ const g = cv(fr(d)), m = cv(frm(d)); return '--to: ' + (g[0] * 100) + '% ' + (g[1] * 100) + '%; --tt: ' + (g[2] * 100) + '% ' + (g[3] * 100) + '%; --tz: ' + g[4] + '; --mt: ' + (m[2] * 100) + '% ' + (m[3] * 100) + '%; --mz: ' + m[4]; })() /* editorial tiles: framing per project, desktop and phone apart (sliders on the All projects boards) */ : 'object-position: ' + tfr(d)[0] + '; transform-origin: ' + tfr(d)[0] + '; scale: ' + tfr(d)[1],
+const items = items0.map((d, i) => Object.assign({}, d, { gs: gsL[i] || '', n: String(i + 1).padStart(2, '0'), nmS: ({ '01': 'Heat Controller', '18': 'CZAS Watch' })[d.no] || (d.short && d.short !== 'FIBARO' ? d.short : String(d.name || '').replace(/^(FIBARO|Greencell) /, '')), /* the same short names as the Selected projects cards on the home page */ phs: ((this.props.skin === 'ed' && d.gxs) || tfr(d)[1] < 1) && d.img ? (d.cbg ? '--phc: ' + d.cbg + '; background: ' + d.cbg + ' !important' : '--phb: url(' + (d.thumb || d.img) + '); background: url(' + (d.thumb || d.img) + ') 1% 1% / 40000% 40000% no-repeat !important') : '', /* scaled down: the frame takes the photo's own corner colour */ ts: (this.props.skin === 'ed' && d.gxs) ? (() => { const cv = (q) => { const z = +q[4]; if (!(z >= 1)) return q; const c = (t, o) => Math.max(-(z - 1) * (1 - o), Math.min((z - 1) * o, t)); return [q[0], q[1], c(+q[2], +q[0]), c(+q[3], +q[1]), z]; }; /* a zoomed-in photo is never moved so far that the tile's edge shows */ const g = cv(fr(d)), m = cv(frm(d)); return '--to: ' + (g[0] * 100) + '% ' + (g[1] * 100) + '%; --tt: ' + (g[2] * 100) + '% ' + (g[3] * 100) + '%; --tz: ' + g[4] + '; --mt: ' + (m[2] * 100) + '% ' + (m[3] * 100) + '%; --mz: ' + m[4]; })() /* editorial tiles: framing per project, desktop and phone apart (sliders on the All projects boards) */ : 'object-position: ' + tfr(d)[0] + '; transform-origin: ' + tfr(d)[0] + '; scale: ' + tfr(d)[1],
 noImg: !d.img, onClass: i === hov ? 'is-hl' : '',
 enter: (e) => { if (e && e.pointerType && e.pointerType !== 'mouse') return; if (this.state.hov !== i) this.setState({ hov: i }); }
 }));
