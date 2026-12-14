@@ -420,6 +420,9 @@ html,body{background:#1A1A19}
 /*/menuanim*/
 /* phone: the pictures of a row go one under another, each full width */
 @media (max-width:699px){.x .jr{flex-direction:column;max-width:none !important}.x .jr figure{flex:none;width:100%}.x .jr figure + figure{margin-top:var(--s5)}}
+/* opening pair on project pages: 2/3 + 1/3, both pictures the height of the lead one */
+.x .jr.j21{display:grid;grid-template-columns:2fr 1fr;gap:var(--gut)}.x .jr.j21 figure{min-width:0}.x .jr.j21 .card img,.x .jr.j21 .card video{display:block;width:100%;height:100%;object-fit:cover}.x .jr.j21 figure:nth-child(2) .card{aspect-ratio:var(--ar2) !important}
+@media (max-width:699px){.x .jr.j21{display:flex}.x .jr.j21 figure:nth-child(2) .card{aspect-ratio:var(--ar) !important}}
 /*grain*/
 /* film grain in the page and hero backgrounds only: photos and text stay clean */
 .x,html body .x{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .085 -.016'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") !important;background-repeat:repeat !important}
