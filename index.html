@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#F4F4F4">
 <style>
 @supports (height:100svh){:root{--svh:100svh}}
-@media (min-width:700px) and (max-aspect-ratio:5/8){:root{--vh:80vw;--svh:80vw}}
+@media (min-width:700px) and (max-aspect-ratio:5/8) and (hover:hover){:root{--vh:80vw;--svh:80vw}} /* the tall-preview cap only for mouse screens (the canvas); a phone in desktop mode keeps its real height */
 html,body{margin:0;background:#E4E4E4}.sc-placeholder{visibility:hidden}/* white text in difference mode is drawn without subpixel smoothing and reads heavier (most on Windows): one step lighter there, so it looks the same weight as on the light bar */
 .app-ed:not(.is-past):not(.m-open) .ae-bar-in,.app-ed:not(.is-past):not(.m-open) .ae-bar-in *{font-weight:300 !important}
 
@@ -218,6 +218,8 @@ html,body{margin:0;background:#E4E4E4}
 .app.app.app.app.app-ed .ae-nav a.is-cur{background-color:#0A0A0A !important;background-image:none !important;color:#F4F4F4 !important;border-radius:999px !important;corner-shape:round !important;box-shadow:0 0 0 .32em #0A0A0A !important;text-decoration-color:transparent !important;opacity:1 !important}.app.app.app.app.app-ed .ae-nav a.is-cur::before,.app.app.app.app.app-ed .ae-nav a.is-cur::after{display:none !important}.app.app.app.app.app-ed:not(.is-past):not(.m-open) .ae-nav a.is-cur{background-color:#F4F4F4 !important;color:#0A0A0A !important;box-shadow:0 0 0 .32em #F4F4F4 !important}
 /* nav pills: real padding instead of a spread shadow, so the ends are fully round */
 .app.app.app.app.app.app-ed .ae-nav a{padding:.42em .85em !important;margin:-.42em -.85em !important}@media (hover: hover) and (pointer: fine){.app.app.app.app.app.app-ed .ae-nav a:hover,.app.app.app.app.app.app-ed .ae-nav a:focus-visible{box-shadow:none !important}}.app.app.app.app.app.app-ed .ae-nav a.is-cur{box-shadow:none !important}
+/* films play muted in a loop: the browser's own play overlay (a glass square) never shows on them */
+video:not([controls])::-webkit-media-controls,video:not([controls])::-webkit-media-controls-enclosure,video:not([controls])::-webkit-media-controls-panel,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none !important;-webkit-appearance:none !important;opacity:0 !important}
 </style>
 </helmet>
 <div class="app app-ed {{ navCls }}" ref="{{ wrapRef }}" style="--accent: {{ acc }}">
