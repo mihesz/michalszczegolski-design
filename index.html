@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en">
 <head>
-<script>(function(){var h=location.hash||'',m=/^#project-(\d+)$/.exec(h);if(m)location.replace('project-'+m[1]+'.html');else if(h==='#all-projects'||h==='#all')location.replace('projects.html');})();</script>
+<script>(function(){var h=location.hash||'',m=/^#project-(\d+)$/.exec(h);if(m)location.replace('project-'+m[1]+'.html');else if(h==='#all-projects'||h==='#all')location.replace('projects.html');else if(/^#(about|services|experience|contact|work)$/.test(h))document.documentElement.classList.add('xjump');})();</script><style>/* opened on a section: the page stays hidden until it stands at that section, then shows at once */html.xjump .ff-screen{opacity:0}html.xjumped .ff-screen{animation:xjin .28s cubic-bezier(.2,.7,.2,1)}@keyframes xjin{from{opacity:0}to{opacity:1}}</style>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Michał Szczególski — Industrial Designer</title>
@@ -649,7 +649,7 @@ if(h==='#all-projects'||h==='#all'){e.preventDefault();e.stopPropagation();locat
 if((m=/^#project-(\d+)$/.exec(h))){e.preventDefault();e.stopPropagation();location.href='project-'+m[1]+'.html';return;}
 if(h==='#home'||h==='#top'||h==='#'){e.preventDefault();e.stopPropagation();var tp=document.querySelector('.he-nth .he-top');setTimeout(function(){if(tp)tp.scrollIntoView({behavior:'smooth'});else window.scrollTo({top:0,behavior:'smooth'})},30);return;}
 var id=h.slice(1),el=document.querySelector('.xrest #'+id);if(el){e.preventDefault();e.stopPropagation();setTimeout(function(){el.scrollIntoView({behavior:'smooth'})},30);var mn=document.querySelector('.app.m-open .ae-bg');if(mn)mn.click();}},true);
-window.addEventListener('load',function(){var h=location.hash.slice(1);var id=h;if(/^(about|services|experience|contact|work)$/.test(id))setTimeout(function(){var el=document.querySelector('.xrest #'+id);if(el)el.scrollIntoView();},1200);if(h)history.replaceState(null,'',location.pathname+location.search);});/* the address keeps no #section, so a refresh opens the page at the top */
+(function(){var h=location.hash.slice(1),d=document.documentElement;if(!h)return;if(!/^(about|services|experience|contact|work)$/.test(h)){if(h==='about'||h==='home')history.replaceState(null,'',location.pathname+location.search);return;}var t0=Date.now(),n=0;function go(){var el=document.querySelector('.xrest #'+h),sc=document.querySelector('.ff-screen');if(el&&sc){var y=el.getBoundingClientRect().top-sc.getBoundingClientRect().top+sc.scrollTop;if(Math.abs(sc.scrollTop-y)>1)sc.scrollTo({top:y,behavior:'instant'});n++;}if(n<10&&Date.now()-t0<1500){requestAnimationFrame(go);return;}history.replaceState(null,'',location.pathname+location.search);d.classList.remove('xjump');d.classList.add('xjumped');}requestAnimationFrame(go);})();/* opened on a section: it is set in place before the page shows, with no trip down from the hero; the address keeps no #section, so a refresh opens at the top */
 </script>
 </body>
 </html>
