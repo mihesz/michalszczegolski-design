@@ -362,7 +362,7 @@ html,body{background:#1A1A19}
 @media (hover:hover){.xtop a:hover{background:var(--tx);color:#000}}
 .xlang{justify-self:end;font:500 clamp(13px,.85vw,17px)/1 var(--fx);color:var(--mu)}.xlang b{color:var(--tx);font-weight:500}
 .x .xb{display:none}
-@media (max-width:699px){.xtop,.xlang{display:none}.x .xb{display:flex}}
+@media (max-width:1099px){.xtop,.xlang{display:none}.x .xb{display:flex}}
 
 /* status lines on the badge, under the name */
 .xly-st{display:flex;flex-direction:column;gap:calc(var(--cw) * .028);font:500 calc(var(--cw) * .036)/1 var(--fx);letter-spacing:.05em;text-transform:uppercase}
@@ -402,7 +402,7 @@ html,body{background:#1A1A19}
 .x .card video{display:block;width:100%;height:100%;object-fit:cover}
 /*menuanim*/
 /* phone menu: the panel slides in from the right, the links follow one after another, the four bars fold into a cross */
-@media (max-width:699px){
+@media (max-width:1099px){
 .sd.x{overflow-x:clip}
 .x .xn{display:flex;flex-direction:column;gap:var(--s6);position:absolute;top:100%;left:calc(var(--mar) * -1);right:calc(var(--mar) * -1);padding:var(--s5) var(--mar) var(--s6);min-height:calc(100svh - 90px);box-sizing:border-box;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .085 -.016'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#000 0%,#060606 30%,#1A1A19 100%);border-bottom:1px solid var(--ln);font:500 clamp(22px,2vw,44px)/1 var(--fx);letter-spacing:-.02em;visibility:hidden;transform:translateX(100%);transition:transform .5s cubic-bezier(.7,0,.2,1),visibility 0s linear .5s}
 .x.m-open .xn{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .085 -.016'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(180deg,#000 0%,#060606 30%,#1A1A19 100%);visibility:visible;transform:none;transition:transform .55s cubic-bezier(.7,0,.2,1),visibility 0s}
@@ -445,7 +445,7 @@ html,body{background:#1A1A19}
 .x .jr.j2 .card img,.x .jr.j2 .card video{display:block;width:100%;height:100%;object-fit:cover}
 /*navx*/
 /* desktop bar: the links sit in two close groups around the middle of the screen, the same on every page */
-@media (min-width:700px){.x .xtop{position:absolute;left:0;right:0;top:50%;translate:0 -50%;display:grid !important;grid-template-columns:1fr auto 1fr;pointer-events:none}
+@media (min-width:1100px){.x .xtop{position:absolute;left:0;right:0;top:50%;translate:0 -50%;display:grid !important;grid-template-columns:1fr auto 1fr;pointer-events:none}
 .x .xtop .xng{display:flex;gap:2.4em;pointer-events:auto}
 .x .xtop .xng:first-child{grid-column:1;justify-self:end;margin-right:1.2em}
 .x .xtop .xng:last-child{grid-column:3;justify-self:start;margin-left:1.2em}}
