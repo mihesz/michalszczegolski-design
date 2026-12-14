@@ -927,6 +927,8 @@ video:not([controls])::-webkit-media-controls,video:not([controls])::-webkit-med
 .pw.pw.pw.pw .pv-cover .ph,.pw.pw.pw.pw .pv-cover .t,.pw.pw.pw.pw .pv-mosaic > .ph,.pw.pw.pw.pw .pv-cover img,.pw.pw.pw.pw .pv-mosaic img{cursor:default !important}
 /* a tile with a flat ground shows that ground from the first frame, so the photo never sits on the page grey while the tile is set up */
 .pw.pw.pw.pw .t[style*="--flat"]{background-color:var(--flat) !important}
+/* photos on a project page are not links: no zoom or brightening on hover */
+.pw.pw.pw.pw.pw.sk-ed.sk-ed .pv-tri .t:hover img,.pw.pw.pw.pw.pw.sk-ed.sk-ed .pv-mosaic > .ph:hover > img,.pw.pw.pw.pw.pw.sk-ed.sk-ed .pv-cover > .ph:hover > img,.pw.pw.pw.pw.pw.sk-ed.sk-ed .pv-tri .t:hover video,.pw.pw.pw.pw.pw.sk-ed.sk-ed .pv-mosaic > .ph:hover video{transform:none !important;filter:none !important}
 </style>
 </helmet>
 <div class="pw {{ skCls }} {{ fitClass }} {{ waitCls }}" ref="{{ wrapRef }}" style="{{ coverStyle }}">
