@@ -913,7 +913,7 @@ video:not([controls])::-webkit-media-controls,video:not([controls])::-webkit-med
 /* Other projects tiles: one rounded frame (the link), the photo simply fills it — cover, centred on the product; no per-tile zoom or shift that could leave a strip */
 .pw.pw.pw.pw.pw.pw .pv-others .pv-other{border-radius:var(--r-l,16px) !important;corner-shape:superellipse(2);overflow:hidden !important;isolation:isolate;line-height:0}.pw.pw.pw.pw.pw.pw .pv-others .pv-other > .ph{border-radius:0 !important;margin:0 !important;overflow:hidden !important;background:#0A0A0A !important}.pw.pw.pw.pw.pw.pw .pv-others .pv-other > .ph img{position:absolute !important;inset:0 !important;left:0 !important;top:0 !important;width:100% !important;height:100% !important;max-width:none !important;object-fit:cover !important;object-position:var(--to,50% 50%) !important;transform:none !important;translate:none !important;scale:none !important}.pw.pw.pw.pw.pw.pw .pv-others .pv-other .pv-other-t{line-height:1.2}
 /* a photo zoomed out inside its tile (extended ground): its edges fade into the ground, so no seam or lighter rectangle shows */
-.pw.pw.pw.pw .t.is-ext > img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.pw.pw.pw.pw .t.is-ext.ext-flat > img,.pw.pw.pw.pw .t.is-ext[style*="--bgimg"] > img{-webkit-mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);mask-image:linear-gradient(to right,transparent 0,#000 9%,#000 91%,transparent 100%),linear-gradient(to bottom,transparent 0,#000 9%,#000 91%,transparent 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
 /* round arrow buttons are round in every state, not only on hover */
 .pw.pw.pw.pw.pw .rnd,.pw.pw.pw.pw.pw .rnd::before,.pw.pw.pw.pw.pw .rnd::after{border-radius:999px !important;corner-shape:round !important}
 /* both end buttons alike: plain text at rest, the black bean only on hover */
@@ -925,6 +925,8 @@ video:not([controls])::-webkit-media-controls,video:not([controls])::-webkit-med
 @media (prefers-reduced-motion: reduce){.pw.pw.pw.pw.pw .pv-img-d,.pw.pw.pw.pw.pw .pv-img-m,.pw.pw.pw.pw.pw .pv-mosaic .t,.pw.pw.pw.pw.pw .pv-top .t{animation:none !important}}
 /* no photo viewer: tiles are not clickable, so no zoom-in cursor */
 .pw.pw.pw.pw .pv-cover .ph,.pw.pw.pw.pw .pv-cover .t,.pw.pw.pw.pw .pv-mosaic > .ph,.pw.pw.pw.pw .pv-cover img,.pw.pw.pw.pw .pv-mosaic img{cursor:default !important}
+/* a tile with a flat ground shows that ground from the first frame, so the photo never sits on the page grey while the tile is set up */
+.pw.pw.pw.pw .t[style*="--flat"]{background-color:var(--flat) !important}
 </style>
 </helmet>
 <div class="pw {{ skCls }} {{ fitClass }} {{ waitCls }}" ref="{{ wrapRef }}" style="{{ coverStyle }}">
