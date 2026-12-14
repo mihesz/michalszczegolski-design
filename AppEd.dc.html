@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michał Szczególski — Design Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA2NCA2NCI+PHJlY3Qgd2lkdGg9IjY0IiBoZWlnaHQ9IjY0IiByeD0iMTIiIGZpbGw9IiNGMEYwRjAiLz48cGF0aCB0cmFuc2Zvcm09InRyYW5zbGF0ZSgxOC44NSA0OC4wMCkgc2NhbGUoMC4wNDM4NCAtMC4wNDM4NCkiIGZpbGw9IiMxMjEyMTIiIGQ9Ik01NCAwVjczMEgyMTdMMjk5IDQxNkwzODIgNzMwSDU0NlYwSDQyOVYzMDdRNDI5IDM3MCA0MzIuNSA0MzcuNVE0MzYgNTA1IDQ0MS4wIDU2OC41UTQ0NiA2MzIgNDUyIDY4NEwzNDkgMzE3SDI0NkwxNDcgNjc1UTE1NiA2MDYgMTYzLjUgNTEwLjVRMTcxIDQxNSAxNzEgMzA3VjBaIi8+PC9zdmc+">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<meta name="theme-color" content="#F4F4F4">
+<style>
+@supports (height:100svh){:root{--svh:100svh}}
+@media (min-width:700px) and (max-aspect-ratio:5/8) and (hover:hover){:root{--vh:80vw;--svh:80vw}} /* the tall-preview cap only for mouse screens (the canvas); a phone in desktop mode keeps its real height */
+html,body{margin:0;background:#E4E4E4}.sc-placeholder{visibility:hidden}/* white text in difference mode is drawn without subpixel smoothing and reads heavier (most on Windows): one step lighter there, so it looks the same weight as on the light bar */
+.app-ed:not(.is-past):not(.m-open) .ae-bar-in,.app-ed:not(.is-past):not(.m-open) .ae-bar-in *{font-weight:300 !important}
+
+@keyframes mkWipe{from{background-size:0% 100%}to{background-size:100% 100%}} /* hover = a dark marker stroke drawn left to right across the label */
+
+/* floating About (preview): the dark ground under the opening screen clears as the page flies into the photos */
+@property --hpb{syntax:"<number>";inherits:false;initial-value:0}
+.app-ed .ae-home::before{opacity:calc(1 - var(--hpb,0) * 4)}
+</style>
+<script src="./vendor/react.js"></script><script src="./vendor/react-dom.js"></script><script src="./assets/blobs.js"></script><script src="./support.js"></script>
+<link rel="stylesheet" href="./fonts/fonts.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+html,body{margin:0;background:#E4E4E4}
+/* Site shell of the editorial version: one top bar and one phone menu for every page; the pages themselves are HomeEditorial, and Projects / Project with skin="ed" */
+.app-ed{--accent:#C5FF1F;--ink:#0A0A0A;--bg:#E4E4E4;--mut:#5F5F5F;--hair:#CECECE;--g:clamp(14px,1.6vw,32px);--px:clamp(20px,2.2vw,44px);--barh:calc(2 * clamp(12px,1.2vw,22px) + 1.5 * clamp(10px,.7vw,13px) + 1px);position:relative;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.app-ed a{color:inherit;text-decoration:none}
+.ae-m{font-family:'Inter Tight',Inter,sans-serif;font-size:clamp(11px,.7vw,13px);font-weight:500;letter-spacing:.04em;text-transform:uppercase;line-height:1.5;margin:0}
+.app-pg{animation:appIn .45s ease backwards}
+@keyframes appIn{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){.app-pg{animation:none}}
+/* the bar and menu carry .app-pg only so the single-board link fallback inside the pages treats their links as the site's own */
+.ae-bar.app-pg,.ae-menu.app-pg{animation:none}
+/* no page cross-fade in this version: pages bring their own entrance (photos wiped in) */
+.app-ed .app-pg{animation:none}
+/* page changes: All projects stays unseen until its entrance has hidden its pieces (never a flash of the finished page); the home page shows the hero's dark ground while it loads (never a cream frame between a project and the dark hero) */
+.app-ed .ae-all .pw:not([data-ix]){visibility:hidden}
+.app-ed .ae-home{position:relative}
+.app-ed .ae-home::before{content:"";position:absolute;left:0;right:0;top:0;height:var(--vh,100vh);height:var(--svh,100vh);background:#0A0A0A;pointer-events:none}
+.app-ed .ae-home > *{position:relative}
+/* top bar: plain text, stays on screen; white and see-through over the home hero, a solid light strip everywhere else */
+.ae-bar{position:sticky;top:0;z-index:20;height:0;color:var(--ink)} /* dark bar text over the light portrait */
+.ae-bar-in::after{display:none}
+.ae-bar-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g);align-items:center;padding:clamp(16px,1.2vw,22px) var(--px);position:relative;z-index:0;transition:color .2s ease}
+/* the solid strip is a layer of its own that slides down from above the screen */
+.ae-bar-in::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--bg);border-bottom:1px solid var(--hair);transform:translateY(-102%);transition:transform .45s cubic-bezier(.65,0,.15,1)}
+.app-ed.is-past .ae-bar-in::before{transform:none}
+/* over the hero photo, once the page starts to scroll: a soft dark shade behind the bar keeps it readable; it slides in from above like the strip and is gone once the strip is down */
+.ae-bar-in::after{content:"";position:absolute;left:0;right:0;top:0;height:calc(100% + 56px);z-index:-2;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.42),rgba(0,0,0,.18) 55%,rgba(0,0,0,0));transform:translateY(-102%);transition:transform .45s cubic-bezier(.65,0,.15,1)}
+.app-ed.is-ov:not(.is-past) .ae-bar-in::after{transform:none}
+/* past the hero the bar becomes a solid strip, so nothing shows through it while scrolling */
+.app-ed.is-past .ae-bar-in{color:var(--ink)}
+@media (prefers-reduced-motion: reduce){.ae-bar-in::before{transition:none}}
+/* phone menu: the links rise one after another once the panel has slid in (same motion as on the pages) */
+@keyframes aeRise{from{-webkit-clip-path:inset(0 0 100% 0);clip-path:inset(0 0 100% 0);translate:0 70%}to{-webkit-clip-path:inset(-30% -30% -30% -30%);clip-path:inset(-30% -30% -30% -30%);translate:0 0}}
+.ae-menu.is-open nav a{animation:aeRise .8s cubic-bezier(.16,1,.3,1) calc(.2s + var(--i,0) * 50ms) both}
+.ae-menu nav a:nth-child(2){--i:1}
+.ae-menu nav a:nth-child(3){--i:2}
+.ae-menu nav a:nth-child(4){--i:3}
+.ae-menu nav a:nth-child(5){--i:4}
+.ae-menu nav a:nth-child(6){--i:5}
+@media (prefers-reduced-motion: reduce){.ae-menu nav a{animation:none !important}}
+.app-ed.is-past .ae-bg i{background:var(--ink)}
+.ae-bar-in > a:first-child{grid-column:1 / 4}
+.ae-nav{grid-column:5 / 11;display:flex;gap:clamp(14px,2.2vw,44px)}
+.ae-loc{grid-column:11 / 13;text-align:right}
+/* language switch: the active language in full colour, the other one dimmed */
+.ae-lang button{appearance:none;border:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;padding:0;cursor:pointer;opacity:.45;transition:opacity .2s ease}
+.ae-lang button.is-on{opacity:1}
+/* phone menu language switch: two quiet text buttons with a 48px tap area, the active one white and underlined */
+.ae-mlang{display:flex;gap:20px}
+/* top right of the phone menu: Close, and the language switch under it; each control keeps its own 48px tap row, with a gap so the rows never touch */
+.ae-menu-top{align-items:flex-start !important}
+.ae-menu-top > span{display:flex;align-items:center;min-height:48px}
+.ae-mtop-r{display:flex;flex-direction:column-reverse;align-items:flex-end;gap:8px}
+.ae-mclose{min-height:48px}
+.ae-menu .ae-mlang button{min-height:48px;padding:0;color:#878787;font:inherit;font-size:12px;letter-spacing:inherit;text-transform:inherit}
+.ae-menu .ae-mlang button.is-on{color:#fff;text-decoration:underline;text-underline-offset:5px}
+.ae-bg{display:none}
+/* phone menu: a square two-line button; the panel slides down over the page */
+.ae-menu{position:sticky;top:0;z-index:30;height:0}
+.ae-menu-in{position:absolute;left:0;top:0;width:100%;height:100vh;height:100dvh;box-sizing:border-box;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(16px,1.5vw,28px) var(--px) calc(28px + env(safe-area-inset-bottom,0px));background:#0A0A0A;color:#fff;transform:translateY(-101%);transition:transform .55s cubic-bezier(.65,0,.15,1),visibility 0s linear .55s;visibility:hidden}
+.ae-menu.is-open .ae-menu-in{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.65,0,.15,1),visibility 0s linear 0s} /* the panel slides down to open and back up to close (visibility switches off only after the slide) */
+.ae-menu-top{display:flex;justify-content:space-between;align-items:center;color:#878787}
+.ae-menu button{appearance:none;border:0;background:none;color:#fff;padding:8px 0;cursor:pointer}
+.ae-menu nav{display:flex;flex-direction:column}
+.ae-menu nav a{display:flex;align-items:baseline;gap:14px;padding:14px 0;border-top:1px solid rgba(255,255,255,.16);font-family:'Inter Tight',sans-serif;font-weight:600;letter-spacing:-.02em;font-size:11vw;line-height:1}
+.ae-menu nav a:last-child{border-bottom:1px solid rgba(255,255,255,.16)}
+.ae-menu nav i{font-style:normal;color:#878787;letter-spacing:.02em}
+.ae-menu p{color:#878787}
+@media (hover: hover) and (pointer: fine){.ae-nav a:hover{opacity:1}}
+.ae-menu nav a b{font-weight:inherit;padding:.04em .14em;margin:-.04em -.14em} /* label box: the padding is taken back, so nothing moves */
+.ae-menu nav a.is-cur{text-decoration:none}
+.ae-menu nav a.is-cur b{background:#C5FF1F;color:#0A0A0A} /* current section: lime box with black type, as the desktop menu hover */
+.ae-nav a.is-cur{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.45em} /* Projects opens the All projects page; it stays marked there and on every project page */
+@media (max-width: 699px){
+.ae-nav{display:none}
+.ae-bar-in > a:first-child{grid-column:1 / 9}
+.ae-loc{display:none}
+.ae-bg{display:flex;flex-direction:column;justify-content:center;gap:7px;grid-column:10 / 13;justify-self:end;width:44px;height:44px;margin:-10px -8px -10px 0;padding:0 8px;appearance:none;border:0;background:none;cursor:pointer}
+.ae-bg i{display:block;height:2px;background:var(--ink);transition:transform .45s cubic-bezier(.65,0,.15,1),background-color .3s ease}
+/* menu open: the bar rises above the panel with only the burger left on it, and the burger's two lines turn into an X of the same size */
+.ae-bar{transition:z-index 0s linear .55s}
+.ae-bar-in > :not(.ae-bg){transition:visibility 0s linear .45s}
+.app-ed.m-open .ae-bar{z-index:40;transition-delay:0s} /* closing: the bar stays above the panel until it has slid away, so the X is seen turning back into the burger */
+.app-ed.m-open .ae-bar-in > :not(.ae-bg){transition-delay:0s}
+.app-ed.m-open .ae-bar-in > :not(.ae-bg){visibility:hidden}
+.app-ed.m-open .ae-bar-in::before,.app-ed.m-open .ae-bar-in::after{transform:translateY(-102%)}
+.app-ed.m-open .ae-bg i{background:#fff}
+.app-ed.m-open .ae-bg i:first-child{transform:translateY(4.5px) rotate(45deg)}
+.app-ed.m-open .ae-bg i:last-child{transform:translateY(-4.5px) rotate(-45deg)}
+.ae-menu-top{min-height:48px;flex-direction:column;align-items:flex-start !important;justify-content:flex-start !important;gap:4px} /* phone menu: the language switch sits under the word Menu, on the left; the X stays on the right */
+.ae-menu-top .ae-mlang button{min-height:40px}
+.ae-mfoot{display:flex;flex-direction:column-reverse;gap:6px} /* phone menu: the language switch sits at the bottom, within easy reach of the thumb */
+.ae-mfoot .ae-mlang{gap:28px}
+.ae-mfoot .ae-mlang button{min-height:48px;min-width:48px;text-align:left;font-size:14px}
+.ae-menu-top > span{min-height:20px} /* the word Menu on the same line as the X */
+}
+/* bar over the light portrait: type in difference mode, so the logo, menu and burger turn light over dark parts of the photo */
+.app-ed:not(.is-past):not(.m-open) .ae-bar{mix-blend-mode:difference}
+.app-ed:not(.is-past):not(.m-open) .ae-bar-in{color:#fff}
+.app-ed:not(.is-past):not(.m-open) .ae-bg i{background:#fff}
+/* desktop menu hover: lime box with black type, like "See all projects"; the padding is taken back by the margin, so nothing moves */
+.ae-nav a{padding:.28em .5em;margin:-.28em -.5em;transition:none}
+@media (hover: hover) and (pointer: fine){.ae-nav a:hover,.ae-nav a:focus-visible{background-color:transparent !important;text-decoration-color:transparent;outline:none}
+/* over the portrait the bar stays in difference mode the whole time (no switch, so the type never changes its rendering);
+   the hover box is the colour that comes out as the lime #C5FF1F over the photo's backdrop (#F5F5F5), and its type comes out black */
+.app-ed:not(.is-past):not(.m-open) .ae-nav a:hover,.app-ed:not(.is-past):not(.m-open) .ae-nav a:focus-visible,.app-ed:not(.is-past):not(.m-open) .ae-bar-in > a[href="#home"]:hover,.app-ed:not(.is-past):not(.m-open) .ae-lang button:hover{background-color:transparent !important} /* over the home portrait the bar is in difference mode: these are the inverses of dark #0A0A0A and light #F4F4F4, so what shows is the same dark box as everywhere else */}
+/* the bar always sits on its own compositing layer, so its type is drawn the same way with or without the inversion: no change of weight on hover */
+.ae-bar{will-change:transform}
+.ae-bar-in{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+/* until the page has settled the menu panel stays hidden with no transition, so it never flashes or slides on load */
+.app-ed:not(.ae-ready) .ae-menu-in{transition:none !important;visibility:hidden !important}
+.ae-bar-in > a[href="#home"],.ae-lang button{padding:.28em .5em;margin:-.28em -.5em}.ae-bar-in > a[href="#home"]{justify-self:start;align-self:center;width:max-content;flex:none}.ae-lang button + button{margin-left:-.5em}
+@media (hover: hover) and (pointer: fine){.app-ed .ae-bar-in > a[href="#home"]:hover,.app-ed .ae-bar-in > a[href="#home"]:focus-visible,.app-ed .ae-lang button:hover,.app-ed .ae-lang button:focus-visible{background-color:transparent !important;box-shadow:none !important;opacity:1 !important;text-decoration-color:transparent !important;outline:none}}
+
+/* hover: a dark marker stroke drawn left to right; it inverts what it covers (difference), so the label turns light exactly where the stroke has passed */
+.app-ed .ae-nav a,.app-ed .ae-bar-in > a[href="#home"],.app-ed .ae-lang button{position:relative}
+.app-ed .ae-nav a::before,.app-ed .ae-bar-in > a[href="#home"]::before,.app-ed .ae-lang button::before{content:"";position:absolute;inset:0;border-radius:999px;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+@media (hover: hover) and (pointer: fine){.app-ed .ae-nav a:hover::before,.app-ed .ae-bar-in > a[href="#home"]:hover::before,.app-ed .ae-lang button:hover::before,.app-ed .ae-nav a:focus-visible::before,.app-ed .ae-bar-in > a[href="#home"]:focus-visible::before,.app-ed .ae-lang button:focus-visible::before{transform:scaleX(1)}}
+.app-ed .ae-nav a:active::before,.app-ed .ae-bar-in > a[href="#home"]:active::before,.app-ed .ae-lang button:active::before{transform:scaleX(1)}
+
+/* burger menu: no item stays marked; a tapped item gets the marker stroke (light on the dark panel, the label turns dark under it) before the page changes */
+.ae-menu nav a.is-cur b{background:none !important;color:inherit !important}
+.ae-menu nav a b{position:relative}
+.ae-menu nav a b::before{content:"";position:absolute;inset:0;border-radius:999px;z-index:1;pointer-events:none;background:#E6E6E6;mix-blend-mode:difference;transform:scaleX(0);transform-origin:0 50%;transition:transform .34s cubic-bezier(.6,0,.25,1)}
+.ae-menu nav a[data-tap] b::before,.ae-menu nav a:active b::before{transform:scaleX(1)}
+@media (hover: hover) and (pointer: fine){.ae-menu nav a:hover b::before{transform:scaleX(1)}}
+
+/* the section you are in carries the marker stroke (as on hover) in the bar and in the burger menu; it is drawn in as you scroll into the section */
+.app-ed .ae-nav a.is-cur{text-decoration:none !important}
+.app-ed .ae-nav a.is-cur::before,.ae-menu nav a.is-cur b::before{transform:scaleX(1)}
+.ae-menu nav i{display:none} /* menu: names only, no numbers */
+@media (min-width: 700px){.app-ed .ae-bar-in .ae-lang{display:inline-flex;align-items:center;justify-content:flex-end;gap:.42em}.app-ed .ae-bar-in .ae-lang button{margin:-.28em 0}.app-ed .ae-bar-in .ae-lang button + button{margin-left:0}.app-ed .ae-bar-in .ae-lang button:last-child{margin-right:-.5em}} /* the slash stands clear of both language buttons, so the hover marker of one never touches it */
+.app-ed .ae-bar-in::before{border-bottom:0}
+/* the bar speaks in the same typeface as the headings; the mono face stays for the badge and the small data labels */
+.app-ed .ae-bar-in.ae-m{font-family:'Inter Tight',Inter,sans-serif;text-transform:none;letter-spacing:-.005em;font-size:15px;line-height:1.4}
+.app-ed.app-ed.app-ed.app-ed .ae-bar-in,.app-ed.app-ed.app-ed.app-ed .ae-bar-in *{font-weight:500 !important}
+@media (min-width: 700px){.app-ed .ae-bar-in.ae-m{font-size:clamp(14px,.92vw,20px)}}
+/* phone menu: it comes down from the top as a panel of its own height, pushes the whole page down and dims it a little; a tap on the dimmed page closes it */
+.ae-dim{display:none}
+@media (max-width: 699px){
+.ae-menu-in{height:auto;max-height:100vh;max-height:100dvh;overflow-y:auto;justify-content:flex-start;gap:26px;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
+.ae-dim{display:block;position:absolute;left:0;top:0;width:100%;height:100vh;height:100dvh;background:rgba(10,10,10,.42);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .55s}
+.ae-menu.is-open .ae-dim{opacity:1;visibility:visible;transition:opacity .5s ease,visibility 0s linear 0s}
+.app-ed .app-pg:not(.ae-bar):not(.ae-menu){transition:translate .55s cubic-bezier(.65,0,.15,1)}
+.app-ed.m-open .app-pg:not(.ae-bar):not(.ae-menu){translate:0 var(--mh,62vh)}
+}
+@media (max-width: 699px) and (prefers-reduced-motion: reduce){.app-ed .app-pg:not(.ae-bar):not(.ae-menu),.ae-dim{transition:none}}
+/* lanyard opening screen: the strap runs up to the top edge, so the menu parts into two groups around it */
+.ae-ng{display:contents}
+@media (min-width: 1100px){
+.app-ed.is-ly .ae-bar-in > *{grid-row:1}
+.app-ed.is-ly .ae-nav{grid-column:1 / -1;display:grid;grid-template-columns:1fr 1fr;column-gap:clamp(14px,2.2vw,44px);pointer-events:none;transition:column-gap .6s cubic-bezier(.65,0,.15,1)}
+.app-ed.is-ly.pg-home:not(.is-past) .ae-nav{column-gap:calc(max(200px,min(38vh,46vw)) * .095 + 2 * clamp(22px,2.2vw,44px))} /* the menu parts only while the strap is on screen; once the badge has scrolled away the two halves close up again */
+@media (prefers-reduced-motion: reduce){.app-ed.is-ly .ae-nav{transition:none}}
+.app-ed.is-ly .ae-ng{display:flex;gap:clamp(14px,2.2vw,44px)}
+.app-ed.is-ly .ae-ng:first-child{justify-content:flex-end}
+.app-ed.is-ly .ae-nav a{pointer-events:auto}
+}
+/* display face */
+.app-ed .ae-menu nav a{font-family:'Hanken Grotesk','Inter Tight',sans-serif}
+/* project pages and All projects: the bar always has the page colour behind it, so text scrolling up never runs under the name and menu */
+.app-ed.app-ed:not(.pg-home):not(.m-open) .ae-bar-in::before{transform:none !important;border-bottom-color:transparent !important}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* engineering style */
+.app.ae-race .ae-bar-in{font-size:13px !important;font-weight:500}
+/* entrance: the bar's items come down one after another on first load */
+.app.ae-race .ae-bar-in > *{animation:aeIn .9s cubic-bezier(.16,1,.3,1) .15s both}
+
+@keyframes aeIn{from{opacity:0;translate:0 -14px}to{opacity:1;translate:0 0}}
+@media (prefers-reduced-motion: reduce){.app.ae-race .ae-bar-in > *{animation:none}}
+/* bean hovers: every link and button shows a pill on hover, black on light ground, light on dark */
+@media (hover: hover) and (pointer: fine){.app.app.app.app-ed .ae-nav a:hover,.app.app.app.app-ed .ae-bar-in > a[href="#home"]:hover,.app.app.app.app-ed .ae-lang button:hover,.app.app.app.app-ed .ae-nav a:focus-visible,.app.app.app.app-ed .ae-bar-in > a[href="#home"]:focus-visible,.app.app.app.app-ed .ae-lang button:focus-visible{background-color:#0A0A0A !important;background-image:none !important;color:#F4F4F4 !important;border-radius:999px !important;corner-shape:round !important;box-shadow:0 0 0 .32em #0A0A0A !important;text-decoration-color:transparent !important;opacity:1 !important;animation:none !important}.app.app.app.app-ed .ae-nav a:hover::before,.app.app.app.app-ed .ae-bar-in > a[href="#home"]:hover::before,.app.app.app.app-ed .ae-lang button:hover::before,.app.app.app.app-ed .ae-nav a:hover::after,.app.app.app.app-ed .ae-bar-in > a[href="#home"]:hover::after,.app.app.app.app-ed .ae-lang button:hover::after{display:none !important}}
+/* the bar is drawn in difference mode at the top of the page: the pill is set inverted there so it still shows black with light text */
+@media (hover: hover) and (pointer: fine){.app.app.app.app-ed:not(.is-past):not(.m-open) .ae-nav a:hover,.app.app.app.app-ed:not(.is-past):not(.m-open) .ae-nav a:focus-visible,.app.app.app.app-ed:not(.is-past):not(.m-open) .ae-bar-in > a[href="#home"]:hover,.app.app.app.app-ed:not(.is-past):not(.m-open) .ae-bar-in > a[href="#home"]:focus-visible,.app.app.app.app-ed:not(.is-past):not(.m-open) .ae-lang button:hover,.app.app.app.app-ed:not(.is-past):not(.m-open) .ae-lang button:focus-visible{background-color:#F4F4F4 !important;color:#0A0A0A !important;box-shadow:0 0 0 .32em #F4F4F4 !important}}
+/* the current page in the bar: the same solid black pill as the hover (the old blended underlay showed pale on the grey bar) */
+.app.app.app.app.app-ed .ae-nav a.is-cur{background-color:#0A0A0A !important;background-image:none !important;color:#F4F4F4 !important;border-radius:999px !important;corner-shape:round !important;box-shadow:0 0 0 .32em #0A0A0A !important;text-decoration-color:transparent !important;opacity:1 !important}.app.app.app.app.app-ed .ae-nav a.is-cur::before,.app.app.app.app.app-ed .ae-nav a.is-cur::after{display:none !important}.app.app.app.app.app-ed:not(.is-past):not(.m-open) .ae-nav a.is-cur{background-color:#F4F4F4 !important;color:#0A0A0A !important;box-shadow:0 0 0 .32em #F4F4F4 !important}
+/* nav pills: real padding instead of a spread shadow, so the ends are fully round */
+.app.app.app.app.app.app-ed .ae-nav a{padding:.42em .85em !important;margin:-.42em -.85em !important}@media (hover: hover) and (pointer: fine){.app.app.app.app.app.app-ed .ae-nav a:hover,.app.app.app.app.app.app-ed .ae-nav a:focus-visible{box-shadow:none !important}}.app.app.app.app.app.app-ed .ae-nav a.is-cur{box-shadow:none !important}
+/*ALT:nth*/
+.app.app.app.app.app.app.app.ae-nth,.app.app.app.app.app.app.app.ae-nth .ae-bar-in::before{background:#000 !important;background-color:#000 !important}.app.app.app.app.app.app.app.ae-nth.pg-home::before{background:linear-gradient(to bottom,rgba(0,0,0,.96) 0%,rgba(0,0,0,.8) 40%,rgba(0,0,0,0) 100%) !important}.app.app.app.app.app.app.app.ae-nth .ae-bar{font-weight:500;letter-spacing:.04em}
+/*/ALT:nth*/
+/* films play muted in a loop: the browser's own play overlay (a glass square) never shows on them */
+video:not([controls])::-webkit-media-controls,video:not([controls])::-webkit-media-controls-enclosure,video:not([controls])::-webkit-media-controls-panel,video::-webkit-media-controls-start-playback-button,video::-webkit-media-controls-overlay-play-button{display:none !important;-webkit-appearance:none !important;opacity:0 !important}
+</style>
+</helmet>
+<div class="app app-ed {{ navCls }}" ref="{{ wrapRef }}" style="--accent: {{ acc }}">
+<header class="ae-bar app-pg"><div class="ae-bar-in ae-m"><a href="#home">Michał Szczególski</a><nav class="ae-nav" aria-label="Sections"><span class="ae-ng"><a href="#about" class="{{ cAbout }}">About</a><a href="#all-projects" class="{{ projCur }}">Projects</a><a href="#services" class="{{ cSvc }}">What I do</a></span><span class="ae-ng"><a href="#experience" class="{{ cExp }}">Experience</a><a href="#contact" class="{{ cCon }}">Contact</a></span></nav><span class="ae-loc ae-lang" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button> / <button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></span><button class="ae-bg" type="button" aria-label="{{ bgLabel }}" aria-expanded="{{ menuOn }}" onClick="{{ tog }}"><i></i><i></i></button></div></header>
+<div class="ae-menu app-pg {{ amCls }}" aria-hidden="{{ amHidden }}"><div class="ae-dim" onClick="{{ tog }}"></div><div class="ae-menu-in"><div class="ae-menu-top ae-m"><span>Menu</span></div><nav aria-label="Menu"><a href="#about" class="{{ cAbout }}"><i class="ae-m">(01)</i><b>About</b></a><a href="#all-projects" class="{{ projCurM }}"><i class="ae-m">(02)</i><b>Projects</b></a><a href="#services" class="{{ cSvc }}"><i class="ae-m">(03)</i><b>What I do</b></a><a href="#experience" class="{{ cExp }}"><i class="ae-m">(04)</i><b>Experience</b></a><a href="#contact" class="{{ cCon }}"><i class="ae-m">(05)</i><b>Contact</b></a></nav><div class="ae-mfoot"><div class="ae-mlang ae-m" role="group" aria-label="Language"><button type="button" class="{{ enCls }}" aria-pressed="{{ enOn }}" onClick="{{ setEn }}">EN</button><button type="button" class="{{ plCls }}" aria-pressed="{{ plOn }}" onClick="{{ setPl }}">PL</button></div><p class="ae-m">Open to freelance projects &amp; full-time roles</p></div></div></div>
+<sc-if value="{{ isHome }}" hint-placeholder-val="{{ true }}"><div class="app-pg ae-home"><dc-import name="HomeEditorial" embedded="1" v2="{{ v2 }}" pj2="{{ pj2 }}" pjs="{{ pjs }}" ab-float="{{ abFloat }}" nth="{{ nth }}" lanyard="{{ lanyard }}" glass="{{ glass }}" ly-photo="{{ lyPhoto }}" rs="{{ rs }}" accent="{{ acc }}" hero-d="{{ heroD }}" hero-m="{{ heroM }}" hero-img="{{ heroImg }}" hint-size="1920px,12000px"></dc-import></div></sc-if>
+<sc-if value="{{ isAll }}" hint-placeholder-val="{{ false }}"><div class="app-pg ae-all"><dc-import name="Projects" skin="ed" edth="{{ edth }}" edthm="{{ edthm }}" hint-size="1920px,2400px"></dc-import></div></sc-if>
+<sc-if value="{{ isProj }}" hint-placeholder-val="{{ false }}"><div class="app-pg"><dc-import name="Project" no="{{ no }}" rs="{{ rs }}" back="{{ origin }}" baked="1" skin="ed" edc="{{ edc }}" edg="{{ edg }}" edm="{{ edm }}" edcov="{{ edcov }}" hint-size="1920px,5200px"></dc-import></div></sc-if>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;start&quot;:{&quot;editor&quot;:&quot;enum&quot;,&quot;options&quot;:[&quot;home&quot;,&quot;all-projects&quot;,&quot;project-01&quot;],&quot;default&quot;:&quot;home&quot;,&quot;section&quot;:&quot;Prototype&quot;},&quot;$preview&quot;:{&quot;width&quot;:1920,&quot;height&quot;:1080},&quot;heroX&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:-50,&quot;max&quot;:50,&quot;step&quot;:0.5,&quot;default&quot;:0,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Home — portrait (desktop)&quot;},&quot;heroY&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:-50,&quot;max&quot;:50,&quot;step&quot;:0.5,&quot;default&quot;:0,&quot;unit&quot;:&quot;%&quot;,&quot;section&quot;:&quot;Home — portrait (desktop)&quot;},&quot;heroZ&quot;:{&quot;editor&quot;:&quot;range&quot;,&quot;min&quot;:0.5,&quot;max&quot;:2,&quot;step&quot;:0.01,&quot;default&quot;:0.95,&quot;section&quot;:&quot;Home — portrait (desktop)&quot;}}">
+class Component extends DCLogic {
+constructor(props) {
+super(props);
+let st = String(props.start || 'home');
+/* deep link: a shared address such as …#project-04 or …#all-projects opens that page directly */
+try { if (st === 'home' && typeof location !== 'undefined') { const hm = /^#(project-\d+|all-projects)$/.exec(location.hash || ''); if (hm) st = hm[1]; } } catch (_) {}
+this.state = { page: st.indexOf('project-') === 0 ? 'project' : (st === 'all-projects' ? 'all' : 'home'), no: st.indexOf('project-') === 0 ? st.slice(8) : '01', homeSeen: false, k: 0, origin: st.indexOf('project-') === 0 ? 'direct' : 'all', startProj: 0, startNo: '', menu: false, scr: false, up: false, lang: 'en', past: st !== 'home' };
+}
+scroller() {
+let el = this.wrap ? this.wrap.parentElement : null;
+while (el && el !== document.body && el !== document.documentElement) {
+const oy = getComputedStyle(el).overflowY;
+if ((oy === 'auto' || oy === 'scroll') && el.scrollHeight > el.clientHeight + 1) return el;
+el = el.parentElement;
+}
+return null;
+}
+toTop() { const sc = this.scroller(); if (sc) { sc.style.scrollBehavior = 'auto'; sc.scrollTop = 0; sc.style.scrollBehavior = ''; } else { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 0); document.documentElement.style.scrollBehavior = ''; } }
+go(page, no, then, opts) {
+const o = opts || {};
+const homeSeen = this.state.homeSeen || this.state.page === 'home';
+if (this.state.page === 'all') this.allY = this.top();
+if (this.state.page === 'home') this.homeY = this.top();
+const patch = { page, no: no || this.state.no, homeSeen, k: this.state.k + 1, menu: false, scr: false, up: false, at: true, ov: page === 'project', past: page !== 'home' };
+this.lastY = 0;
+if (o.origin) patch.origin = o.origin;
+if (o.startProj !== undefined) patch.startProj = o.startProj;
+patch.startNo = o.startNo || '';
+/* browser history: every page change is one step, so the phone's / browser's Back button returns to the previous page (and to the same place in it) instead of leaving the site; the address shows the page, so a project can be shared by link */
+if (!o.fromPop && !this.pinned) { try { const h = page === 'project' ? '#project-' + (no || this.state.no) : (page === 'all' ? '#all-projects' : ''); const url = (location.pathname || '') + (location.search || '') + h; history.pushState({ dcApp: 1, page, no: no || this.state.no, origin: o.origin || this.state.origin }, '', url); this.depth = (this.depth || 0) + 1; } catch (_) {} }
+this.setState(patch, () => {
+if (o.restoreY) { setTimeout(() => this.setTop(o.restoreY), 30); } else this.toTop();
+if (then) { /* jumping to a section of the home page: the page stays hidden until it sits at that section and its photos on screen are loaded, so the hero never flashes on the way */
+const pg = () => this.wrap && this.wrap.querySelector('.ae-home'); const hide = pg(); if (hide) hide.style.visibility = 'hidden';
+const show = () => { const h = pg(); if (h) h.style.visibility = ''; };
+let n = 0; const find = () => { const el = this.wrap && this.wrap.querySelector('#' + then); if (el) { const sc = this.scroller(); const t = sc || document.documentElement; t.style.scrollBehavior = 'auto'; el.scrollIntoView({ behavior: 'auto', block: 'start' }); t.style.scrollBehavior = '';
+const vh = window.innerHeight || 900; const imgs = [...(pg() || document).querySelectorAll('img')].filter(im => { const r = im.getBoundingClientRect(); return r.bottom > -vh * 0.2 && r.top < vh * 1.2; }); imgs.forEach(im => { im.loading = 'eager'; }); let done = false; const fin = () => { if (!done) { done = true; requestAnimationFrame(show); } }; Promise.all(imgs.map(im => (im.decode ? im.decode() : Promise.resolve()).catch(() => {}))).then(fin); setTimeout(fin, 1200); } else if (n++ < 40) setTimeout(find, 40); else show(); }; find(); }
+});
+}
+top() { const sc = this.scroller(); return sc ? sc.scrollTop : (window.scrollY || 0); }
+setTop(y) { const sc = this.scroller(); if (sc) { sc.style.scrollBehavior = 'auto'; sc.scrollTop = y; sc.style.scrollBehavior = ''; } else { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, y); document.documentElement.style.scrollBehavior = ''; } }
+componentDidMount() {
+/* the pages below start exactly under the bar: its real height is measured (it grows with the text size), never guessed */
+{ const bi = document.querySelector('.app-ed .ae-bar-in'), ro = bi && bi.closest('.app-ed'); if (bi && ro) { const bh = () => { const h = bi.offsetHeight; if (h) ro.style.setProperty('--barh', h + 'px'); }; bh(); try { new ResizeObserver(bh).observe(bi); } catch (e) {} window.addEventListener('resize', bh); } }
+/* the menu panel may only animate once the page has settled: no black panel sliding away on load */
+requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => this.setState({ ready: true }), 50)));
+/* SPEED: nothing a visitor clicks should start loading only after the click.
+   1) the other pages (their code) are fetched in the background once the first page has settled, so opening a project does not wait for a download;
+   2) the opening photos of a project are fetched the moment the pointer/finger reaches its link, and — one at a time, at low priority — for every project once the page is idle.
+   COV repeats the opening photos listed in Project (desktop cover, mobile cover, first collage photos); a missing entry only means that project is not pre-fetched. */
+const COV = {"01":["38a2d8a81bb266e60ba1183f152092e1","2a7d8f3a2954aafe47a36a7c825b5a19","ffd44e35ae78125d96a8b3acf99904c9","8e68fc330e10dbb2e11a97aa000f320a","42de1de593ddbb57afb6ba686b054765"],"03":["3a1b527f36e53cc284d3b85246c867c9","3a1b527f36e53cc284d3b85246c867c9"],"04":["646de601cb515381256f71ef555b51ea","646de601cb515381256f71ef555b51ea","84b4fd89c8d9048cf56cec3a9624ae3b","83e9abf0300717b7cac750a1d19920af","79933d833c5b5dcb5083a49793c09e9e"],"05":["fab506623d002460e3f2823976f9e7f6","a9753dcb59bb7c769968a44c8cc730e1"],"06":["b4e690b200f6ab55511f493df6b3ce4b","b4e690b200f6ab55511f493df6b3ce4b"],"07":["1b706210776b3b11884be88d3dbfc52d","1b706210776b3b11884be88d3dbfc52d"],"08":["99e7788347382b0d3721e07ff7b9d728","99e7788347382b0d3721e07ff7b9d728"],"09":["40dbe5db23d5897c43ce38f286903b08","40dbe5db23d5897c43ce38f286903b08"],"10":["81140aa31857f8d6ec0fc375e6f20eae","81140aa31857f8d6ec0fc375e6f20eae"],"11":["0979e2790d3c19c781ce34ad4b0ce4c8","0979e2790d3c19c781ce34ad4b0ce4c8"],"12":["8e2b7dbdfbf1ab8ff07d1548f3214d00","e468353d2d8e7e0c2084730f8dc89033"],"13":["134937315bb61d7d1c534719164f958b","12746b7541aeb24700f11ee3906707d6","c6258798fb924c50e7c8b18b6a550386"],"14":["f6c64b16f60a17189bfbf81bb7b2c0e4","9c8cebd2172bbce1b8d7fb99773be821","d6d53ab8ee007e9fb2da605e3baa9334","9477f58546fdf8069c2d0529ef28553c","769473d9e179b369a588da66dbd196c7","7fafb50067d48501ef40f251a33f1c78"],"15":["d0eb94b36a2f748937a674177dba55f0","835113c3413dc4663828a7037023ae28","2a59c41c651078cd981c6c23062d39ef","599331977a8727b7e1ad086d752ab808","6579f87537fae0c37af6f093cf6e7779","4eee28e4d15083f945a9bdd2dc79913a"]};
+const seen = {}, pre = (id, low) => new Promise((res) => { if (!id || seen[id]) return res(); seen[id] = 1; const im = new Image(); im.decoding = 'async'; if (low) { try { im.fetchPriority = 'low'; } catch (_) {} } im.onload = im.onerror = () => res(); im.src = ((window.__BLOB || {})[id] || ('assets/' + id)); });
+const wide = () => (window.innerWidth || 0) >= 900;
+this.preProj = (no, low) => { const c = COV[no]; if (!c) return Promise.resolve(); return wide() ? Promise.all([c[0]].concat(c.slice(2)).map((id) => pre(id, low))) : pre(c[1], low); };
+this.onIntent = (e) => { const a = e.target && e.target.closest ? e.target.closest('a[href^="#project-"]') : null; if (a) this.preProj(a.getAttribute('href').slice(9)); };
+window.addEventListener('pointerover', this.onIntent, { passive: true, capture: true }); window.addEventListener('touchstart', this.onIntent, { passive: true, capture: true });
+const conn = navigator.connection || {}, saver = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+const idle = (f) => (window.requestIdleCallback ? window.requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 300));
+this.warmT = setTimeout(() => idle(() => {
+/* the fetched page is handed to the runtime as a ready resource (it looks pages up in window.__resources before going to the network), so the click itself costs no request at all */
+['Project', 'Projects', 'HomeEditorial'].forEach((n) => { try { const key = './' + encodeURIComponent(n) + '.dc.html'; if (window.__resources && window.__resources[key]) return; fetch(key).then((r) => (r.ok ? r.text() : '')).then((t) => { if (!t || t.indexOf('data-dc-script') < 0) return; const R = window.__resources || (window.__resources = {}); if (!R[key]) R[key] = URL.createObjectURL(new Blob([t], { type: 'text/html' })); }).catch(() => {}); } catch (_) {} });
+if (saver) return;
+const nos = Object.keys(COV); let k = 0; const next = () => { if (k >= nos.length) return; const no = nos[k++]; (wide() ? pre(COV[no][0], true) : pre(COV[no][1], true)).then(() => idle(next)); }; setTimeout(next, 1500);
+}), 2200);
+this.onDocClick = (e) => {
+const s = this.state;
+const path0 = e.composedPath ? e.composedPath() : [];
+if (this.wrap && path0.length && path0.indexOf(this.wrap) < 0) return;
+if (e.detail > 0 && Date.now() - (window.__pjDragAt || 0) < 400) return;
+const path = e.composedPath ? e.composedPath() : [e.target];
+const a = path.find((el) => el && el.tagName === 'A' && (el.getAttribute('href') || '').charAt(0) === '#');
+if (!a) return;
+if (a.closest && a.closest('.ae-menu nav')) { if (a.dataset.tapGo) { delete a.dataset.tapGo; setTimeout(() => { delete a.dataset.tap; }, 1000); } else { e.preventDefault(); e.stopPropagation(); a.dataset.tap = '1'; setTimeout(() => { a.dataset.tapGo = '1'; a.click(); }, 360); return; } } /* burger menu: the marker stroke runs across the tapped item first, then the page changes */
+const id = a.getAttribute('href').slice(1);
+if (['about', 'services', 'experience', 'contact'].indexOf(id) >= 0) { this.curLock = Date.now() + 1400; if (this.state.cur !== id) this.setState({ cur: id }); } /* clicked: underline the target at once, and hold it while the page scrolls there */
+const nowT = Date.now(); if (this.lastNav && this.lastNav[0] === id && nowT - this.lastNav[1] < 700) { e.preventDefault(); return; } this.lastNav = [id, nowT];
+if (s.menu) this.setState({ menu: false });
+if (id === 'home') { e.preventDefault(); if (s.page === 'home') { const sc = this.scroller(); (sc || window).scrollTo({ top: 0, behavior: 'smooth' }); } else this.go('home'); return; }
+if (id === 'top' && s.page !== 'home') { e.preventDefault(); const sc = this.scroller(); if (sc) sc.scrollTo({ top: 0, behavior: 'smooth' }); else window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+if (id === 'all-projects') { e.preventDefault(); this.go('all'); return; }
+if (id === 'back') { /* Back to projects: always the All projects page — from there it is the same as the browser's back (same scroll and filter) */
+e.preventDefault();
+if (s.origin === 'all' && this.depth > 0) { try { history.back(); return; } catch (_) {} }
+this.go('all'); return;
+}
+const m = /^project-(\d+)$/.exec(id);
+if (m) {
+e.preventDefault();
+/* phone cards: the picture opens the project too; a tap right after a swipe never does (guards below) */
+if (e.detail > 0 && (Date.now() - (window.__pjScrollAt || 0) < 350 || (this.pd && Math.hypot(e.clientX - this.pd[0], e.clientY - this.pd[1]) > 10) || (this.tMv && Date.now() - this.tMv < 900) || (this.tT0 && Date.now() - this.tT0 < 1500 && (Date.now() - this.tT0 > 450 || !(this.tEl && a.contains(this.tEl)))))) return; /* on a phone a project opens only from a short, still tap that began on its View project link */ /* a finger that was scrolling (or still moving) never opens a project */
+let origin = s.origin;
+if (s.page === 'all') origin = 'all';
+else if (s.page === 'home') origin = a.closest && a.closest('.nt-br') ? 'hero' : 'section';
+this.go('project', m[1], null, { origin });
+return;
+}
+if (s.page === 'home' && id) { const el = this.wrap && this.wrap.querySelector('#' + id); if (el) { e.preventDefault(); const sc = this.scroller(); const y0 = this.top(), t0 = sc ? sc.getBoundingClientRect().top : 0; const to = id === 'top' ? 0 : el.getBoundingClientRect().top - t0 + y0 - (s.menu && window.matchMedia('(max-width: 699px)').matches ? (parseFloat(this.wrap.style.getPropertyValue('--mh')) || 0) : 0) /* the open phone menu has pushed the page down by its own height */ + (el.hasAttribute('data-sk') ? this.wrap.clientWidth * 0.12 : 0); (sc || window).scrollTo({ top: to, behavior: 'smooth' }); return; } }
+if (s.page !== 'home' && id && !(this.wrap && this.wrap.querySelector('#' + id))) { e.preventDefault(); this.go('home', null, id); }
+};
+window.addEventListener('click', this.onDocClick, true);
+this.onPd = (e) => { this.pd = [e.clientX, e.clientY]; };
+window.addEventListener('pointerdown', this.onPd, true);
+this.onTs = (e) => { const t = e.touches && e.touches[0]; this.tS = t ? [t.clientX, t.clientY] : null; this.tMv = 0; this.tT0 = Date.now(); this.tEl = e.target; }; this.onTm = (e) => { const t = e.touches && e.touches[0]; if (t && this.tS && Math.hypot(t.clientX - this.tS[0], t.clientY - this.tS[1]) > 3) this.tMv = Date.now(); }; window.addEventListener('touchstart', this.onTs, { passive: true, capture: true }); window.addEventListener('touchmove', this.onTm, { passive: true, capture: true }); /* a finger that moved at all during the touch (a swipe at the end of the cards, a scroll lifted mid-way) is a scroll, never a tap on a project */
+this.lastY = 0;
+this.onScr = () => { if (this.scRaf) return; this.scRaf = requestAnimationFrame(() => { this.scRaf = 0; this.onScrNow(); }); };
+this.onScrNow = () => {
+if (this.state.page === 'home') return;
+const y = this.top();
+let up = this.state.up;
+if (y < this.lastY - 24) { up = true; this.lastY = y; } else if (y > this.lastY + 4) { up = false; this.lastY = y; }
+const at = y < 4;
+const hero = this.wrap && this.wrap.querySelector('.pv-hero');
+let ov = false;
+const bt = this.wrap && this.wrap.querySelector('.tb-burger');
+let ob = false;
+const btop = bt ? (this.btC || (this.btC = parseFloat(getComputedStyle(bt).top) || 24)) : 24;
+if (hero) { const r = hero.getBoundingClientRect(); ov = r.bottom > btop; ob = r.bottom + 140 > btop; }
+if (bt) { const bTop = btop; bt.style.setProperty('--sy', String(ov ? Math.round(y) : 0)); bt.style.setProperty('--pa', ov && y <= bTop + bt.offsetHeight ? '1' : '0'); }
+const scr = y > Math.min(600, (window.innerHeight || 800) * 0.5);
+if (scr !== this.state.scr || up !== this.state.up || at !== this.state.at || ov !== this.state.ov || ob !== this.state.ob) this.setState({ scr, up, at, ov, ob });
+};
+
+/* Back (on the page or in the browser): All projects returns to the same scroll position and filter, Selected projects to the same card and place on the home page */
+this.backNow = (fromPop) => { const s = this.state; const o = { fromPop: !!fromPop };
+if (s.origin === 'all') this.go('all', null, null, Object.assign(o, { restoreY: this.allY || 0 }));
+else if (s.origin === 'section') this.go('home', null, this.homeY ? null : 'projects', Object.assign(o, { startNo: s.no, restoreY: this.homeY || 0 }));
+else if (s.origin === 'direct') this.go('home', null, 'projects', o);
+else this.go('home', null, null, Object.assign(o, { restoreY: s.origin === 'hero' ? (this.homeY || 0) : 0 })); };
+/* a board pinned to one project (start="project-NN") keeps to that project: it neither writes the address nor follows Back/links meant for the main site */
+this.pinned = !!(this.props.start && this.props.start !== 'home');
+if (!this.pinned) { try { history.replaceState(Object.assign({}, history.state || {}, { dcApp: 1, page: this.state.page, no: this.state.no, origin: this.state.origin }), ''); } catch (_) {} }
+this.onPop = (e) => { if (this.pinned) return; const st = e.state || {}; const hm = /^#(?:project-(\d+)|(all-projects))$/.exec(location.hash || ''); if (!st.dcApp && hm) { if (hm[1]) this.go('project', hm[1], null, { fromPop: true, origin: 'direct' }); else this.go('all', null, null, { fromPop: true }); return; } this.depth = Math.max(0, (this.depth || 0) - 1); const cur = this.state.page;
+if (st.page === 'project') { this.go('project', st.no, null, { fromPop: true, origin: st.origin }); return; }
+if (cur === 'project') { this.backNow(true); return; }
+if (st.page === 'all') { this.go('all', null, null, { fromPop: true, restoreY: this.allY || 0 }); return; }
+this.go('home', null, null, { fromPop: true, restoreY: this.homeY || 0 }); };
+window.addEventListener('popstate', this.onPop);
+/* the bar is see-through only over the home hero; everywhere else it is a solid strip */
+this.edScr = () => { if (this.edRaf) return; this.edRaf = requestAnimationFrame(() => { this.edRaf = 0; let past = true; const w = this.wrap; if (w && this.state.page === 'home') { const hero = w.querySelector('.he-top'), bar = w.querySelector('.ae-bar-in'); const sc = this.scroller(), t0 = sc ? sc.getBoundingClientRect().top : 0; past = !hero || hero.getBoundingClientRect().bottom - t0 <= (bar ? bar.offsetHeight : 0) + 1; const cw = hero && hero.querySelector('.ly-cw'), y0 = sc ? sc.scrollTop : (window.scrollY || 0); if (!past && cw && y0 > 4 && cw.getBoundingClientRect().top - t0 < (bar ? bar.offsetHeight : 60)) past = true; } /* the bar's backdrop comes in as soon as the badge reaches it, not only after the whole hero */ let cur = ''; if (w && this.state.page === 'home') { const sc = this.scroller(), t0 = sc ? sc.getBoundingClientRect().top : 0, vh = sc ? sc.clientHeight : (window.innerHeight || 800); const map = [['about', 'about'], ['projects', 'projects'], ['services', 'services'], ['process', 'services'], ['experience', 'experience'], ['contact', 'contact']]; map.forEach(([id, key]) => { const el = w.querySelector('#' + id); if (el && el.getBoundingClientRect().top - t0 <= vh * 0.38) cur = key; }); const st = sc || document.scrollingElement; if (st && st.scrollTop + vh >= st.scrollHeight - 4) cur = 'contact'; } /* the section on screen is underlined in the menu */
+if (this.curLock && Date.now() < this.curLock) cur = this.state.cur; let ov = false; if (w && this.state.page === 'home' && !past) { const sc2 = this.scroller(); ov = (sc2 ? sc2.scrollTop : (window.scrollY || 0)) > 8; } if (past !== this.state.past || cur !== this.state.cur || ov !== !!this.state.ov ) this.setState({ past, cur, ov }); }); };
+document.addEventListener('scroll', this.edScr, { passive: true, capture: true }); window.addEventListener('resize', this.edScr); [200, 900, 2000].forEach((t) => setTimeout(this.edScr, t));
+this.onKey = (e) => { if (e.key === 'Escape' && this.state.menu) this.setState({ menu: false }); };
+window.addEventListener('keydown', this.onKey);
+}
+componentWillUnmount() { window.removeEventListener('touchstart', this.onTs, { capture: true }); window.removeEventListener('touchmove', this.onTm, { capture: true }); document.removeEventListener('scroll', this.edScr, { capture: true }); window.removeEventListener('resize', this.edScr); clearTimeout(this.warmT); window.removeEventListener('pointerover', this.onIntent, { capture: true }); window.removeEventListener('touchstart', this.onIntent, { capture: true }); window.removeEventListener('click', this.onDocClick, true); window.removeEventListener('pointerdown', this.onPd, true); window.removeEventListener('scroll', this.onScr, { capture: true }); window.removeEventListener('keydown', this.onKey); window.removeEventListener('popstate', this.onPop); }
+renderVals() {
+const s = this.state;
+return {
+wrapRef: (el) => { this.wrap = el; },
+menuOpen: s.menu,
+amCls: s.menu ? 'is-open' : '', amHidden: s.menu ? 'false' : 'true',
+isSub: s.page !== 'home',
+acc: '#C5FF1F', /* accent: lime */
+bgLabel: s.menu ? 'Close menu' : 'Open menu',
+navCls: (s.menu ? 'm-open ' : '') + (s.past ? 'is-past ' : '') + (s.ov ? 'is-ov ' : '') + (s.ready ? 'ae-ready ' : '') + (this.props.lanyard !== '0' ? 'is-ly ' : '') + 'pg-' + s.page + ' ae-race'/*ALT:nth*/ + (this.props.nth === '1' ? ' ae-night ae-nth' : '')/*/ALT:nth*/,
+/* framing tweaks from a project's preview board (empty on the website: the saved framing in the project data applies) */
+heroD: (this.props.heroX != null && this.props.heroY != null && this.props.heroZ != null) ? [this.props.heroX, this.props.heroY, this.props.heroZ].join(',') : '', heroM: this.props.heroM || '', heroImg: this.props.heroImg || '', abFloat: this.props.abFloat || '',     /*ALT:nth*/nth: this.props.nth === '1' ? '1' : '', /*/ALT:nth*/                             lanyard: this.props.lanyard === '0' ? '0' : '1', lyPhoto: this.props.lyPhoto || '', rs: this.props.rs || '', glass: this.props.glass === '0' ? '' : '1', v2: this.props.v2 === '1' ? '1' : '', pj2: this.props.pj2 === '0' ? '0' : '1', pjs: this.props.pjs === '0' ? '0' : '1', edth: this.props.edth || '', edthm: this.props.edthm || '', edc: this.props.edc || '', edg: this.props.edg || '', edm: this.props.edm || '', edcov: this.props.edcov || '',
+tog: () => { const w = this.wrap, m = w && w.querySelector('.ae-menu-in'); if (m) w.style.setProperty('--mh', m.offsetHeight + 'px'); /* phone: the page is pushed down by exactly the height of the menu */ this.setState({ menu: !this.state.menu }); }, menuOn: s.menu ? 'true' : 'false', setEn: () => this.setState({ lang: 'en' }), setPl: () => this.setState({ lang: 'pl' }), enCls: s.lang === 'en' ? 'is-on' : '', plCls: s.lang === 'pl' ? 'is-on' : '', enOn: s.lang === 'en' ? 'true' : 'false', plOn: s.lang === 'pl' ? 'true' : 'false',
+projCur: (s.page === 'all' || (s.page === 'home' && s.cur === 'projects')) ? 'is-cur' : '' /* a project page marks no item, as in the burger menu */, projCurM: (s.page === 'all' || (s.page === 'home' && s.cur === 'projects')) ? 'is-cur' : '' /* burger menu: a project page marks no item */,
+cAbout: s.page === 'home' && s.cur === 'about' ? 'is-cur' : '', cSvc: s.page === 'home' && s.cur === 'services' ? 'is-cur' : '', cExp: s.page === 'home' && s.cur === 'experience' ? 'is-cur' : '', cCon: s.page === 'home' && s.cur === 'contact' ? 'is-cur' : '',
+menuItems: [['About', 'about'], ['What I do', 'services'], ['Projects', 'all-projects'], ['How I work', 'process'], ['Experience', 'experience'], ['Contact', 'contact']].map(([l, id], k) => ({ label: l, href: '#' + id, n: '0' + (k + 1), nCls: '', cls: '' })),
+origin: s.origin, startProj: s.startProj, startNo: s.startNo,
+isHome: s.page === 'home', isAll: s.page === 'all', isProj: s.page === 'project',
+no: s.no,
+intro: !s.homeSeen,
+mz: 1.16, mx: -0.5, my: -6
+};
+}
+}
+</script>
+</body>
+</html>
