@@ -444,6 +444,8 @@ html,body{background:#1A1A19}
 .x .xtop .xng:first-child{grid-column:1;justify-self:end;margin-right:1.2em}
 .x .xtop .xng:last-child{grid-column:3;justify-self:start;margin-left:1.2em}}
 /*/navx*/
+/* phones: no blue box flashes over a tapped link or button */
+html,body,a,button,[role=button],label,summary{-webkit-tap-highlight-color:transparent}
 /*grain*/
 /* film grain in the page and hero backgrounds only: photos and text stay clean */
 .x,html body .x{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .085 -.016'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E") !important;background-repeat:repeat !important}
