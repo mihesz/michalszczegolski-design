@@ -629,6 +629,12 @@ html body .x .xsec .jr.j2 > figure + figure > .card > img,html body .x .xsec .jr
 .x .card img[style*='--rd'],.x .card video[style*='--rd']{rotate:var(--rd,0deg)}
 .x .xg .card img[style*='--r:']{rotate:var(--r,0deg)}
 @media (max-width:699px){.x .card img[style*='--rd'],.x .card video[style*='--rd']{rotate:var(--rdm,var(--rd,0deg))}.x .xg .card img[style*='--r:']{rotate:var(--rm,var(--r,0deg))}}
+/*mosaicnow*/
+html body .x .xg > figure.xr{opacity:1 !important;translate:none !important;transition:none !important}
+/*noframe*/
+html body .x .card{border:0 !important;box-shadow:none !important}
+html body .x .card > img,html body .x .card > video{outline:0 !important}
+html body .x .card{overflow:hidden !important;isolation:isolate}html body .x .card > img,html body .x .card > video{width:calc(100% + 2px) !important;height:calc(100% + 2px) !important;margin:-1px !important;max-width:none !important}
 
 
 /* ===== light theme ===== */
