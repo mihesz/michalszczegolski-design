@@ -515,6 +515,19 @@ html body .he.he.he.he.he.he.he.he.he.he-nth .he-top{background:url("data:image/
 @media (max-width:699px){.x .xft{display:flex !important;justify-content:space-between;align-items:baseline;gap:16px}.x .xft > *{margin:0 !important}}
 /*/footrow*/
 
+/*burger2*/
+/* the menu button is two level lines; opening, they meet in the middle and then turn into an X with a small overshoot, and closing runs the same steps backwards */
+html body .x .xb i:nth-child(n+3){display:none !important}
+html body .x .xb i{left:6px !important;width:22px !important;height:2px !important;border-radius:1px;opacity:1 !important;scale:1 !important;translate:0 0;rotate:0deg;transition:rotate .24s cubic-bezier(.5,0,.5,1),translate .26s cubic-bezier(.5,0,.2,1) .2s !important}
+html body .x .xb i:nth-child(1){top:9px !important}
+html body .x .xb i:nth-child(2){top:15px !important}
+html body .x.m-open .xb i{transition:translate .22s cubic-bezier(.5,0,.5,1),rotate .44s cubic-bezier(.3,1.45,.45,1) .2s !important}
+html body .x.m-open .xb i:nth-child(1){translate:0 3px !important;rotate:45deg !important}
+html body .x.m-open .xb i:nth-child(2){translate:0 -3px !important;rotate:-45deg !important}
+html body .hxm .xb::before{inset:-9px !important}
+@media (prefers-reduced-motion:reduce){html body .x.x .xb i{transition:none !important}}
+/*/burger2*/
+
 </style>
 </helmet>
 <!-- proposal: Studio X style. Not on the site. -->
