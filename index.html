@@ -1018,12 +1018,12 @@ function xdeco(sv){[].forEach.call(sv.querySelectorAll('g.xr text'),function(tx)
 function fin(s,ndy){var top=document.querySelector('.he-nth .he-top'),h=top.querySelector('h1.he-word'),sv=top.querySelector('svg.xwall');
  h.style.setProperty('opacity','0','important');h.style.removeProperty('translate');
  var ap=function(rev){sv.innerHTML=s;xdeco(sv);dy=ndy;var rs=xsplit(sv);if(!rev){rs.forEach(function(r){r.style.opacity='1'});return}var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,rot=!!sv.querySelector('g[clip-path]'),X=(rot?(window.innerHeight||800):(window.innerWidth||1200))*1.1;
-  hdIn(RM);var T0=RM?0:520;
+  hdIn(RM);var T0=RM?0:380;
   rs.forEach(function(el,i){el.style.opacity='1';if(RM)return;var d=rot?(1):(i%2?1:-1),tf=rot?'translate3d(0,'+(d*X)+'px,0)':'translate3d('+(d*X)+'px,0,0)';el.style.willChange='transform';try{var an=el.animate([{transform:tf},{transform:'translate3d(0,0,0)'}],{duration:1100,delay:T0+i*150,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'});an.onfinish=function(){el.style.willChange=''}}catch(e){}});
-  h.classList.add('xw-in');setTimeout(function(){var ly=top.querySelector('.ly');document.documentElement.classList.add('xw-go');if(ly&&!RM)ly.getAnimations().forEach(function(a){if(a.animationName==='xlyIn'||a.animationName==='lyIdle'){a.currentTime=0;a.play()}});tipIn()},RM?0:T0+rs.length*150+900)};
+  h.classList.add('xw-in');setTimeout(function(){var ly=top.querySelector('.ly');document.documentElement.classList.add('xw-go');if(ly&&!RM)ly.getAnimations().forEach(function(a){if(a.animationName==='xlyIn'||a.animationName==='lyIdle'){a.currentTime=0;a.play()}});tipIn()},RM?0:T0+rs.length*150+300)};
  if(shown){if(s!==last){last=s;ap(false)}return}
- if(!document.documentElement.classList.contains('xw-ready')||performance.now()-(window.__xwR||0)<350)return;
- if(s===last){if(++same>=3){shown=true;ap(true)}}else{same=0;last=s}
+ if(!document.documentElement.classList.contains('xw-ready')||performance.now()-(window.__xwR||0)<100)return;
+ if(s===last){if(++same>=2){shown=true;ap(true)}}else{same=0;last=s}
 }
 function tipIn(){var top=document.querySelector('.he-nth .he-top'),cd=top&&top.querySelector('.ly-card'),lt=cd&&cd.querySelector('.ly-top'),ph=cd&&cd.querySelector('.ly-photo'),ph2=window.matchMedia('(max-width: 699px)').matches,tp;if(!cd)return;
  if(ph2){tp=top.querySelector('.ly-tip:not(.xw-tipd)');if(!tp)return;if(tp.parentNode!==cd)cd.appendChild(tp)}else{tp=cd.querySelector('.xw-tipd');if(!tp){tp=document.createElement('span');tp.className='he-m ly-tip on xw-tipd';tp.setAttribute('aria-hidden','true');tp.textContent='Click to flip';cd.appendChild(tp)}}tp.classList.add('xw-tip');
