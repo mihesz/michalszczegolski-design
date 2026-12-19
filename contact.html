@@ -686,7 +686,7 @@ html body .x .xh.xh .xvr .xlang{line-height:1}
 html body .x .xpl.lime{transition:background-color .2s ease,border-color .2s ease,color .2s ease,scale .15s ease}
 .x .xh .xcta:focus-visible{outline:2px solid #0A0A0A;outline-offset:3px}
 @media (max-width:1099px){html body .x .xh.xh .xvr nav.xtop,html body .x .xh.xh .xvr .xlang{display:none !important}.x .xh .xvr{gap:0;margin-right:14px}.x .xh .xcta{font-size:13px;padding:.78em 1.1em;margin:0}}
-.x.xv-contact{min-height:100vh;display:flex;flex-direction:column}
+.x.xv-contact{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:clip}/* the background layer keeps the height of a longer page; clipped here so nothing scrolls below the footer */
 .x.xv-contact>.xct{flex:1 1 auto;align-content:center}
 .x.xv-contact>.xct{border-top:0 !important}
 .x.xv-contact>.xct::before{content:none !important}
