@@ -671,20 +671,30 @@ html body .he.he.he.he.he.he.he.he.he.he.he.he.he.he.he.he.he-nth .ly-card .ly-p
 </style>
 <style>
 /*xv2sub*/
-.x .xh .xvr{display:flex;align-items:center;justify-self:end;gap:2.4em;position:relative;z-index:3}
+.x .xh .xvr{display:flex;align-items:center;justify-self:end;gap:calc(2.3em + 8px);position:relative;z-index:3;font:500 clamp(13px,.85vw,17px)/1 var(--fx)}
 html body .x .xh .xvr nav.xtop{position:relative !important;left:auto !important;right:auto !important;top:auto !important;translate:none !important;display:flex !important;grid-template-columns:none !important;pointer-events:auto !important}
 html body .x .xh .xvr nav.xtop .xng{margin:0 !important}
-.x .xh .xcta{display:inline-flex;align-items:center;white-space:nowrap;background:#C5FF1F;color:#0A0A0A !important;-webkit-text-fill-color:#0A0A0A;border-radius:999px;padding:.82em 1.3em;font:500 clamp(13px,.85vw,17px)/1 'Space Grotesk',sans-serif;text-decoration:none;transition:background-color .2s ease,color .2s ease,scale .15s ease;-webkit-tap-highlight-color:transparent}
+/* one system for the bar: every item is a pill of the same height (padding .8em 1.15em), 8px between pills */
+html body .x .xh.xh .xvr nav.xtop::before{content:none !important;display:none !important}
+html body .x .xh .xvr nav.xtop a{padding:.8em 1.15em !important;margin:-.8em -1.15em !important;border-radius:999px;line-height:1;transition:background-color .2s ease,color .2s ease,scale .15s ease}
+html.xscr2 body .x .xh .xvr nav.xtop a:not(.xcur):not(:hover):not(:active){background:rgba(250,250,250,.95);-webkit-backdrop-filter:blur(24px) saturate(1.3) brightness(1.04);backdrop-filter:blur(24px) saturate(1.3) brightness(1.04)}
+html body .x .xh.xh .xvr .xlang{line-height:1}
+.x .xh .xcta{display:inline-flex;align-items:center;white-space:nowrap;background:#C5FF1F;color:#0A0A0A !important;-webkit-text-fill-color:#0A0A0A;border-radius:999px;padding:.8em 1.15em;margin:-.8em 0 -.8em -1.15em;font:500 1em/1 'Space Grotesk',sans-serif;text-decoration:none;transition:background-color .2s ease,color .2s ease,scale .15s ease;-webkit-tap-highlight-color:transparent}
 /* lime buttons, one system: black with white text under the pointer, pressed a little smaller */
 @media (hover:hover){.x .xh .xcta:hover,html body .x .xpl.lime:hover{background:#161616 !important;border-color:#161616 !important;color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF}}
 .x .xh .xcta:active,html body .x .xpl.lime:active{background:#161616 !important;border-color:#161616 !important;color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF;scale:.96}
 html body .x .xpl.lime{transition:background-color .2s ease,border-color .2s ease,color .2s ease,scale .15s ease}
 .x .xh .xcta:focus-visible{outline:2px solid #0A0A0A;outline-offset:3px}
-@media (max-width:1099px){html body .x .xh.xh .xvr nav.xtop,html body .x .xh.xh .xvr .xlang{display:none !important}.x .xh .xvr{gap:0;margin-right:14px}.x .xh .xcta{font-size:13px;padding:.78em 1.1em}}
+@media (max-width:1099px){html body .x .xh.xh .xvr nav.xtop,html body .x .xh.xh .xvr .xlang{display:none !important}.x .xh .xvr{gap:0;margin-right:14px}.x .xh .xcta{font-size:13px;padding:.78em 1.1em;margin:0}}
 .x.xv-contact{min-height:100vh;display:flex;flex-direction:column}
 .x.xv-contact>.xct{flex:1 1 auto;align-content:center}
 .x.xv-contact>.xct{border-top:0 !important}
 .x.xv-contact>.xct::before{content:none !important}
+/* buttons, one system: every pill turns black with white text under the pointer and gets a little smaller when pressed; text links thicken their underline */
+html body .x .xpl{transition:background-color .2s ease,border-color .2s ease,color .2s ease,scale .15s ease}
+@media (hover:hover){html body .x .xpl:not(.lime):hover{background:#161616 !important;border-color:#161616 !important;color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF}html body .x a.u:hover{text-decoration-thickness:2px}}
+html body .x .xpl:not(.lime):active{background:#161616 !important;border-color:#161616 !important;color:#FFFFFF !important;-webkit-text-fill-color:#FFFFFF;scale:.96}
+html body .x a.u{text-decoration-thickness:1px;text-underline-offset:.18em;transition:text-decoration-thickness .15s ease}
 </style>
 </helmet>
 <!-- proposal: Studio X style. Not on the site. -->
@@ -729,7 +739,7 @@ function mono(){[].forEach.call(document.querySelectorAll('.xh a.xid'),function(
  var draw=function(){sa.textContent=A.slice(0,Math.min(k,A.length));sb.textContent=B.slice(0,Math.min(k,B.length))};
  var go=function(dir){clearInterval(iv);if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){k=dir>0?K:0;draw();return}iv=setInterval(function(){k+=dir;if(k<=0||k>=K){k=Math.max(0,Math.min(K,k));clearInterval(iv)}draw()},36)};
  n.__go=go;a.addEventListener('mouseenter',function(){go(1)});a.addEventListener('mouseleave',function(){if(!n.classList.contains('open'))go(-1)});a.addEventListener('focus',function(){go(1)});a.addEventListener('blur',function(){go(-1)});})}
-var T;addEventListener('pointerup',function(e){if(e.pointerType==='mouse')return;var a=e.target&&e.target.closest&&e.target.closest('.xh a.xid');if(!a)return;var n=a.querySelector('.xmn');if(n&&n.__go&&!n.classList.contains('open')){e.preventDefault();n.classList.add('open');n.__go(1);a.__blk=1;clearTimeout(T);T=setTimeout(function(){n.classList.remove('open');n.__go(-1);a.__blk=0},2600)}},true);
+var T;addEventListener('pointerup',function(e){if(e.pointerType==='mouse')return;var a=e.target&&e.target.closest&&e.target.closest('.xh a.xid');if(!a)return;var n=a.querySelector('.xmn');if(n&&n.__go&&!n.classList.contains('open')){e.preventDefault();n.classList.add('open');n.__go(1);a.__blk=0;clearTimeout(T);T=setTimeout(function(){n.classList.remove('open');n.__go(-1);a.__blk=0},2600)}},true);
 addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('.xh a.xid');if(a&&a.__blk&&window.matchMedia('(hover:none)').matches){e.preventDefault();a.__blk=0}},true);
 function pill(){var nv=document.querySelector('.xh nav.xtop');if(!nv)return;var ls=[].slice.call(nv.querySelectorAll('.xng a')).filter(function(x){return x.getBoundingClientRect().width>0});if(!ls.length)return;var nr=nv.getBoundingClientRect(),f=ls[0].getBoundingClientRect(),l=ls[ls.length-1].getBoundingClientRect(),rg=document.createRange();rg.selectNodeContents(ls[0]);var tx=rg.getBoundingClientRect(),lg=document.querySelector('.xh a.xid'),pad=8;if(lg){var r2=document.createRange();r2.selectNodeContents(lg);var lt=r2.getBoundingClientRect();}nv.style.setProperty('--pl',(f.left-nr.left)+'px');nv.style.setProperty('--pw',(l.right-f.left)+'px');nv.style.setProperty('--pt',(tx.top-nr.top-pad)+'px');nv.style.setProperty('--ph',(tx.height+2*pad)+'px');nv.classList.add('xpok')}
 function scr(){var y=window.scrollY||document.documentElement.scrollTop||0;var sc=document.querySelector('.ff-screen');if(sc&&sc.scrollTop>y)y=sc.scrollTop;d.classList.toggle('xscr2',y>40)}
