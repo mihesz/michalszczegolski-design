@@ -780,7 +780,7 @@ html.xvt-out body{transition:opacity .26s ease !important;opacity:0 !important}
 @media (prefers-reduced-motion:reduce){html.xvt-in body .x:not(#zq){animation:none}}
 </style>
 <script>/*xvt*//* one way of moving between pages: a project opens from its thumbnail, which grows to fill the screen and settles into the project's first picture; every other link fades the page out and the next one in */(function(){
- var D=document.documentElement,CAN=/\.dc\.html$/.test(location.pathname)||window.top!==window,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,HOME=/\/(index\.html)?$/.test(location.pathname);
+ var EMB=window.top!==window&&/[?&]xp=1/.test(location.search),D=document.documentElement,CAN=/\.dc\.html$/.test(location.pathname)||(window.top!==window&&!EMB),RM=matchMedia('(prefers-reduced-motion: reduce)').matches,HOME=/\/(index\.html)?$/.test(location.pathname);
  function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
  function px(n){return n.toFixed(1)+'px'}
  function layer(src,r,rad,op,tf,to){var ov=document.createElement('div');ov.className='xvt-ov';ov.setAttribute('aria-hidden','true');var bg=document.createElement('div');bg.className='bg';var w=document.createElement('div');w.className='w';var im=new Image();im.decoding='sync';im.src=src;if(op)im.style.objectPosition=op;if(tf&&tf!=='none'){im.style.transform=tf;im.style.transformOrigin=to||'50% 50%'}w.appendChild(im);ov.appendChild(bg);ov.appendChild(w);w.style.left=px(r.left);w.style.top=px(r.top);w.style.width=px(r.width);w.style.height=px(r.height);w.style.borderRadius=rad||'0px';D.appendChild(ov);return {ov:ov,bg:bg,w:w,im:im}}
@@ -790,11 +790,38 @@ html.xvt-out body{transition:opacity .26s ease !important;opacity:0 !important}
   L.bg.animate([{opacity:0},{opacity:1}],{duration:520,easing:'ease',fill:'forwards'});
   L.w.animate([{left:px(r0.left),top:px(r0.top),width:px(r0.width),height:px(r0.height),borderRadius:pr},{left:'0px',top:'0px',width:px(f.width),height:px(f.height),borderRadius:'0px'}],{duration:T,easing:E,fill:'forwards'});
   if(cs.transform&&cs.transform!=='none')L.im.animate([{transform:cs.transform},{transform:'none'}],{duration:T,easing:E,fill:'forwards'});
-  var gone=false,go=function(){if(gone)return;gone=true;location.href=href};setTimeout(go,T+40)};
+  var gone=false,go=function(){if(gone)return;gone=true;if(window.__xvtThen){var th=window.__xvtThen;window.__xvtThen=null;th(L)}else location.href=href};setTimeout(go,T+40)};
  /* every other link: the page fades out, the next fades in */
+ document.addEventListener('click',function(e){if(!EMB||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target)return;var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}if(u.origin!==location.origin)return;e.preventDefault();e.stopImmediatePropagation();try{parent.__xpNav(u.href)}catch(x){top.location.href=u.href}},true);
  document.addEventListener('click',function(e){if(CAN||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}if(u.origin!==location.origin||!/(\.html|\/)$/.test(u.pathname))return;if(u.pathname===location.pathname&&u.search===location.search)return;e.preventDefault();ss('xnav','1');if(RM){location.href=u.href;return}D.classList.add('xvt-out');setTimeout(function(){location.href=u.href},260)});
+ /* on the home page a project opens over the gallery without leaving it: the thumbnail grows to fill the screen, the project page fades in on top in a frame, and closing it shows the gallery exactly as it was */
+ if(HOME&&!CAN){var XP=null,toHero=false,old=document.title;
+  window.__xpOpen=function(href,im){if(RM||XP){location.href=href;return}var u=new URL(href,location.href);u.searchParams.set('xp','1');
+   /* the frame loads hidden while the picked card lifts out of the grid and the rest of the gallery greys out; once the project is ready the card flies into the project's first picture, like Nika */
+   var f=document.createElement('iframe');f.className='xp-f';f.title='Project';f.style.cssText='position:fixed;inset:0;width:100%;height:100%;border:0;z-index:2147482990;background:transparent;opacity:0;pointer-events:none';
+   var ph=im.parentElement,r0=ph.getBoundingClientRect(),cs=getComputedStyle(im),pr=getComputedStyle(ph).borderRadius,src=im.currentSrc||im.src;
+   var L=layer(src,r0,pr,cs.objectPosition,cs.transform,cs.transformOrigin);L.bg.style.background='#E6E6E6';L.bg.style.opacity='0';
+   L.bg.animate([{opacity:0},{opacity:.92}],{duration:520,easing:'ease',fill:'forwards'});
+   L.w.style.boxShadow='0 30px 60px -30px rgba(0,0,0,.35)';L.w.animate([{transform:'scale(1)'},{transform:'scale(1.04)'}],{duration:380,easing:'cubic-bezier(.2,.8,.2,1)',fill:'forwards'});
+   D.appendChild(f);f.src=u.href;try{history.pushState({xp:1},'',href)}catch(x){}XP={f:f};
+   var t0=performance.now(),done=false,fail=function(){if(done)return;done=true;location.href=href};
+   var seek=function(){if(done)return;var d=null;try{d=f.contentDocument}catch(x){}var fig=d&&d.querySelector('main figure'),c=fig&&fig.querySelector('.card'),ci=c&&c.querySelector('img');
+    if(!ci||!ci.complete||!c.getBoundingClientRect().width||d.readyState==='loading'){if(performance.now()-t0<4000){requestAnimationFrame(seek);return}fail();return}
+    done=true;try{d.documentElement.classList.add('xscr2')}catch(x){}fig.style.setProperty('transition','none','important');fig.classList.add('in');
+    var r=c.getBoundingClientRect(),rad=getComputedStyle(c).borderRadius,E='cubic-bezier(.65,0,.2,1)',T=760,w0=L.w.getBoundingClientRect();
+    L.w.getAnimations().forEach(function(a){a.cancel()});L.w.style.transform='none';
+    L.w.animate([{left:px(w0.left),top:px(w0.top),width:px(w0.width),height:px(w0.height),borderRadius:pr},{left:px(r.left),top:px(r.top),width:px(r.width),height:px(r.height),borderRadius:rad}],{duration:T,easing:E,fill:'forwards'});
+    if(cs.transform&&cs.transform!=='none')L.im.animate([{transform:cs.transform,objectPosition:cs.objectPosition},{transform:'none',objectPosition:'50% 50%'}],{duration:T,easing:E,fill:'forwards'});
+    setTimeout(function(){f.style.transition='opacity .32s ease';f.style.opacity='1';f.style.pointerEvents='auto';try{document.title=d.title}catch(x){}
+     setTimeout(function(){L.ov.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'}).onfinish=function(){L.ov.remove();fig.style.removeProperty('transition')};try{f.contentWindow.focus()}catch(x){}},340)},T-80)};
+   requestAnimationFrame(seek)};
+  var close=function(then){if(!XP)return;var f=XP.f;XP=null;document.title=old;f.style.pointerEvents='none';var a=f.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(28px)'}],{duration:440,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});a.onfinish=function(){f.remove();if(then)then()}};
+  window.__xpNav=function(href){var u=new URL(href,location.href);if(u.origin===location.origin&&/\/(index\.html)?$/.test(u.pathname)){var hero=u.hash!=='#projects';if(history.state&&history.state.xp){toHero=hero;history.back()}else{try{history.replaceState(null,'',location.pathname+'#projects')}catch(x){}close(hero?function(){window.__xv2back&&window.__xv2back()}:null)}return}ss('xnav','1');D.classList.add('xvt-out');setTimeout(function(){location.href=u.href},260)};
+  addEventListener('popstate',function(e){var st=e.state&&e.state.xp;if(XP&&!st){var h=toHero;toHero=false;close(h?function(){window.__xv2back&&window.__xv2back()}:null)}else if(!XP&&st)location.reload()});
+ }
  addEventListener('pageshow',function(e){if(!e.persisted)return;D.classList.remove('xvt-out');[].forEach.call(document.querySelectorAll('.xvt-ov'),function(o){o.remove()})});
  /* arriving */
+ if(EMB){var kp=function(){if(!D.classList.contains('xscr2'))D.classList.add('xscr2')};kp();new MutationObserver(kp).observe(D,{attributes:true,attributeFilter:['class']})}
  var t=ss('xvt');ss('xvt',null);var nav=ss('xnav');ss('xnav',null);
  if(t&&!HOME&&!CAN){var d={};try{d=JSON.parse(t)}catch(e){}if(d.src){var L=layer(d.src,full(),'0px');var t0=performance.now(),seek=function(){var fig=document.querySelector('main figure'),c=fig&&fig.querySelector('.card'),ci=c&&c.querySelector('img');if(!ci||!ci.getBoundingClientRect().width||(!ci.complete&&performance.now()-t0<1500)){if(performance.now()-t0<3000){requestAnimationFrame(seek);return}L.ov.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=function(){L.ov.remove()};return}
    fig.style.setProperty('transition','none','important');fig.classList.add('in');fig.style.setProperty('opacity','0','important');
