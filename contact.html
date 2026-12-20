@@ -704,6 +704,7 @@ html body .x a.u{text-decoration-thickness:1px;text-underline-offset:.18em;trans
 @media (max-width:699px){.x .xbk{right:auto;left:50%;translate:-50% 0;bottom:calc(16px + env(safe-area-inset-bottom,0px));height:48px;padding:0 22px;font-size:15px;white-space:nowrap}}
 /*logosize*/@media (min-width:700px){:is(.ae-bar-in>a[href="index.html"],.ae-bar-in>a[href="index.html"],.ae-bar-in>a[href="index.html"],.hxm a.xid,.xh a.xid):not(#zq):not(#zq):not(#zr){font-size:clamp(17px,1.12vw,23px) !important;letter-spacing:-.01em !important;line-height:1 !important;padding-top:.46em !important;padding-bottom:.46em !important;margin-top:-.46em !important;margin-bottom:-.46em !important}}
 @media (max-width:699px){.x .xh .xvr .xcta:not(#zq){display:none !important}}
+html body .x .xh .xvr nav.xtop .xng a+a:not(#zq){margin-left:calc(-1.15em + 7px) !important}
 </style>
 </helmet>
 <!-- proposal: Studio X style. Not on the site. -->
@@ -758,6 +759,40 @@ function enter(){var RM=window.matchMedia&&window.matchMedia('(prefers-reduced-m
  [[L,-1],[R,1]].forEach(function(g){g[0].forEach(function(e,i){try{var r=e.getBoundingClientRect(),dx=g[1]<0?-(r.right+24):(W-r.left+24);e.animate([{transform:'translateX('+dx.toFixed(1)+'px)'},{transform:'translateX(0)'}],{duration:1300,delay:60+i*80,easing:'cubic-bezier(.25,.6,.3,1)',fill:'backwards'})}catch(err){}})})}
 function init(){if(!document.querySelector('.xh')){return setTimeout(init,100)}mono();scr();enter();setTimeout(pill,1700);setTimeout(pill,3200);try{document.fonts.ready.then(function(){pill()})}catch(e){}addEventListener('resize',function(){setTimeout(pill,120)})}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>
+<style>/*xvt*/
+@keyframes xvtIn{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+html.xvt-in body .x:not(#zq){animation:xvtIn .7s cubic-bezier(.2,.8,.2,1) both}
+html.xvt-out body{transition:opacity .26s ease !important;opacity:0 !important}
+.xvt-ov{position:fixed;inset:0;z-index:2147483000;pointer-events:none}
+.xvt-ov>.bg{position:absolute;inset:0;background:#ECECEC}
+.xvt-ov>.w{position:absolute;overflow:hidden;will-change:left,top,width,height}
+.xvt-ov>.w>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:reduce){html.xvt-in body .x:not(#zq){animation:none}}
+</style>
+<script>/*xvt*//* one way of moving between pages: a project opens from its thumbnail, which grows to fill the screen and settles into the project's first picture; every other link fades the page out and the next one in */(function(){
+ var D=document.documentElement,CAN=/\.dc\.html$/.test(location.pathname)||window.top!==window,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,HOME=/\/(index\.html)?$/.test(location.pathname);
+ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
+ function px(n){return n.toFixed(1)+'px'}
+ function layer(src,r,rad,op,tf,to){var ov=document.createElement('div');ov.className='xvt-ov';ov.setAttribute('aria-hidden','true');var bg=document.createElement('div');bg.className='bg';var w=document.createElement('div');w.className='w';var im=new Image();im.decoding='sync';im.src=src;if(op)im.style.objectPosition=op;if(tf&&tf!=='none'){im.style.transform=tf;im.style.transformOrigin=to||'50% 50%'}w.appendChild(im);ov.appendChild(bg);ov.appendChild(w);w.style.left=px(r.left);w.style.top=px(r.top);w.style.width=px(r.width);w.style.height=px(r.height);w.style.borderRadius=rad||'0px';D.appendChild(ov);return {ov:ov,bg:bg,w:w,im:im}}
+ var full=function(){return {left:0,top:0,width:innerWidth,height:innerHeight}};
+ window.__xvtGo=function(href,im){if(CAN||RM){location.href=href;return}var r=im.getBoundingClientRect(),ph=im.parentElement,cs=getComputedStyle(im),pr=ph?getComputedStyle(ph).borderRadius:'0px';var src=im.currentSrc||im.src,L=layer(src,ph?ph.getBoundingClientRect():r,pr,cs.objectPosition,cs.transform,cs.transformOrigin);ss('xvt',JSON.stringify({src:src}));
+  var r0=ph?ph.getBoundingClientRect():r,f=full(),E='cubic-bezier(.7,0,.16,1)',T=720;
+  L.bg.animate([{opacity:0},{opacity:1}],{duration:520,easing:'ease',fill:'forwards'});
+  L.w.animate([{left:px(r0.left),top:px(r0.top),width:px(r0.width),height:px(r0.height),borderRadius:pr},{left:'0px',top:'0px',width:px(f.width),height:px(f.height),borderRadius:'0px'}],{duration:T,easing:E,fill:'forwards'});
+  if(cs.transform&&cs.transform!=='none')L.im.animate([{transform:cs.transform},{transform:'none'}],{duration:T,easing:E,fill:'forwards'});
+  var gone=false,go=function(){if(gone)return;gone=true;location.href=href};setTimeout(go,T+40)};
+ /* every other link: the page fades out, the next fades in */
+ document.addEventListener('click',function(e){if(CAN||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}if(u.origin!==location.origin||!/(\.html|\/)$/.test(u.pathname))return;if(u.pathname===location.pathname&&u.search===location.search)return;e.preventDefault();ss('xnav','1');if(RM){location.href=u.href;return}D.classList.add('xvt-out');setTimeout(function(){location.href=u.href},260)});
+ addEventListener('pageshow',function(e){if(!e.persisted)return;D.classList.remove('xvt-out');[].forEach.call(document.querySelectorAll('.xvt-ov'),function(o){o.remove()})});
+ /* arriving */
+ var t=ss('xvt');ss('xvt',null);var nav=ss('xnav');ss('xnav',null);
+ if(t&&!HOME&&!CAN){var d={};try{d=JSON.parse(t)}catch(e){}if(d.src){var L=layer(d.src,full(),'0px');var t0=performance.now(),seek=function(){var fig=document.querySelector('main figure'),c=fig&&fig.querySelector('.card'),ci=c&&c.querySelector('img');if(!ci||!ci.getBoundingClientRect().width||(!ci.complete&&performance.now()-t0<1500)){if(performance.now()-t0<3000){requestAnimationFrame(seek);return}L.ov.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=function(){L.ov.remove()};return}
+   fig.style.setProperty('transition','none','important');fig.classList.add('in');fig.style.setProperty('opacity','0','important');
+   var r=c.getBoundingClientRect(),rad=getComputedStyle(c).borderRadius,E='cubic-bezier(.22,.9,.24,1)',T=820;
+   L.bg.animate([{opacity:1},{opacity:0}],{duration:640,delay:120,easing:'ease',fill:'forwards'});
+   L.w.animate([{left:'0px',top:'0px',width:px(innerWidth),height:px(innerHeight),borderRadius:'0px'},{left:px(r.left),top:px(r.top),width:px(r.width),height:px(r.height),borderRadius:rad}],{duration:T,easing:E,fill:'forwards'}).onfinish=function(){fig.style.removeProperty('opacity');L.w.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'}).onfinish=function(){L.ov.remove();fig.style.removeProperty('transition')}}};requestAnimationFrame(seek)}}
+ else if(nav&&!HOME&&!RM&&!CAN)D.classList.add('xvt-in');
 })();</script>
 <script>/*hbsnap*/(function(){function s(){var d=window.devicePixelRatio||1;document.querySelectorAll('.xb i').forEach(function(i){i.style.marginTop='';i.style.height='';var cs=getComputedStyle(i);if((cs.transform&&cs.transform!=='none')||(cs.scale&&cs.scale!=='none'&&cs.scale!=='1')||(cs.rotate&&cs.rotate!=='none'&&cs.rotate!=='0deg'))return;var ch=parseFloat(cs.height),cw=parseFloat(cs.width);if(cw>ch&&ch>0&&ch<4){var hh=Math.max(1,Math.round(ch*d))/d;if(Math.abs(hh-ch)>.001)i.style.setProperty('height',hh.toFixed(4)+'px','important')}var y=i.getBoundingClientRect().top*d;var o=(Math.round(y)-y)/d;if(Math.abs(o)>.001)i.style.setProperty('margin-top',o.toFixed(4)+'px','important');});}function q(){requestAnimationFrame(s)}addEventListener('load',function(){q();setTimeout(q,600);setTimeout(q,1800)});addEventListener('resize',q);var sr=0;addEventListener('scroll',function(){if(!sr){sr=1;setTimeout(function(){sr=0;q()},120)}},{passive:true});document.addEventListener('animationend',q,true);document.addEventListener('transitionend',function(e){if(e.target&&e.target.closest&&e.target.closest('.xb, header, .hxm, .ae-bar'))q()},true);try{matchMedia('(resolution:'+devicePixelRatio+'dppx)').addEventListener('change',q)}catch(e){}})();</script>
 </body>

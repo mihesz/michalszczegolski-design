@@ -1078,12 +1078,12 @@ function init(){var top=document.querySelector('.he-nth .he-top');if(!top||!docu
  var NC,MID,K,ROWS,N=20,SI,items,lay,probe,pool={},kz,fb,ph=null,r0=null,M={},fil='all';
  var panX=0,panY=0,vx=0,vy=0,drag=null,moved=false,inert=false;
   /* first visit only: the grid shows how it moves (a slow diagonal sway) under a small "drag to explore" note */
-  var hinted=false,atEnd=function(){return getS()>=sc.scrollHeight-sc.clientHeight-2};var hint=function(){if(hinted)return;var seen=0;try{seen=localStorage.getItem('xghint4')}catch(e){}if(/[?&]hint\b/.test(location.search))seen=0;/* ?hint in the address shows it again, for checking */if(seen||!atEnd()||matchMedia('(prefers-reduced-motion: reduce)').matches)return;hinted=true;try{localStorage.setItem('xghint4','1')}catch(e){}
+  var DM={};var hinted=false,atEnd=function(){return getS()>=sc.scrollHeight-sc.clientHeight-2};var hint=function(){if(hinted)return;var seen=0;try{seen=localStorage.getItem('xghint4')}catch(e){}if(/[?&]hint\b/.test(location.search))seen=0;/* ?hint in the address shows it again, for checking */if(seen||!atEnd()||matchMedia('(prefers-reduced-motion: reduce)').matches)return;hinted=true;DM.hintOn=1;try{localStorage.setItem('xghint4','1')}catch(e){}
    var tch=matchMedia('(hover: none)').matches,pl=document.createElement('div');pl.setAttribute('aria-hidden','true');
    pl.style.cssText='position:absolute;left:50%;top:50%;translate:-50% -50%;z-index:30;display:flex;align-items:center;gap:.7em;padding:.95em 1.35em;border-radius:999px;background:#FAFAFA;color:#161616;font:500 15px/1 "Space Grotesk",sans-serif;white-space:nowrap;pointer-events:none;opacity:0;scale:.92;transition:opacity .45s ease,scale .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 18px 40px -16px rgba(0,0,0,.45)';
    pl.innerHTML='<svg viewBox="0 0 30 30" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3v24M3 15h24M11.5 6.5 15 3l3.5 3.5M11.5 23.5 15 27l3.5-3.5M6.5 11.5 3 15l3.5 3.5M23.5 11.5 27 15l-3.5 3.5"/></svg><span>'+(tch?'Swipe to explore':'Drag or scroll to explore')+'</span>';var ov=document.createElement('div');ov.setAttribute('aria-hidden','true');ov.style.cssText='position:absolute;inset:0;z-index:60;background:rgba(10,10,10,.5);opacity:0;transition:opacity .5s ease;pointer-events:none';pl.style.top='calc(50% + 78px)';var fg=document.createElement('div');fg.style.cssText='position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;background:rgba(250,250,250,.28);box-shadow:inset 0 0 0 2px #FAFAFA,0 0 0 10px rgba(250,250,250,.12);will-change:transform;scale:1.25;opacity:0;transition:scale .35s cubic-bezier(.2,.8,.2,1),opacity .35s ease';ov.appendChild(fg);ov.appendChild(pl);top.appendChild(ov);setTimeout(function(){fg.style.opacity='1';fg.style.scale='1'},250);
    requestAnimationFrame(function(){ov.style.opacity='1';pl.style.opacity='1';pl.style.scale='1'});
-   var A=Math.min(innerWidth,innerHeight)*.16,D0=3400,t0=0,px=0,py=0,done=false,end=function(){if(done)return;done=true;ov.style.opacity='0';pl.style.scale='.96';setTimeout(function(){ov.remove()},550)};
+   var A=Math.min(innerWidth,innerHeight)*.16,D0=3400,t0=0,px=0,py=0,done=false,end=function(){if(done)return;done=true;ov.style.opacity='0';pl.style.scale='.96';setTimeout(function(){ov.remove();DM.hintOn=0},550)};
    var born=performance.now();var stopEv=function(ev){/* the wheel is still spinning from the way down: it must not close the hint before it has been seen */if(ev&&ev.type==='wheel'&&performance.now()-born<2600)return;if(ev&&ev.type==='keydown'&&performance.now()-born<800)return;end();removeEventListener('pointerdown',stopEv,true);removeEventListener('wheel',stopEv,true);removeEventListener('keydown',stopEv,true)};
    addEventListener('pointerdown',stopEv,{capture:true,passive:true});addEventListener('wheel',stopEv,{capture:true,passive:true});addEventListener('keydown',stopEv,true);
    var f=function(now){if(done)return;if(!atEnd()||drag){stopEv();return}if(!t0)t0=now+900;if(now<t0){requestAnimationFrame(f);return}var t=Math.min(1,(now-t0)/D0),env=Math.sin(Math.PI*t),w=Math.sin(2*Math.PI*t),nx=A*w*env,ny=A*.75*w*env;panX+=nx-px;panY+=ny-py;px=nx;py=ny;fg.style.transform='translate('+nx.toFixed(1)+'px,'+ny.toFixed(1)+'px)';kick();if(t<1)requestAnimationFrame(f);else{setTimeout(stopEv,700)}};requestAnimationFrame(f)};
@@ -1128,10 +1128,11 @@ function init(){var top=document.querySelector('.he-nth .he-top');if(!top||!docu
   var wf=(1-cl01((p-.04)/.36)).toFixed(3);if(M.wf!==wf){M.wf=wf;D.style.setProperty('--xgw',wf)}if(M.on!==on){M.on=on;D.classList.toggle('xg-on',on);if(on&&lyx)lyx.classList.remove('ly-flip')}/* in the gallery the badge is one of the cards: front side, no flip */
   var sol=p>.5;if(M.sol!==sol){M.sol=sol;D.classList.toggle('xg-solid',sol)}
   var fm=cl01((q-.82)/.18);fm=fm>0?(fm*30).toFixed(1):'';if(M.fm!==fm){M.fm=fm;var mk2=fm?'linear-gradient(to bottom,#000 calc(100% - '+fm+'%),transparent)':'';g.style.webkitMaskImage=mk2;g.style.maskImage=mk2}/* at the end the bottom of the gallery melts into the page */
-  if(V2){q=0;if(!locked&&!leaving&&sD>=T-1.5){locked=true;D.classList.add('xv2-lock');if(pend){panX=pend[0];panY=pend[1];pend=null}setTimeout(hint,520)}if(locked!==tmOn){tmOn=locked;if(locked){document.addEventListener('touchmove',tmv,{passive:false});SCW.addEventListener('wheel',whl,{passive:false})}else{document.removeEventListener('touchmove',tmv,{passive:false});SCW.removeEventListener('wheel',whl,{passive:false})}}if(leaving&&sD<T*.5)leaving=false}
+  if(V2){q=0;if(!locked&&!leaving&&sD>=T-1.5){locked=true;D.classList.add('xv2-lock');if(pend){panX=pend[0];panY=pend[1];pend=null}DM.px=panX;DM.py=panY;setTimeout(hint,520)}if(locked!==tmOn){tmOn=locked;if(locked){document.addEventListener('touchmove',tmv,{passive:false});SCW.addEventListener('wheel',whl,{passive:false})}else{document.removeEventListener('touchmove',tmv,{passive:false});SCW.removeEventListener('wheel',whl,{passive:false})}}if(leaving&&sD<T*.5)leaving=false}
   var act=V2?locked:(p>.97&&q<.9);if(M.act!==act){M.act=act;g.classList.toggle('xg-act',act);if(!act&&cur&&cur.__on){cur.__on=false;cur.classList.remove('on');g.classList.remove('xg-cc')}g.style.pointerEvents=act?'auto':'';g.style.touchAction=act?(V2?'none':'pan-y'):'';g.style.cursor=act?'grab':'';g.style.userSelect=act?'none':'';if(!act&&drag){drag=null}}
   if(inert&&!drag){var k=Math.pow(.93,dt/16);panX+=vx*dt/16;panY+=vy*dt/16;vx*=k;vy*=k;if(Math.abs(vx)<.04&&Math.abs(vy)<.04)inert=false}
   if(p<.02&&!drag){panX=panY=vx=vy=0;inert=false}
+  /* while the grid is moving the picture dims a little; it clears when the grid comes to rest */if(V2){if(!DM.dimEl){DM.dimEl=document.createElement('div');DM.dimEl.setAttribute('aria-hidden','true');DM.dimEl.style.cssText='position:absolute;inset:0;z-index:5;background:rgba(10,10,10,.3);opacity:0;transition:opacity .4s ease;pointer-events:none';top.appendChild(DM.dimEl)}var dm=Math.abs(panX-(DM.px||0))+Math.abs(panY-(DM.py||0));DM.px=panX;DM.py=panY;if(locked&&dm>.5&&!DM.hintOn){if(!DM.dim){DM.dim=1;DM.dimEl.style.transitionDuration='.25s';DM.dimEl.style.opacity='1'}clearTimeout(DM.dt);DM.dt=setTimeout(function(){DM.dim=0;DM.dimEl.style.transitionDuration='.55s';DM.dimEl.style.opacity='0'},170)}else if(!locked&&DM.dim){DM.dim=0;DM.dimEl.style.opacity='0'}}
   var ep=cl01((p-.75)/.25);ep=ep*ep*(3-2*ep);var pX=panX*ep,pY=panY*ep;
   if(r0){var rel=cl01(p/.34),U=ez(cl01(p/.42))*(r0.y+r0.h*.3+120),fly=ez(cl01((p-.14)/.66));
    var sw=Math.sin(rel*Math.PI),drop=sw*r0.h*.022*(1-fly),rot=sw*-2.4*(1-fly);
@@ -1169,7 +1170,7 @@ function init(){var top=document.querySelector('.he-nth .he-top');if(!top||!docu
  g.addEventListener('dragstart',function(e){e.preventDefault()});
  /* opening a project remembers the gallery's place and filter, so coming back lands on the same spot */
  var keep=function(){if(!V2||!locked)return;try{sessionStorage.setItem('xgst',JSON.stringify({x:Math.round(panX),y:Math.round(panY),f:fil,w:innerWidth}))}catch(x){}};
- root.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.xg-c');if(!a||moved||!V2||!locked)return;keep();if(!CAN){try{history.replaceState(null,'',location.pathname+location.search+'#projects')}catch(x){}}},true);addEventListener('pagehide',keep);
+ root.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.xg-c');if(!a||moved||!V2||!locked)return;keep();if(!CAN){try{history.replaceState(null,'',location.pathname+location.search+'#projects')}catch(x){}}},true);root.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.xg-c');if(!a||moved||!V2||!locked||CAN||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!window.__xvtGo)return;var im=a.querySelector('.ph img');if(!im)return;e.preventDefault();e.stopPropagation();window.__xvtGo(a.href,im)});addEventListener('pagehide',keep);
  /* a clear drag sign follows the pointer over the gallery (mouse only); over the filters and the back button the normal pointer returns */
  var curOn=function(on){if(!cur)return;cur.classList.toggle('on',on);g.classList.toggle('xg-cc',on);if(M.act)g.style.cursor=on?'none':'grab'};
  g.addEventListener('pointermove',function(e){if(!cur||e.pointerType!=='mouse')return;var on=!!M.act&&!inUI(e);if(on){var r=g.getBoundingClientRect();cur.style.transform='translate3d('+(e.clientX-r.left).toFixed(1)+'px,'+(e.clientY-r.top).toFixed(1)+'px,0)'}if(on!==cur.__on){cur.__on=on;curOn(on)}});
@@ -1217,7 +1218,7 @@ html.xv2.xg-on .xcue,html.xv2 .xg-on .xcue{opacity:0 !important;pointer-events:n
 @media (prefers-reduced-motion:reduce){html.xv2 .xcue i{animation:none}}
 @media (min-width:700px){html.xv2 .xcue{font-size:clamp(13px,.85vw,17px)}}
 /*phone: Let's talk lives in the menu, not in the bar*/html.xv2 .hxm header.xh>.xctw{display:none !important}
-html.xv2 body .ae-bar-in>nav.ae-nav a+a:not(#zq):not(#zq):not(#zr){margin-left:calc(1.15em + 1px) !important}
+html.xv2 body .ae-bar-in>nav.ae-nav a+a:not(#zq):not(#zq):not(#zr){margin-left:calc(1.15em + 8px) !important}
 /*arriving straight at the projects: the hero never shows*/html.xg-arr body .he-nth .he-top>:not(.xg):not(.xgbg):not(.ly):not(#zq),html.xg-arr body .he-nth .he-top .ly-strap,html.xg-arr body .he-nth .he-top .xbend,html.xg-arr body .he-nth .he-top .ly-tab{visibility:hidden !important}html.xg-arr body .he-nth .he-top .ly:not(#zq){opacity:0 !important}
 </style>
 <script>/*xv2*/(function(){var D=document.documentElement,CAN=window.top!==window;
@@ -1285,6 +1286,40 @@ html.xv2 body .ae-bar-in>nav.ae-nav a+a:not(#zq):not(#zq):not(#zr){margin-left:c
  var q=0;function later(){if(q)return;q=setTimeout(function(){q=0;run()},120)}
  function boot(){var top=document.querySelector('.he-top');if(!top){setTimeout(boot,300);return}new MutationObserver(later).observe(top,{childList:true,subtree:true});run()}
  boot();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later)
+})();</script>
+<style>/*xvt*/
+@keyframes xvtIn{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+html.xvt-in body .x:not(#zq){animation:xvtIn .7s cubic-bezier(.2,.8,.2,1) both}
+html.xvt-out body{transition:opacity .26s ease !important;opacity:0 !important}
+.xvt-ov{position:fixed;inset:0;z-index:2147483000;pointer-events:none}
+.xvt-ov>.bg{position:absolute;inset:0;background:#ECECEC}
+.xvt-ov>.w{position:absolute;overflow:hidden;will-change:left,top,width,height}
+.xvt-ov>.w>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+@media (prefers-reduced-motion:reduce){html.xvt-in body .x:not(#zq){animation:none}}
+</style>
+<script>/*xvt*//* one way of moving between pages: a project opens from its thumbnail, which grows to fill the screen and settles into the project's first picture; every other link fades the page out and the next one in */(function(){
+ var D=document.documentElement,CAN=/\.dc\.html$/.test(location.pathname)||window.top!==window,RM=matchMedia('(prefers-reduced-motion: reduce)').matches,HOME=/\/(index\.html)?$/.test(location.pathname);
+ function ss(k,v){try{if(v===undefined)return sessionStorage.getItem(k);if(v===null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v)}catch(e){return null}}
+ function px(n){return n.toFixed(1)+'px'}
+ function layer(src,r,rad,op,tf,to){var ov=document.createElement('div');ov.className='xvt-ov';ov.setAttribute('aria-hidden','true');var bg=document.createElement('div');bg.className='bg';var w=document.createElement('div');w.className='w';var im=new Image();im.decoding='sync';im.src=src;if(op)im.style.objectPosition=op;if(tf&&tf!=='none'){im.style.transform=tf;im.style.transformOrigin=to||'50% 50%'}w.appendChild(im);ov.appendChild(bg);ov.appendChild(w);w.style.left=px(r.left);w.style.top=px(r.top);w.style.width=px(r.width);w.style.height=px(r.height);w.style.borderRadius=rad||'0px';D.appendChild(ov);return {ov:ov,bg:bg,w:w,im:im}}
+ var full=function(){return {left:0,top:0,width:innerWidth,height:innerHeight}};
+ window.__xvtGo=function(href,im){if(CAN||RM){location.href=href;return}var r=im.getBoundingClientRect(),ph=im.parentElement,cs=getComputedStyle(im),pr=ph?getComputedStyle(ph).borderRadius:'0px';var src=im.currentSrc||im.src,L=layer(src,ph?ph.getBoundingClientRect():r,pr,cs.objectPosition,cs.transform,cs.transformOrigin);ss('xvt',JSON.stringify({src:src}));
+  var r0=ph?ph.getBoundingClientRect():r,f=full(),E='cubic-bezier(.7,0,.16,1)',T=720;
+  L.bg.animate([{opacity:0},{opacity:1}],{duration:520,easing:'ease',fill:'forwards'});
+  L.w.animate([{left:px(r0.left),top:px(r0.top),width:px(r0.width),height:px(r0.height),borderRadius:pr},{left:'0px',top:'0px',width:px(f.width),height:px(f.height),borderRadius:'0px'}],{duration:T,easing:E,fill:'forwards'});
+  if(cs.transform&&cs.transform!=='none')L.im.animate([{transform:cs.transform},{transform:'none'}],{duration:T,easing:E,fill:'forwards'});
+  var gone=false,go=function(){if(gone)return;gone=true;location.href=href};setTimeout(go,T+40)};
+ /* every other link: the page fades out, the next fades in */
+ document.addEventListener('click',function(e){if(CAN||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target||a.hasAttribute('download'))return;var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(x){return}if(u.origin!==location.origin||!/(\.html|\/)$/.test(u.pathname))return;if(u.pathname===location.pathname&&u.search===location.search)return;e.preventDefault();ss('xnav','1');if(RM){location.href=u.href;return}D.classList.add('xvt-out');setTimeout(function(){location.href=u.href},260)});
+ addEventListener('pageshow',function(e){if(!e.persisted)return;D.classList.remove('xvt-out');[].forEach.call(document.querySelectorAll('.xvt-ov'),function(o){o.remove()})});
+ /* arriving */
+ var t=ss('xvt');ss('xvt',null);var nav=ss('xnav');ss('xnav',null);
+ if(t&&!HOME&&!CAN){var d={};try{d=JSON.parse(t)}catch(e){}if(d.src){var L=layer(d.src,full(),'0px');var t0=performance.now(),seek=function(){var fig=document.querySelector('main figure'),c=fig&&fig.querySelector('.card'),ci=c&&c.querySelector('img');if(!ci||!ci.getBoundingClientRect().width||(!ci.complete&&performance.now()-t0<1500)){if(performance.now()-t0<3000){requestAnimationFrame(seek);return}L.ov.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'}).onfinish=function(){L.ov.remove()};return}
+   fig.style.setProperty('transition','none','important');fig.classList.add('in');fig.style.setProperty('opacity','0','important');
+   var r=c.getBoundingClientRect(),rad=getComputedStyle(c).borderRadius,E='cubic-bezier(.22,.9,.24,1)',T=820;
+   L.bg.animate([{opacity:1},{opacity:0}],{duration:640,delay:120,easing:'ease',fill:'forwards'});
+   L.w.animate([{left:'0px',top:'0px',width:px(innerWidth),height:px(innerHeight),borderRadius:'0px'},{left:px(r.left),top:px(r.top),width:px(r.width),height:px(r.height),borderRadius:rad}],{duration:T,easing:E,fill:'forwards'}).onfinish=function(){fig.style.removeProperty('opacity');L.w.animate([{opacity:1},{opacity:0}],{duration:260,fill:'forwards'}).onfinish=function(){L.ov.remove();fig.style.removeProperty('transition')}}};requestAnimationFrame(seek)}}
+ else if(nav&&!HOME&&!RM&&!CAN)D.classList.add('xvt-in');
 })();</script>
 <script>
 window.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var h=a.getAttribute('href'),m;
