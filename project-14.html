@@ -776,7 +776,7 @@ html.xhz-on body .x .xgbg:not(#zq){position:fixed !important;inset:0 !important;
 html.xhz-on body .x>.xh:not(#zq){position:fixed !important;top:0;left:0;right:0;z-index:30}
 html.xhz-on body .x>section:not(#zq),html.xhz-on body .x>footer:not(#zq){display:none !important}
 .xhz-w{position:relative;z-index:2}
-.xhz{position:sticky;top:0;height:100vh;overflow:hidden}
+.xhz{position:sticky;top:0;height:100vh;overflow:hidden;overflow:clip}
 .xhz-t{--H:calc(100vh - 222px);position:absolute;top:112px;left:0;height:var(--H);display:flex;align-items:stretch;gap:clamp(20px,1.6vw,30px);padding:0 var(--xpm,72px);will-change:transform;backface-visibility:hidden}
 .xhz-p{flex:none;height:100%;position:relative}
 .xhz-f figure:not(#zq){height:100% !important;width:calc(var(--H) * var(--ar,1.5)) !important;max-width:none !important;margin:0 !important}
@@ -841,6 +841,7 @@ html.xp-in .xhz-pg,html.xp-in .x .xbk{animation:xpInY .7s cubic-bezier(.22,.9,.2
   S={w:w,t:t,bar:bar,hint:lb.querySelector('.xb'),go:t.querySelector('.xhz-go'),mx:0,cur:0,tgt:0,raf:0};
   if(!lis){lis=true;addEventListener('scroll',read,{passive:true});addEventListener('resize',function(){setTimeout(size,60)});addEventListener('wheel',function(e){if(S&&Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.2){e.preventDefault();window.scrollBy(0,e.deltaX)}},{passive:false})}
   try{new ResizeObserver(function(){size()}).observe(t)}catch(e){}
+  /* the keyboard walks the strip too: a link that takes focus off-screen is brought into view by moving the strip, never by shifting the frame under it */t.addEventListener('focusin',function(e){if(!S)return;var el=e.target,r=el.getBoundingClientRect();if(r.left>=0&&r.right<=innerWidth)return;var x=r.left+S.cur;window.scrollTo(0,S.w.offsetTop+Math.max(0,Math.min(S.mx,x-innerWidth*.3)))});
   size();S.cur=S.tgt;tick();window.__xhzReady=true;return true}
  function size(){if(!S)return;/* every text panel stays within the height of the pictures: one that does not fit is widened until it does */[].forEach.call(S.t.querySelectorAll('.xhz-c,.xhz-i'),function(c){c.style.removeProperty('width');var w=c.getBoundingClientRect().width,mx=Math.min(innerWidth*.9,1500),n=0;var ov=function(){var r=c.getBoundingClientRect(),k=c.classList.contains('xhz-i')?c.querySelectorAll(':scope>div>*'):c.children;if(!k.length)return false;var t=1e9,b=-1e9;for(var i=0;i<k.length;i++){var q=k[i].getBoundingClientRect();if(!q.height)continue;t=Math.min(t,q.top);b=Math.max(b,q.bottom)}return t<r.top-1||b>r.bottom+1};c.classList.remove('xfit');while(ov()&&w<mx&&n++<40){w+=32;c.style.setProperty('width',w+'px','important')}/* still too tall on a short screen: the text column takes more of the width */if(ov())c.classList.add('xfit')});S.mx=Math.max(0,S.t.scrollWidth-innerWidth);S.w.style.height=(S.mx+innerHeight)+'px';read()}
  function read(){if(!S)return;var y=(window.scrollY||0)-S.w.offsetTop;S.tgt=Math.max(0,Math.min(S.mx,y));if(!S.raf)S.raf=requestAnimationFrame(tick)}
