@@ -805,6 +805,7 @@ html.xhz-on body .x>section:not(#zq),html.xhz-on body .x>footer:not(#zq){display
 .xhz-pg>span{position:absolute;left:0;bottom:12px;font:500 12px/1 'Space Grotesk',sans-serif;color:rgba(36,36,36,.62);white-space:nowrap;display:flex;gap:18px}
 .xhz-pg>span em{font-style:normal;transition:opacity .5s ease}
 }
+.xhz-go{display:flex;align-items:center;gap:16px;margin-top:clamp(28px,5vh,56px);font:500 13px/1 'Space Grotesk',sans-serif;color:rgba(36,36,36,.62);transition:opacity .5s ease}.xhz-go.off{opacity:0}.xhz-go i{display:block;width:56px;color:#1c1c1c;animation:xhzGo 1.8s cubic-bezier(.45,0,.2,1) infinite}.xhz-go svg{display:block;width:56px;height:12px}@keyframes xhzGo{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}@media (prefers-reduced-motion:reduce){.xhz-go i{animation:none}}
 /* opened from the gallery: the first picture is already in place; the rest of the strip, the progress line and the back pill slide in */
 @keyframes xpInX{from{transform:translateX(34vw)}to{transform:none}}@keyframes xpInY{from{transform:translateY(140px)}to{transform:none}}
 html.xp-in .xhz-t>.xhz-p:not(:first-child){animation:xpInX .9s cubic-bezier(.22,.9,.24,1) both}
@@ -824,7 +825,7 @@ html.xp-in .xhz-pg,html.xp-in .x .xbk{animation:xpInY .7s cubic-bezier(.22,.9,.2
   var secs=[].slice.call(m.querySelectorAll(':scope>section.xsec2')),ov=null;
   secs.forEach(function(x){var l=x.querySelector('.xl');if(!ov&&l&&/overview/i.test(l.textContent))ov=x});
   var inf=el('xhz-p xhz-i'),A=el('xhz-a'),B=el('xhz-b');[].slice.call(hero.children).forEach(function(c){if(!c.classList.contains('xtodo'))A.appendChild(c)});
-  if(ov)[].slice.call(ov.children).forEach(function(c){B.appendChild(c)});inf.appendChild(A);inf.appendChild(B);t.appendChild(inf);
+  if(ov)[].slice.call(ov.children).forEach(function(c){B.appendChild(c)});/* the way on: under the facts, the strip says it moves sideways */var go=el('xhz-go');go.setAttribute('aria-hidden','true');go.innerHTML='<span>Scroll to explore</span><i><svg viewBox="0 0 56 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h53M49 1l5 5-5 5"/></svg></i>';A.appendChild(go);inf.appendChild(A);inf.appendChild(B);t.appendChild(inf);
   var nx=null;
   secs.forEach(function(x){if(x===ov||x.classList.contains('xtodo-sec'))return;var figs=x.querySelectorAll('figure'),a=x.querySelector('a.nx');
    if(a){nx=a;return}
@@ -836,13 +837,13 @@ html.xp-in .xhz-pg,html.xp-in .x .xbk{animation:xpInY .7s cubic-bezier(.22,.9,.2
   var pg=el('xhz-pg'),bar=document.createElement('i'),lb=document.createElement('span'),h1=A.querySelector('h1');lb.innerHTML='<em class="xa"></em><em class="xb">Scroll to explore →</em>';lb.querySelector('.xa').textContent=h1?h1.innerHTML.replace(/<br[^>]*>/gi,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim():'';pg.appendChild(bar);pg.appendChild(lb);document.body.appendChild(pg);
   var pm=parseFloat(getComputedStyle(hero).paddingLeft)||72;D.style.setProperty('--xpm',pm+'px');
   D.classList.add('xhz-on');D.classList.add('xscr2');new MutationObserver(function(){if(!D.classList.contains('xscr2'))D.classList.add('xscr2')}).observe(D,{attributes:true,attributeFilter:['class']});
-  S={w:w,t:t,bar:bar,hint:lb.querySelector('.xb'),mx:0,cur:0,tgt:0,raf:0};
+  S={w:w,t:t,bar:bar,hint:lb.querySelector('.xb'),go:t.querySelector('.xhz-go'),mx:0,cur:0,tgt:0,raf:0};
   if(!lis){lis=true;addEventListener('scroll',read,{passive:true});addEventListener('resize',function(){setTimeout(size,60)});addEventListener('wheel',function(e){if(S&&Math.abs(e.deltaX)>Math.abs(e.deltaY)*1.2){e.preventDefault();window.scrollBy(0,e.deltaX)}},{passive:false})}
   try{new ResizeObserver(function(){size()}).observe(t)}catch(e){}
   size();S.cur=S.tgt;tick();window.__xhzReady=true;return true}
  function size(){if(!S)return;S.mx=Math.max(0,S.t.scrollWidth-innerWidth);S.w.style.height=(S.mx+innerHeight)+'px';read()}
  function read(){if(!S)return;var y=(window.scrollY||0)-S.w.offsetTop;S.tgt=Math.max(0,Math.min(S.mx,y));if(!S.raf)S.raf=requestAnimationFrame(tick)}
- function tick(){if(!S)return;S.raf=0;S.cur+=(S.tgt-S.cur)*.13;if(Math.abs(S.tgt-S.cur)<.4)S.cur=S.tgt;S.t.style.transform='translate3d('+(-S.cur).toFixed(2)+'px,0,0)';S.bar.style.transform='scaleX('+(S.mx?S.cur/S.mx:0).toFixed(4)+')';S.hint.style.opacity=S.cur>40?'0':'1';if(S.cur!==S.tgt)S.raf=requestAnimationFrame(tick)}
+ function tick(){if(!S)return;S.raf=0;S.cur+=(S.tgt-S.cur)*.13;if(Math.abs(S.tgt-S.cur)<.4)S.cur=S.tgt;S.t.style.transform='translate3d('+(-S.cur).toFixed(2)+'px,0,0)';S.bar.style.transform='scaleX('+(S.mx?S.cur/S.mx:0).toFixed(4)+')';S.hint.style.opacity=S.cur>40?'0':'1';if(S.go)S.go.classList.toggle('off',S.cur>40);if(S.cur!==S.tgt)S.raf=requestAnimationFrame(tick)}
  var n=0;(function go(){if(build()&&document.querySelector('main.x>.xhz-w'))return;if(++n<300)requestAnimationFrame(go);else window.__xhzReady=true})();
  /* the page's own renderer may draw the page again: the strip is then built again on the new page */
  new MutationObserver(function(){var m=document.querySelector('main.x');if(m&&!m.querySelector(':scope>.xhz-w')&&m.querySelector(':scope>section.xpf figure img')){window.__xhzReady=false;S=null;build()}}).observe(document.body,{childList:true,subtree:true});
