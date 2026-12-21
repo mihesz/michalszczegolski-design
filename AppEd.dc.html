@@ -294,7 +294,7 @@ this.onIntent = (e) => { const a = e.target && e.target.closest ? e.target.close
 window.addEventListener('pointerover', this.onIntent, { passive: true, capture: true }); window.addEventListener('touchstart', this.onIntent, { passive: true, capture: true });
 const conn = navigator.connection || {}, saver = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
 const idle = (f) => (window.requestIdleCallback ? window.requestIdleCallback(f, { timeout: 2000 }) : setTimeout(f, 300));
-this.warmT = setTimeout(() => idle(() => {
+this.warmT = setTimeout(() => idle(() => { if (window.__xv2) return;
 /* the fetched page is handed to the runtime as a ready resource (it looks pages up in window.__resources before going to the network), so the click itself costs no request at all */
 ['Project', 'Projects', 'HomeEditorial'].forEach((n) => { try { const key = './' + encodeURIComponent(n) + '.dc.html'; if (window.__resources && window.__resources[key]) return; fetch(key).then((r) => (r.ok ? r.text() : '')).then((t) => { if (!t || t.indexOf('data-dc-script') < 0) return; const R = window.__resources || (window.__resources = {}); if (!R[key]) R[key] = URL.createObjectURL(new Blob([t], { type: 'text/html' })); }).catch(() => {}); } catch (_) {} });
 if (saver) return;
