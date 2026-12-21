@@ -23,6 +23,7 @@ var SC=[['.xg-f','Industrial','Wzornictwo'],['.xg-f','design','przemys\u0142owe'
 var CX=[['.ly-card','Industrial design','Wzornictwo']];
 function tr(s,p){var k=s.replace(/\s+/g,' ').trim();if(!k)return null;var v=null;if(p&&p.closest)for(var ci=0;ci<CX.length;ci++)if(k===CX[ci][1]&&p.closest(CX[ci][0])){v=CX[ci][2];break}if(v==null)v=Object.prototype.hasOwnProperty.call(D,k)?D[k]:null;
  if(v==null){var m=/^\/\/Project (\d+) \u2014 (.*)$/.exec(k);if(m)v='//Projekt '+m[1]+' \u2014 '+m[2].replace('Own concept','Koncept w\u0142asny');
+  else if(/^\/\/[^/].*, \d{4}$/.test(k)&&k.indexOf('Own concept')>=0)v=k.replace('Own concept','Koncept w\u0142asny');
   else if((m=/^(.*) \u00b7 No\. (\d+)$/.exec(k))&&Object.prototype.hasOwnProperty.call(D,m[1]))v=D[m[1]]+' \u00b7 nr '+m[2];else if(p&&p.closest){if(M[k]&&/nx-mo/.test(p.className||''))v=M[k];else for(var i=0;i<SC.length;i++)if(k===SC[i][1]&&p.closest(SC[i][0])){v=SC[i][2];break}}}
  if(v==null||v===k)return null;return /^\s*/.exec(s)[0]+v+/\s*$/.exec(s)[0]}
 var AT=['aria-label','title','placeholder','alt'];
