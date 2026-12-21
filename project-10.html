@@ -825,7 +825,7 @@ html.xp-in .xhz-pg,html.xp-in .x .xbk{animation:xpInY .7s cubic-bezier(.22,.9,.2
   var addF=function(f){var p=el('xhz-p xhz-f');f.classList.add('in');p.appendChild(f);t.appendChild(p)};
   [].forEach.call(pf.querySelectorAll('figure'),function(f){f.classList.add('xf0');addF(f)});
   var secs=[].slice.call(m.querySelectorAll(':scope>section.xsec2')),ov=null;
-  secs.forEach(function(x){var l=x.querySelector('.xl');if(!ov&&l&&/overview|^\s*\/\/opis/i.test(l.textContent))ov=x});
+  secs.forEach(function(x){var l=x.querySelector('.xl');if(!ov&&l&&/overview/i.test((l.firstChild&&l.firstChild.__o)||l.textContent))ov=x});
   var inf=el('xhz-p xhz-i'),A=el('xhz-a'),B=el('xhz-b');[].slice.call(hero.children).forEach(function(c){if(!c.classList.contains('xtodo'))A.appendChild(c)});
   if(ov)[].slice.call(ov.children).forEach(function(c){B.appendChild(c)});/* the way on: under the facts, the strip says it moves sideways */var go=el('xhz-go');go.setAttribute('aria-hidden','true');go.innerHTML='<span>Scroll to explore</span><i><svg viewBox="0 0 56 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h53M49 1l5 5-5 5"/></svg></i>';A.appendChild(go);inf.appendChild(A);inf.appendChild(B);t.appendChild(inf);
   var nx=null;
