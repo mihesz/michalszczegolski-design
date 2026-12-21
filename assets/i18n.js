@@ -2,7 +2,7 @@
 (function(){
 var L=window.__lang||'en',D=window.__PL||null,doc=document;
 var SRC=(doc.currentScript&&doc.currentScript.src)||'';var ROOTS=[doc];
-function loadDict(cb){if(D){cb();return}if(window.__PL){D=window.__PL;cb();return}var s=doc.createElement('script');s.src=SRC.replace(/i18n\.js(\?.*)?$/,'i18n-pl.js');s.onload=function(){D=window.__PL||null;if(D)cb()};(doc.head||doc.documentElement).appendChild(s)}
+function loadDict(cb){if(D){cb();return}if(window.__PL){D=window.__PL;cb();return}var s=doc.createElement('script');s.src=SRC.replace(/i18n\.js(\?.*)?$/,function(m,q){return 'i18n-pl.js'+(q||'')});s.onload=function(){D=window.__PL||null;if(D)cb()};(doc.head||doc.documentElement).appendChild(s)}
 function setLang(l){if(l===L||window.__xNoSwitch)return;try{localStorage.setItem('ms-lang',l)}catch(e){}try{var u=new URL(location.href);if(u.searchParams.has('lang')){u.searchParams.delete('lang');history.replaceState(history.state,'',u.href)}}catch(e){}
  var go=function(){L=l;window.__lang=l;doc.documentElement.lang=l;if(l==='pl'){for(var i=0;i<ROOTS.length;i++)walk(ROOTS[i])}else restore();wire()};if(l==='pl')loadDict(go);else go()}
 var SEL='.xlang,.ae-lang,.ae-mlang,.xnl';
