@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#F4F4F4">
 <style>
 @supports (height:100svh){:root{--svh:100svh}}
-@media (min-width:700px) and (max-aspect-ratio:5/8) and (hover:hover){:root{--vh:80vw;--svh:80vw}} /* the tall-preview cap only for mouse screens (the canvas); a phone in desktop mode keeps its real height */
+@media (min-width:834px) and (max-aspect-ratio:5/8) and (hover:hover){:root{--vh:80vw;--svh:80vw}} /* the tall-preview cap only for mouse screens (the canvas); a phone in desktop mode keeps its real height */
 html,body{margin:0;background:#E4E4E4}.sc-placeholder{visibility:hidden}/* white text in difference mode is drawn without subpixel smoothing and reads heavier (most on Windows): one step lighter there, so it looks the same weight as on the light bar */
 .app-ed:not(.is-past):not(.m-open) .ae-bar-in,.app-ed:not(.is-past):not(.m-open) .ae-bar-in *{font-weight:300 !important}
 
@@ -98,7 +98,7 @@ html,body{margin:0;background:#E4E4E4}
 .ae-menu nav a.is-cur{text-decoration:none}
 .ae-menu nav a.is-cur b{background:#C5FF1F;color:#0A0A0A} /* current section: lime box with black type, as the desktop menu hover */
 .ae-nav a.is-cur{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.45em} /* Projects opens the All projects page; it stays marked there and on every project page */
-@media (max-width: 699px){
+@media (max-width: 833px){
 .ae-nav{display:none}
 .ae-bar-in > a:first-child{grid-column:1 / 9}
 .ae-loc{display:none}
@@ -156,22 +156,22 @@ html,body{margin:0;background:#E4E4E4}
 .app-ed .ae-nav a.is-cur{text-decoration:none !important}
 .app-ed .ae-nav a.is-cur::before,.ae-menu nav a.is-cur b::before{transform:scaleX(1)}
 .ae-menu nav i{display:none} /* menu: names only, no numbers */
-@media (min-width: 700px){.app-ed .ae-bar-in .ae-lang{display:inline-flex;align-items:center;justify-content:flex-end;gap:.42em}.app-ed .ae-bar-in .ae-lang button{margin:-.28em 0}.app-ed .ae-bar-in .ae-lang button + button{margin-left:0}.app-ed .ae-bar-in .ae-lang button:last-child{margin-right:-.5em}} /* the slash stands clear of both language buttons, so the hover marker of one never touches it */
+@media (min-width: 834px){.app-ed .ae-bar-in .ae-lang{display:inline-flex;align-items:center;justify-content:flex-end;gap:.42em}.app-ed .ae-bar-in .ae-lang button{margin:-.28em 0}.app-ed .ae-bar-in .ae-lang button + button{margin-left:0}.app-ed .ae-bar-in .ae-lang button:last-child{margin-right:-.5em}} /* the slash stands clear of both language buttons, so the hover marker of one never touches it */
 .app-ed .ae-bar-in::before{border-bottom:0}
 /* the bar speaks in the same typeface as the headings; the mono face stays for the badge and the small data labels */
 .app-ed .ae-bar-in.ae-m{font-family:'Inter Tight',Inter,sans-serif;text-transform:none;letter-spacing:-.005em;font-size:15px;line-height:1.4}
 .app-ed.app-ed.app-ed.app-ed .ae-bar-in,.app-ed.app-ed.app-ed.app-ed .ae-bar-in *{font-weight:500 !important}
-@media (min-width: 700px){.app-ed .ae-bar-in.ae-m{font-size:clamp(14px,.92vw,20px)}}
+@media (min-width: 834px){.app-ed .ae-bar-in.ae-m{font-size:clamp(14px,.92vw,20px)}}
 /* phone menu: it comes down from the top as a panel of its own height, pushes the whole page down and dims it a little; a tap on the dimmed page closes it */
 .ae-dim{display:none}
-@media (max-width: 699px){
+@media (max-width: 833px){
 .ae-menu-in{height:auto;max-height:100vh;max-height:100dvh;overflow-y:auto;justify-content:flex-start;gap:26px;padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))}
 .ae-dim{display:block;position:absolute;left:0;top:0;width:100%;height:100vh;height:100dvh;background:rgba(10,10,10,.42);opacity:0;visibility:hidden;transition:opacity .5s ease,visibility 0s linear .55s}
 .ae-menu.is-open .ae-dim{opacity:1;visibility:visible;transition:opacity .5s ease,visibility 0s linear 0s}
 .app-ed .app-pg:not(.ae-bar):not(.ae-menu){transition:translate .55s cubic-bezier(.65,0,.15,1)}
 .app-ed.m-open .app-pg:not(.ae-bar):not(.ae-menu){translate:0 var(--mh,62vh)}
 }
-@media (max-width: 699px) and (prefers-reduced-motion: reduce){.app-ed .app-pg:not(.ae-bar):not(.ae-menu),.ae-dim{transition:none}}
+@media (max-width: 833px) and (prefers-reduced-motion: reduce){.app-ed .app-pg:not(.ae-bar):not(.ae-menu),.ae-dim{transition:none}}
 /* lanyard opening screen: the strap runs up to the top edge, so the menu parts into two groups around it */
 .ae-ng{display:contents}
 @media (min-width: 1100px){
@@ -332,7 +332,7 @@ else if (s.page === 'home') origin = a.closest && a.closest('.nt-br') ? 'hero' :
 this.go('project', m[1], null, { origin });
 return;
 }
-if (s.page === 'home' && id) { const el = this.wrap && this.wrap.querySelector('#' + id); if (el) { e.preventDefault(); const sc = this.scroller(); const y0 = this.top(), t0 = sc ? sc.getBoundingClientRect().top : 0; const to = id === 'top' ? 0 : el.getBoundingClientRect().top - t0 + y0 - (s.menu && window.matchMedia('(max-width: 699px)').matches ? (parseFloat(this.wrap.style.getPropertyValue('--mh')) || 0) : 0) /* the open phone menu has pushed the page down by its own height */ + (el.hasAttribute('data-sk') ? this.wrap.clientWidth * 0.12 : 0); (sc || window).scrollTo({ top: to, behavior: 'smooth' }); return; } }
+if (s.page === 'home' && id) { const el = this.wrap && this.wrap.querySelector('#' + id); if (el) { e.preventDefault(); const sc = this.scroller(); const y0 = this.top(), t0 = sc ? sc.getBoundingClientRect().top : 0; const to = id === 'top' ? 0 : el.getBoundingClientRect().top - t0 + y0 - (s.menu && window.matchMedia('(max-width: 833px)').matches ? (parseFloat(this.wrap.style.getPropertyValue('--mh')) || 0) : 0) /* the open phone menu has pushed the page down by its own height */ + (el.hasAttribute('data-sk') ? this.wrap.clientWidth * 0.12 : 0); (sc || window).scrollTo({ top: to, behavior: 'smooth' }); return; } }
 if (s.page !== 'home' && id && !(this.wrap && this.wrap.querySelector('#' + id))) { e.preventDefault(); this.go('home', null, id); }
 };
 window.addEventListener('click', this.onDocClick, true);
