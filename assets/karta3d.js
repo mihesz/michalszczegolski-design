@@ -39,10 +39,10 @@ var cww=0,cox=0,cv,gl,P={},buf={},tex={},dpr,vw,vh,U=1,CX=0,CY=0,D=1;
 var LIT='uniform vec3 uK,uF;'+
  'vec3 sg(vec3 c){c=clamp(c,0.,1.);return mix(c*12.92,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c));}vec3 ln(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}'+
  'float key(vec3 p,vec3 n){vec3 d=uK-p;float r=length(d);d/=r;return max(dot(n,d),0.)*430./(r*r);}float fil(vec3 p,vec3 n){return .5+.5*dot(n,normalize(uF-p));}';
-/* the strap ends in a wider eye with a snap: the disc goes through the long opening, the strap is slid along, the stem squeezes through the pinched neck and clicks into the round seat. The opening is just wider than the disc, so it passes freely; the neck sits low, under the disc, so once fastened only the clean round end of the opening shows. The weight of the card keeps it there; pushed up through the neck it comes off */
+/* the strap ends in a wider eye with a snap: the disc goes through the long opening, the strap is slid along, the stem squeezes through the pinched neck and clicks into the round seat. The opening is just wider than the disc, so it passes freely; its sides run straight down and end under the disc, and the neck is a tongue wholly inside the disc's outline, so once fastened only the clean round end of the opening shows. The weight of the card keeps it there; pushed up through the neck it comes off */
 var SHP='float sW(float y){return mix(.67,.48,smoothstep(1.08,1.84,y));}'+
  'float sO(vec2 p){float w=sW(p.y);float s=(sW(p.y+.02)-w)/.02;return p.y<.04?length(vec2(p.x,p.y-.04))-.67:(abs(p.x)-w)/sqrt(1.+s*s);}'+
- 'float sH(vec2 p){float rr=p.y>.605?.415:.25;vec2 q=abs(p-vec2(0.,.605))-vec2(.415,.425)+rr;float a=min(max(q.x,q.y),0.)+length(max(q,0.))-rr,b=length(vec2(p.x,p.y-clamp(p.y,.05,.30)))-.086,h=max(.05-abs(a-b),0.)/.05;float m=min(a,b)-h*h*.0125,s=length(p)-.132;h=max(.03-abs(m-s),0.)/.03;return min(m,s)-h*h*.0075;}';
+ 'float sH(vec2 p){float w=mix(.380,.412,smoothstep(0.,.26,p.y));vec2 q=abs(vec2(p.x,p.y+.2))-vec2(.340,.41)+.15;float a=max(p.y>.62?length(vec2(p.x,p.y-.62))-.412:p.y<.03?length(vec2(abs(p.x)-.36,p.y-.03))-.021:abs(p.x)-w,.15-length(max(q,0.))-min(max(q.x,q.y),0.)),b=length(vec2(p.x,p.y-clamp(p.y,.05,.30)))-.086,h=max(.05-abs(a-b),0.)/.05;float m=min(a,b)-h*h*.0125,s=length(p)-.132;h=max(.03-abs(m-s),0.)/.03;return min(m,s)-h*h*.0075;}';
 var ENV='uniform float uE;'+
  /* a bright room: a large soft box up left, a long strip on the right, a dark band at the height of the horizon, a pale floor */
  'float bx(vec3 r,vec3 c,vec3 x,vec3 y,vec2 h,float s){float k=dot(r,c);if(k<.05)return 0.;vec2 p=vec2(dot(r,x),dot(r,y))/k;vec2 q=smoothstep(-s,s,h-abs(p));return q.x*q.y;}'+
@@ -54,22 +54,25 @@ var VS='#version 300 es\nprecision highp float;in vec3 aP,aN;in vec2 aU;uniform 
  'void main(){vec3 p=uR*aP+uT;vP=p;vN=uR*aN;vU=aU;vL=aP;gl_Position=pj(p);gl_Position.x+=uV.w*gl_Position.w;}';
 var FS={
  /* the sheet: a milky, matte core that light enters, with the print on top */
- card:'#version 300 es\nprecision highp float;in vec3 vP,vN,vL;in vec2 vU;out vec4 o;'+LIT+SHP+'uniform sampler2D tP,tB;uniform vec3 uS;uniform float uG,uBk,uA,uCS;uniform vec3 uC;'+
+ card:'#version 300 es\nprecision highp float;in vec3 vP,vN,vL;in vec2 vU;out vec4 o;'+LIT+SHP+'uniform sampler2D tP,tB;uniform vec3 uS;uniform float uG,uBk,uA,uCS,uSl,uKn;uniform vec3 uC;'+
  'void main(){vec3 n=normalize(vN);vec3 p=vP-uC;float k=key(p,n),f=fil(p,n);vec2 sc=gl_FragCoord.xy*uS.xy+vec2(uS.z,0.);vec3 wall=ln(texture(tB,vec2(sc.x,1.-sc.y)).rgb);wall=mix(vec3(.80),wall,uG);'+
  'float shd=1.;float m=.470+.500*k+.040*f;vec3 v=normalize(vec3(0.,0.,1.));vec3 h=normalize(normalize(uK-p)+v);float sp=pow(max(dot(n,h),0.),22.)*.16;'+
  'vec3 c=vec3(m)*vec3(.995,1.,.998)*.80+wall*.215+sp;c=min(c,.90+.10*tanh((c-.90)/.14)*step(.90,c)+max(c-1.,0.)*0.);'+
  /* seen from behind, the end of the strap shows through as a soft shadow */
  'if(uBk>.5){vec2 q=vL.xy-vec2(0.,'+KY.toFixed(3)+');float d=max(sO(q),-sH(q));c*=1.-.30*(1.-smoothstep(-.30,.26,d));}'+
- 'if(uBk<.5&&uCS>.001){vec2 q=vL.xy-vec2(0.,'+KY.toFixed(3)+');float d=sO(q-vec2(.075,-.10)),hl=sH(q-vec2(.075,-.10));float s=.27*(1.-smoothstep(-.06,.36,d))+.20*(1.-smoothstep(-.02,.09,d));s*=smoothstep(.10,-.16,-hl)*.0+1.-.62*smoothstep(.02,-.22,hl);shd=1.-s*uCS;}if(uBk>.5&&uCS>.001){vec2 q=vL.xy-vec2(0.,'+KY.toFixed(3)+');float r=length(q),e=fwidth(r);vec2 dr=q/max(r,1e-4);float gp=smoothstep(.284-e,.284,r)*(1.-smoothstep(.296,.300+e*1.5,r)),cf=smoothstep(.294,.304,r)*(1.-smoothstep(.322,.332+e,r));float lt=dot(dr,normalize(vec2(-.55,-.80)));shd=1.-uCS*(1.-(1.-.80*gp)*(1.+cf*(.10*lt-.13)));}vec4 t=texture(tP,vU);vec3 ink=ln(t.rgb/max(t.a,.001));vec3 pr=ink*(.60+.40*k+.06*f)+sp*.10;c=mix(c,min(pr,vec3(1.)),t.a);c*=shd;o=vec4(sg(c),1.)*uA;}',
+ 'if(uBk<.5){vec2 q=vL.xy-vec2(0.,'+KY.toFixed(3)+');shd=1.-.42*uKn*(1.-smoothstep(-.10,.20,length(q-vec2(.075,-.10))-.40));}if(uBk<.5&&uCS>.001){vec2 q=vL.xy-vec2(0.,'+KY.toFixed(3)+'+uSl);float d=sO(q-vec2(.075,-.10)),hl=sH(q-vec2(.075,-.10));float s=.27*(1.-smoothstep(-.06,.36,d))+.20*(1.-smoothstep(-.02,.09,d));s*=smoothstep(.10,-.16,-hl)*.0+1.-.62*smoothstep(.02,-.22,hl);shd=min(shd,1.-s*uCS);}if(uBk>.5&&uCS>.001){vec2 q=vL.xy-vec2(0.,'+KY.toFixed(3)+');float r=length(q),e=fwidth(r);vec2 dr=q/max(r,1e-4);float gp=smoothstep(.284-e,.284,r)*(1.-smoothstep(.296,.300+e*1.5,r)),cf=smoothstep(.294,.304,r)*(1.-smoothstep(.322,.332+e,r));float lt=dot(dr,normalize(vec2(-.55,-.80)));shd=1.-uCS*(1.-(1.-.80*gp)*(1.+cf*(.10*lt-.13)));}vec4 t=texture(tP,vU);vec3 ink=ln(t.rgb/max(t.a,.001));vec3 pr=ink*(.60+.40*k+.06*f)+sp*.10;c=mix(c,min(pr,vec3(1.)),t.a);c*=shd;o=vec4(sg(c),1.)*uA;}',
  /* its edge: polished, it catches the two strip lights */
  edge:'#version 300 es\nprecision highp float;in vec3 vP,vN,vL;in vec2 vU;out vec4 o;'+LIT+'uniform float uA,uCS;uniform vec3 uC;'+
  'void main(){vec3 n=normalize(vN);vec3 p=vP-uC;float a=pow(max(dot(n,normalize(vec3(.92,.12,-.10))),0.),3.),b=pow(max(dot(n,normalize(vec3(-.55,.80,.12))),0.),4.),d=pow(max(dot(n,normalize(vec3(.1,-1.,.05))),0.),3.);float c=.56+.16*key(p,n)+.62*a+.34*b+.12*d;/* under the strap */c*=1.-.55*uCS*smoothstep(.90,.66,abs(vL.x))*step(6.81,vL.y);o=vec4(sg(vec3(c)),1.)*uA;}',
  /* the stud: turned stainless steel. The fine rings left by the tool spread every reflection across them, which draws the two bright fans */
  knob:'#version 300 es\nprecision highp float;in vec3 vP,vN,vL;in vec2 vU;out vec4 o;uniform mat3 uR;uniform float uA;'+LIT+ENV+
+ 'float fan(vec3 l,vec3 v,vec3 ax,vec3 rd,vec3 tg,float w){vec3 h=normalize(l+v);float a=dot(h,tg)/w;vec3 g=normalize(h-ax*dot(h,ax));return exp(-a*a)*(.80+.20*dot(rd,g));}'+
  'void main(){vec3 n=normalize(vN),v=normalize(vec3(0.,0.,uE)-vP);float r=length(vU);vec3 rd=uR*vec3(normalize(vU+1e-5),0.),ax=uR*vec3(0.,0.,1.);float px=fwidth(r);float up=dot(n,ax);float face=smoothstep(.90,.985,up);'+
  'float rg=sin(r*230.)*(1.-smoothstep(.004,.013,px))+(ns(r*70.)-.5)*1.5*(1.-smoothstep(.006,.03,px))+(ns(r*26.+3.)-.5)*.8;float s=0.,w=0.;float sp=mix(.24+px,.42,face);'+
  'for(int i=-7;i<=7;i++){float k=float(i)/7.;float g=exp(-k*k*1.3);vec3 m=normalize(n+rd*(k*sp+rg*.028*face));s+=env(reflect(-v,m))*g;w+=g;}s/=w;'+
  'float f=.60+.40*pow(1.-max(dot(n,v),0.),5.);float c=s*f*mix(1.05,1.16,face)*(1.+rg*.055*face);c=mix(c,c*c*1.45,.45*face);'+
+ /* seen straight on, the turned rings throw each lamp back as a pair of fans that meet in the middle */
+ 'float fc=smoothstep(.885,.970,dot(ax,v))*face;if(fc>0.){vec3 tg=cross(ax,rd);float c2=.150+1.05*fan(vec3(-.220,.899,.379),v,ax,rd,tg,.150)+.62*fan(vec3(.800,.300,.520),v,ax,rd,tg,.105)+.40*fan(vec3(-.928,.220,.300),v,ax,rd,tg,.085)+.10*smoothstep(-.4,1.,rd.y);c=mix(c,c2*(1.+rg*.075),fc);}'+
  /* under the disc it is dark */
  'c*=mix(.10,1.,smoothstep(-.6,-.1,up));if(r<.37&&up<.5)c*=.25;vec3 q=vec3(c)*vec3(.985,1.,1.02);q=q/(1.+q*.20);o=vec4(sg(q),1.)*uA;}',
  /* the screw: a domed steel head with a hexagon socket that has real depth: the look into it is followed to its wall or its floor */
@@ -83,7 +86,7 @@ var FS={
  'if(tm<1.){vec3 wn3=normalize(uR*vec3(-wn,0.));c=(env(reflect(-v,wn3))*.42+.10)*mix(1.,.16,pow(tm,.7));}else{float fl=smoothstep(H,H-.22,max(hx(e),0.));c=.035+.05*fl;}c*=.92;}'+
  'c=mix(c,c*.35,smoothstep(px*1.5,0.,abs(h-H))*.6);c*=mix(1.,.70,smoothstep(.96,1.,r));vec3 q=vec3(c)*vec3(.985,1.,1.02);q=q/(1.+q*.22);o=vec4(sg(q),1.)*uA;}',
  /* the strap: satin black silicone, cut clean: a flat face, a fine broken edge, light that slides over it where it bends */
- strap:'#version 300 es\nprecision highp float;in vec3 vP,vN,vL;in vec2 vU;out vec4 o;uniform float uA,uLay;'+LIT+ENV+SHP+'uniform vec3 uC;'+
+ strap:'#version 300 es\nprecision highp float;in vec3 vP,vN,vL;in vec2 vU;out vec4 o;uniform float uA,uLay,uSl,uLf;'+LIT+ENV+SHP+'uniform vec3 uC;'+
  'void main(){float y=vU.y;float kc=max(abs(y-3.02)-.27,abs(vU.x)-.55);float d0=sO(vU),d=min(d0,kc),sl=sH(vU);float e=fwidth(vU.x)*.8+1e-4;float al=(1.-smoothstep(-e,e,d))*smoothstep(-e,e,sl);if(al<.01)discard;'+
  'vec3 n=normalize(vN),v=normalize(vec3(0.,0.,uE)-vP);n*=dot(n,v)<0.?-1.:1.;vec3 px=dFdx(vP),py=dFdy(vP);vec2 ux=dFdx(vU),uy=dFdy(vU);float dt=ux.x*uy.y-uy.x*ux.y;vec3 T=normalize((px*uy.y-py*ux.y)*sign(dt)),B=normalize((py*ux.x-px*uy.x)*sign(dt));'+
  'const float h=.004;vec2 go=normalize(vec2(min(sO(vU+vec2(h,0.)),1e3)-sO(vU-vec2(h,0.)),sO(vU+vec2(0.,h))-sO(vU-vec2(0.,h)))+1e-6),gs=-normalize(vec2(sH(vU+vec2(h,0.))-sH(vU-vec2(h,0.)),sH(vU+vec2(0.,h))-sH(vU-vec2(0.,h)))+1e-6);'+
@@ -96,7 +99,7 @@ var FS={
  'float c=.0075+.0185*pow(dif,2.4)+.024*s1+.016*s2+.055*fr*(.3+.7*dif);'+
  'if(!ck){c*=1.-.50*(1.-smoothstep(0.,.16,2.75-y))*step(y,2.75);c*=1.-.35*(1.-smoothstep(0.,.06,y-3.29))*step(3.29,y);}else c*=1.10;'+
  /* the disc floats a little above: its shadow falls down and to the right */
- 'float kd=length(vU-vec2(.085,-.115))-.39;c*=1.-.66*(1.-smoothstep(-.06,.20,kd));if(uLay<.5)c*=.55;o=vec4(sg(vec3(c)*vec3(.985,.985,1.05)),1.)*al*uA;}',
+ 'float kd=length(vU-vec2(.085,-.115-uSl))-.39;c*=1.-.66*(1.-uLf)*(1.-smoothstep(-.06,.20,kd));if(uLay<.5)c*=.55;o=vec4(sg(vec3(c)*vec3(.985,.985,1.05)),1.)*al*uA;}',
  /* soft shadows on the wall */
  shad:'#version 300 es\nprecision highp float;in vec3 vP,vN,vL;in vec2 vU;out vec4 o;uniform float uA,uSg;uniform vec4 uB;'+
  'float g(float x){x/=uSg;return .5-.5*tanh(x*1.25);}void main(){vec2 q=abs(vU)-uB.xy+uB.z;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-uB.z;float a=uB.w>.5?g(abs(vU.x)-vN.x)*(.45+.55*vN.x/uB.x)*smoothstep(-.6,4.5,vU.y):g(d);o=vec4(0.,0.,0.,a*uA);}'};
@@ -149,22 +152,24 @@ function step(dt,now,b){
 function setp(p,R_,T_,A){var q=P[p];gl.useProgram(q.p);var u=q.u;if(u.uR)gl.uniformMatrix3fv(u.uR,true,R_);if(u.uT)gl.uniform3fv(u.uT,T_);gl.uniform4f(u.uV,2*U/cww,2*U/vh,D,-2*cox/cww);if(u.uK)gl.uniform3fv(u.uK,LK);if(u.uF)gl.uniform3fv(u.uF,LF);if(u.uC)gl.uniform3fv(u.uC,LC);if(u.uE)gl.uniform1f(u.uE,D);if(u.uA)gl.uniform1f(u.uA,A);return u}
 var I3=[1,0,0,0,1,0,0,0,1],LK,LF,LC=[0,0,0];
 function draw(m){gl.bindVertexArray(m.a);gl.drawElements(gl.TRIANGLES,m.n,gl.UNSIGNED_SHORT,0)}
+/* fastening and unfastening, 0 = clicked in, 1 = gone. The strap is pushed down until the stem has squeezed through the neck, the eye is lifted off over the disc, then it goes up and away */
+var dk=0,dk_=0,pL=0,sl_=0,lf_=0,DKT=.60;function clip(p,dt){if(p>pL+1e-5)dk_=p>.0004?1:0;else if(p<pL-1e-5&&p<.44)dk_=0;if(p<=.0004)dk_=0;pL=p;if(p>.82)dk=dk_=1;else if(dk!==dk_)dk=cl(dk+(dk_?1:-1)*dt/DKT,0,1);if(RM)dk=dk_;var u=dk/.44;sl_=-.62*(.17*S(0,.42,u)+.83*(u>.40?1-Math.pow(1-cl((u-.40)/.60,0,1),2.4):0));lf_=S(.40,.70,dk)}
 function strap(R0,Rf,phi,T,anc,det){
  /* the strap lies on the card, leaves it over the top edge, bends towards its hook above the screen and twists when the card is turned */
- var zt=TH/2+ST/2+.004,top=H/2-KY-.05,p0=ap(Rf,0,KY+top,zt),t0_=nrm(ap(Rf,0,1,0)),x0=nrm(ap(R0,1,0,0)),i,j;for(i=0;i<3;i++)p0[i]+=T[i];
+ var zt=TH/2+ST/2+.004,top=H/2-KY-.05,ll=lf_*.95,p0=ap(Rf,0,KY+top+sl_,zt+ll),t0_=nrm(ap(Rf,0,1,-.30*lf_)),x0=nrm(ap(R0,1,0,0)),i,j;for(i=0;i<3;i++)p0[i]+=T[i];
  var p3=anc,d=Math.hypot(p3[0]-p0[0],p3[1]-p0[1],p3[2]-p0[2]),L0=anc[3],sl=Math.sqrt(Math.max(0,L0*L0-d*d))*.42,sgn=st.x>=0?-1:1;
  var p1=[p0[0]+t0_[0]*d*.3+sgn*sl*.55,p0[1]+t0_[1]*d*.3,p0[2]+t0_[2]*d*.3+sl*.35],p2=[p3[0]+sgn*sl*.55,p3[1]-d*.35,p3[2]+sl*.35],pts=[],ln=[0],M=48;
  for(i=0;i<=M;i++){var u=i/M,a=1-u,q=[];for(j=0;j<3;j++)q[j]=a*a*a*p0[j]+3*a*a*u*p1[j]+3*a*u*u*p2[j]+u*u*u*p3[j];pts.push(q);if(i)ln.push(ln[i-1]+Math.hypot(q[0]-pts[i-1][0],q[1]-pts[i-1][1],q[2]-pts[i-1][2]))}
  var tot=ln[M],lo=0,s0=-SE-.07,s1=top+tot,hw=SE+.07,x1=[.993,0,-.12],k=0,kk=0,psx=0,psy=0,px_=1,py_=0;
  for(i=0;i<=NS;i++){var f=i/NS,s=f<.22?s0+(top-s0)*(f/.22):top+(s1-top)*((f-.22)/.78),p,x,n;
-  if(s<=top){p=ap(Rf,0,KY+s,zt);for(j=0;j<3;j++)p[j]+=T[j];x=ap(Rf,1,0,0);n=ap(Rf,0,0,1)}
+  if(s<=top){p=ap(Rf,0,KY+s+sl_,zt+ll+.30*lf_*(top-s));for(j=0;j<3;j++)p[j]+=T[j];x=ap(Rf,1,0,0);n=nrm(ap(Rf,0,.30*lf_,1))}
   else{var r=s-top;while(lo<M-1&&ln[lo+1]<=r)lo++;var w=cl((r-ln[lo])/Math.max(ln[lo+1]-ln[lo],1e-6),0,1),A=pts[lo],C=pts[lo+1],Ap=pts[Math.max(lo-1,0)],Cn=pts[Math.min(lo+2,M)];p=[A[0]+(C[0]-A[0])*w,A[1]+(C[1]-A[1])*w,A[2]+(C[2]-A[2])*w];var g=nrm([Cn[0]-Ap[0],Cn[1]-Ap[1],Cn[2]-Ap[2]]),e=S(0,1,r/tot*1.2);x=[x0[0]+(x1[0]-x0[0])*e,x0[1]+(x1[1]-x0[1])*e,x0[2]+(x1[2]-x0[2])*e];var dg=dot(x,g);x=nrm([x[0]-g[0]*dg,x[1]-g[1]*dg,x[2]-g[2]*dg]);var tw=phi*(1-S(0,1,r/tot*1.15)),c=Math.cos(tw),z=Math.sin(tw),y=crs(g,x);x=[x[0]*c+y[0]*z,x[1]*c+y[1]*z,x[2]*c+y[2]*z];n=crs(x,g)}
   var wd_=SW/2*Math.max(.12,Math.hypot(x[0],x[1])),hh=(p[2]-WL)/16,sx=p[0]+5*hh,sy=p[1]-9*hh;if(i){var dx=sx-psx,dy_=sy-psy,dl=Math.hypot(dx,dy_)||1;px_=dy_/dl;py_=-dx/dl}psx=sx;psy=sy;for(var o=-1;o<=1;o+=2){sv[k]=p[0]+x[0]*hw*o;sv[k+1]=p[1]+x[1]*hw*o+det;sv[k+2]=p[2]+x[2]*hw*o;sv[k+3]=n[0];sv[k+4]=n[1];sv[k+5]=n[2];sv[k+6]=hw*o;sv[k+7]=s;k+=8;
    var hs=SW/2+2.1;sw_[kk]=sx+px_*hs*o;sw_[kk+1]=sy+py_*hs*o+det;sw_[kk+2]=WL;sw_[kk+3]=wd_;sw_[kk+4]=0;sw_[kk+5]=1;sw_[kk+6]=hs*o;sw_[kk+7]=s;kk+=8}}
  gl.bindBuffer(gl.ARRAY_BUFFER,buf.strap.v);gl.bufferSubData(gl.ARRAY_BUFFER,0,sv);gl.bindBuffer(gl.ARRAY_BUFFER,buf.sst.v);gl.bufferSubData(gl.ARRAY_BUFFER,0,sw_)}
 var WL=WZ,view={};
 function frame(now){raf=0;if(!on)return;if(ro&&(now-lastSc<300||(PC>.001&&PC<.999))){tk=now;ob.style.width=(ob.style.width==='1px'?2:1)+'px'}else paint(now)}
-var PC=0,lastSc=-1e4,ro=null,ob,tk=0;function paint(now){if(!on)return;var pp=PC,busy=drag||ent!==null||(pp>.001&&pp<.999)||now-lastIn<1600||Math.abs(ve.phi)>.02||Math.abs(ve.x)+Math.abs(ve.y)>.25;if(!busy&&mob&&last&&Math.abs(ve.x)+Math.abs(ve.y)+Math.abs(ve.z)+Math.abs(ve.yaw)+Math.abs(ve.pitch)+Math.abs(ve.roll)+Math.abs(ve.phi)+Math.abs(ve.h)<.0015&&visb){last=0;return}if(busy&&last){var ft=now-last;if(ft<200){slow+=ft>24?1:-1;if(slow<0)slow=0;if(slow>40&&qual>.5&&ent===null&&!window.__noq){qual*=.8;slow=0;geo()}}}var dt=Math.min(.05,(now-(last||now))/1000);last=now;var p=pp,b=1-S(.02,.62,p),land=S(.93,.992,p);
+var PC=0,lastSc=-1e4,ro=null,ob,tk=0;function paint(now){if(!on)return;var pp=PC,busy=drag||ent!==null||dk!==dk_||(pp>.001&&pp<.999)||now-lastIn<1600||Math.abs(ve.phi)>.02||Math.abs(ve.x)+Math.abs(ve.y)>.25;if(!busy&&mob&&last&&Math.abs(ve.x)+Math.abs(ve.y)+Math.abs(ve.z)+Math.abs(ve.yaw)+Math.abs(ve.pitch)+Math.abs(ve.roll)+Math.abs(ve.phi)+Math.abs(ve.h)<.0015&&visb){last=0;return}if(busy&&last){var ft=now-last;if(ft<200){slow+=ft>24?1:-1;if(slow<0)slow=0;if(slow>40&&qual>.5&&ent===null&&!window.__noq){qual*=.8;slow=0;geo()}}}var dt=Math.min(.05,(now-(last||now))/1000);last=now;var p=pp;clip(p,dt);var b=1-S(.02,.62,p),land=S(.93,.992,p);
  if(!rest)place();var r=p>.002?cw.getBoundingClientRect():RR;
  
  /* the frame's own length is divided evenly, so slow movement has no uneven steps */if(V5&&drag&&drag.t&&view.R){/* where the middle of the card has to be, so that the held point meets the hand */var gp=ap(view.R0,Math.cos(face_)*drag.lx,drag.ly,0),gz=view.T[2]+gp[2],gk=(D-gz)/D;drag.x=(drag.cx-vw/2)/U*gk-gp[0]-CX;drag.y=(vh/2-drag.cy)/U*gk-gp[1]-CY;drag.ox=drag.oy=0}var ns=Math.max(1,Math.ceil(dt*240)),is;for(is=1;is<=ns;is++)step(dt/ns,now-(ns-is)*dt/ns*1000,b);
@@ -173,12 +178,12 @@ var PC=0,lastSc=-1e4,ro=null,ob,tk=0;function paint(now){if(!on)return;var pp=PC
  var e=ent,ea=0,eb=0,ec=0,ed=0;if(e!==null){var t=(now-e)/1000,g=1-S(1.9,2.6,t);ea=(1-spr(t,3.6,.86))*g;eb=(1-spr(t-.42,3.7,.74))*g;ec=(1-spr(t-.3,3.4,.8))*g;ed=(1-spr(t-.3,3.7,.66))*g;if(t>2.7)ent=null}
  var up=(cy/U+H*.75);CX=(cx-vw/2)/U;CY=(vh/2-cy)/U;var nx=mob?0:cl(cx-vw/2+cl((st.x+6*ea)*b,-10,10)*U,-(vw-cww)/2,(vw-cww)/2);nx=Math.round(nx);if(nx!==cox||!cv.__p){cox=nx;cv.__p=1;cv.style.transform='translate3d('+Math.round((vw-cww)/2+cox)+'px,0,0)'}
  var T=[CX+(st.x+6*ea)*b,CY+(st.y+up*ea)*b,(st.z-7*ea)*b],lift=Math.abs(Math.sin(st.phi));T[2]+=lift*2.4*b;T[1]+=lift*.35*b;
- var hh_=1-.94*st.h;T[2]+=st.h*(mob?4.2:6)*b;if(V5&&!mob)cueH(st.h>.35);var yaw=(B.yaw*hh_+st.yaw-lift*.09)*b-(91*rad)*eb*b,pit=(B.pitch*hh_+st.pitch-lift*.13)*b+(22*rad)*ec*b,rol=(B.roll*hh_+st.roll+lift*.05)*b-15*rad*ed*b,R0=pose(yaw,pit,rol),Rf=mul(R0,ry(st.phi));
+ var hh_=1-.94*st.h;T[2]+=st.h*(mob?4.2:6)*b;var yaw=(B.yaw*hh_+st.yaw-lift*.09)*b-(91*rad)*eb*b,pit=(B.pitch*hh_+st.pitch-lift*.13)*b+(22*rad)*ec*b,rol=(B.roll*hh_+st.roll+lift*.05)*b-15*rad*ed*b,R0=pose(yaw,pit,rol),Rf=mul(R0,ry(st.phi));
  /* the lamps stand in the room: when the card moves, the light moves over it */var LR=V5?pose(B.yaw*hh_*b,B.pitch*hh_*b,B.roll*hh_*b):B.R;LK=ap(LR,-11,13,13);LF=ap(LR,13,-6,16);LC=[CX,CY,st.h*(mob?4.2:6)*b];WL=WZ*(1-.86*(1-b));
  view={R0:R0,R:Rf,T:T,U:U,D:D,b:b,p:p};
  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  var A=1-land;hideB(!(land>0));if(A<=0.002){if(frt){frt=false;st.h=0;ve.h=0}vis(false);last=0;return}vis(true);cv.style.opacity=A;
- var dA=S(.015,.28,p),det=dA*dA*(vh/U*.9),an=[CX+.6+(6*ea)*b,CY+27.3+up*ea*b,-1.5-7*ea*b,0];an[3]=27.3-(H/2+.0)-0;/* free length from the edge to the hook */
+ var dA=S(.56,1,dk),cs=1-S(.38,.62,dk),kz=S(.45,.86,p),det=dA*dA*(vh/U*.9),an=[CX+.6+(6*ea)*b,CY+27.3+up*ea*b,-1.5-7*ea*b,0];an[3]=27.3-(H/2+.0)-0;/* free length from the edge to the hook */
  strap(R0,Rf,st.phi,T,an,det);
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
  /* shadows first, then back to front */gl.disable(gl.DEPTH_TEST);var u=setp('shad',I3,[0,0,0],.125*(1-dA));gl.uniform1f(u.uSg,1.15);gl.uniform4f(u.uB,SW/2,0,0,1);draw(buf.sst);
@@ -186,14 +191,14 @@ var PC=0,lastSc=-1e4,ro=null,ob,tk=0;function paint(now){if(!on)return;var pp=PC
  u=setp('shad',I3,[0,0,0],.17*(b*.6+.4));var sg_=(.35+1.45*Math.min(1.6,(T[2]-WL)/6));gl.uniform1f(u.uSg,sg_);gl.uniform4f(u.uB,W/2,H/2,R,0);draw(buf.sq);
  gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.disable(gl.CULL_FACE);
  /* which side is seen, with perspective */var eye=[-T[0],-T[1],D-T[2]],fr=dot(eye,ap(Rf,0,0,1))>0;
- var body=function(){var u;u=setp('edge',Rf,T,1);gl.uniform1f(u.uCS,1-S(0,.35,dA));draw(buf.edge);u=setp('card',Rf,T,1);gl.uniform1i(u.tP,0);gl.uniform1i(u.tB,1);gl.uniform3f(u.uS,cww/vw/cv.width,1/cv.height,.5+(cox-cww/2)/vw);gl.uniform1f(u.uG,1-S(.03,.18,p));gl.uniform1f(u.uBk,fr?0:1);gl.uniform1f(u.uCS,1-S(0,.35,dA));gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,mob?tex.bm:tex.bd);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,fr?tex.f:tex.b);draw(fr?buf.front:buf.back)};
- var band=function(){if(dA>=1)return;var u,i,N=5;gl.depthMask(true);for(i=0;i<N;i++){var k=(i/(N-1)-.5)*ST*(fr?1:-1);/* the thickness, in thin layers along the normal */u=setp('strap',I3,ap(Rf,0,0,k),1-dA*.0);gl.uniform1f(u.uLay,i===N-1?1:0);draw(buf.strap)}};
+ var body=function(){var u;u=setp('edge',Rf,T,1);gl.uniform1f(u.uCS,cs);draw(buf.edge);u=setp('card',Rf,T,1);gl.uniform1i(u.tP,0);gl.uniform1i(u.tB,1);gl.uniform3f(u.uS,cww/vw/cv.width,1/cv.height,.5+(cox-cww/2)/vw);gl.uniform1f(u.uG,1-S(.03,.18,p));gl.uniform1f(u.uBk,fr?0:1);gl.uniform1f(u.uCS,cs);gl.uniform1f(u.uSl,sl_);gl.uniform1f(u.uKn,1-kz);gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,mob?tex.bm:tex.bd);gl.activeTexture(gl.TEXTURE0);gl.bindTexture(gl.TEXTURE_2D,fr?tex.f:tex.b);draw(fr?buf.front:buf.back)};
+ var band=function(){if(dA>=1)return;var u,i,N=5;gl.depthMask(true);for(i=0;i<N;i++){var k=(i/(N-1)-.5)*ST*(fr?1:-1);/* the thickness, in thin layers along the normal */u=setp('strap',I3,ap(Rf,0,0,k),1-dA*.0);gl.uniform1f(u.uLay,i===N-1?1:0);gl.uniform1f(u.uSl,sl_);gl.uniform1f(u.uLf,lf_);draw(buf.strap)}};
  var tr=yaw*2.2+pit*1.6+rol+.9,hole=function(){};
- if(fr){body();band();u=setp('knob',Rf,[T[0],T[1]+det,T[2]],1);gl.uniform1f(u.uTurn,tr);if(dA<1)draw(buf.knob)}
- else{band();body();u=setp('scr',Rf,T,1-dA);gl.uniform1f(u.uTurn,tr);draw(buf.scr)}
+ /* the disc stays on the card and sinks into it on the way to the gallery */var knob=function(){var s=-(.125+ST-.006)*kz,o=ap(Rf,0,0,s),u=setp('knob',Rf,[T[0]+o[0],T[1]+o[1],T[2]+o[2]],1);draw(buf.knob)};
+ if(fr){body();if(lf_>0){knob();band()}else{band();knob()}}
+ else{band();body();u=setp('scr',Rf,T,1);gl.uniform1f(u.uTurn,tr);draw(buf.scr)}
  gl.bindVertexArray(null);kick(now)}
 var raf=0,visb=null;function kick(){if(!raf&&on&&!document.hidden)raf=requestAnimationFrame(frame)}
-var ch=false;function cueH(v){if(v===ch)return;ch=v;var c=host.querySelector('.xcue');if(c){c.style.setProperty('transition','opacity .25s ease');c.classList.toggle('k3q',v)}}
 var hb=null,lyE;function hideB(v){if(v===hb)return;hb=v;lyE.classList.toggle('k3h',v)}
 function vis(v){if(v===visb)return;if(!v)handC('');visb=v;cv.style.pointerEvents=v?'auto':'none';cv.style.visibility=v?'visible':'hidden'}
 /* ---------- hands */
