@@ -39,10 +39,10 @@ var cww=0,cox=0,cv,gl,P={},buf={},tex={},dpr,vw,vh,U=1,CX=0,CY=0,D=1;
 var LIT='uniform vec3 uK,uF;'+
  'vec3 sg(vec3 c){c=clamp(c,0.,1.);return mix(c*12.92,1.055*pow(max(c,1e-5),vec3(1./2.4))-.055,step(.0031308,c));}vec3 ln(vec3 c){return mix(c/12.92,pow((c+.055)/1.055,vec3(2.4)),step(.04045,c));}'+
  'float key(vec3 p,vec3 n){vec3 d=uK-p;float r=length(d);d/=r;return max(dot(n,d),0.)*430./(r*r);}float fil(vec3 p,vec3 n){return .5+.5*dot(n,normalize(uF-p));}';
-/* the strap ends in a wider eye with a snap: the disc goes through the long opening, the strap is slid along, the stem squeezes through the pinched neck and clicks into the round seat. The weight of the card keeps it there; pushed up through the neck it comes off */
-var SHP='float sW(float y){return mix(.70,.52,smoothstep(1.26,2.16,y));}'+
- 'float sO(vec2 p){float w=sW(p.y);float s=(sW(p.y+.02)-w)/.02;return p.y<.11?length(vec2(p.x,p.y-.11))-.70:(abs(p.x)-w)/sqrt(1.+s*s);}'+
- 'float sH(vec2 p){float a=length(vec2(p.x,p.y-clamp(p.y,.73,1.00)))-.43,b=length(vec2(p.x,p.y-clamp(p.y,.05,.50)))-.108,h=max(.16-abs(a-b),0.)/.16;float m=min(a,b)-h*h*.040,s=length(p)-.172;h=max(.07-abs(m-s),0.)/.07;return min(m,s)-h*h*.0175;}';
+/* the strap ends in a wider eye with a snap: the disc goes through the long opening, the strap is slid along, the stem squeezes through the pinched neck and clicks into the round seat. The opening is just wider than the disc, so it passes freely; the neck sits low, under the disc, so once fastened only the clean round end of the opening shows. The weight of the card keeps it there; pushed up through the neck it comes off */
+var SHP='float sW(float y){return mix(.67,.48,smoothstep(1.08,1.84,y));}'+
+ 'float sO(vec2 p){float w=sW(p.y);float s=(sW(p.y+.02)-w)/.02;return p.y<.04?length(vec2(p.x,p.y-.04))-.67:(abs(p.x)-w)/sqrt(1.+s*s);}'+
+ 'float sH(vec2 p){float rr=p.y>.605?.415:.25;vec2 q=abs(p-vec2(0.,.605))-vec2(.415,.425)+rr;float a=min(max(q.x,q.y),0.)+length(max(q,0.))-rr,b=length(vec2(p.x,p.y-clamp(p.y,.05,.30)))-.086,h=max(.05-abs(a-b),0.)/.05;float m=min(a,b)-h*h*.0125,s=length(p)-.132;h=max(.03-abs(m-s),0.)/.03;return min(m,s)-h*h*.0075;}';
 var ENV='uniform float uE;'+
  /* a bright room: a large soft box up left, a long strip on the right, a dark band at the height of the horizon, a pale floor */
  'float bx(vec3 r,vec3 c,vec3 x,vec3 y,vec2 h,float s){float k=dot(r,c);if(k<.05)return 0.;vec2 p=vec2(dot(r,x),dot(r,y))/k;vec2 q=smoothstep(-s,s,h-abs(p));return q.x*q.y;}'+
@@ -84,19 +84,19 @@ var FS={
  'c=mix(c,c*.35,smoothstep(px*1.5,0.,abs(h-H))*.6);c*=mix(1.,.70,smoothstep(.96,1.,r));vec3 q=vec3(c)*vec3(.985,1.,1.02);q=q/(1.+q*.22);o=vec4(sg(q),1.)*uA;}',
  /* the strap: satin black silicone, cut clean: a flat face, a fine broken edge, light that slides over it where it bends */
  strap:'#version 300 es\nprecision highp float;in vec3 vP,vN,vL;in vec2 vU;out vec4 o;uniform float uA,uLay;'+LIT+ENV+SHP+'uniform vec3 uC;'+
- 'void main(){float y=vU.y;float kc=max(abs(y-3.02)-.27,abs(vU.x)-.60);float d0=sO(vU),d=min(d0,kc),sl=sH(vU);float e=fwidth(vU.x)*.8+1e-4;float al=(1.-smoothstep(-e,e,d))*smoothstep(-e,e,sl);if(al<.01)discard;'+
+ 'void main(){float y=vU.y;float kc=max(abs(y-3.02)-.27,abs(vU.x)-.55);float d0=sO(vU),d=min(d0,kc),sl=sH(vU);float e=fwidth(vU.x)*.8+1e-4;float al=(1.-smoothstep(-e,e,d))*smoothstep(-e,e,sl);if(al<.01)discard;'+
  'vec3 n=normalize(vN),v=normalize(vec3(0.,0.,uE)-vP);n*=dot(n,v)<0.?-1.:1.;vec3 px=dFdx(vP),py=dFdy(vP);vec2 ux=dFdx(vU),uy=dFdy(vU);float dt=ux.x*uy.y-uy.x*ux.y;vec3 T=normalize((px*uy.y-py*ux.y)*sign(dt)),B=normalize((py*ux.x-px*uy.x)*sign(dt));'+
  'const float h=.004;vec2 go=normalize(vec2(min(sO(vU+vec2(h,0.)),1e3)-sO(vU-vec2(h,0.)),sO(vU+vec2(0.,h))-sO(vU-vec2(0.,h)))+1e-6),gs=-normalize(vec2(sH(vU+vec2(h,0.))-sH(vU-vec2(h,0.)),sH(vU+vec2(0.,h))-sH(vU-vec2(0.,h)))+1e-6);'+
  'float W=.042+e*.6;float ro=clamp(1.+d0/W,0.,1.),rs=clamp(1.-sl/W,0.,1.);bool ck=kc<0.;vec2 g=ck?vec2(0.):go*sin(ro*ro*1.25)+gs*sin(rs*rs*1.25);float up=ck?1.:cos(min(ro*ro+rs*rs,1.)*1.25);'+
  /* the eye lies on the card, the band rises from it over the shoulder: one soft wave, seen only in the light */
- 'if(!ck){g.y+=.42*exp(-pow((y-1.80)/.26,2.))-.30*exp(-pow((y-2.42)/.34,2.));g.x+=vU.x*.05;}else{float ky=(y-3.02)/.27;g.y+=sign(ky)*.9*smoothstep(.86,1.,abs(ky));g.x+=sign(vU.x)*.8*smoothstep(.53,.60,abs(vU.x));}'+
+ 'if(!ck){g.y+=.42*exp(-pow((y-1.50)/.26,2.))-.30*exp(-pow((y-2.12)/.32,2.));g.x+=vU.x*.05;}else{float ky=(y-3.02)/.27;g.y+=sign(ky)*.9*smoothstep(.86,1.,abs(ky));g.x+=sign(vU.x)*.8*smoothstep(.48,.55,abs(vU.x));}'+
  'vec3 m=normalize(n*up+T*g.x+B*g.y);if(uLay<.5)m=normalize(n*.10+T*(ro>rs?go.x:gs.x)+B*(ro>rs?go.y:gs.y));'+
  'vec2 gp=vU*70.;float gf=1.-smoothstep(.25,.9,fwidth(gp.x));m=normalize(m+(T*(hs(floor(gp))-.5)+B*(hs(floor(gp)+9.)-.5))*.045*gf);'+
  'vec3 r=reflect(-v,m);float dif=.5+.5*dot(m,normalize(vec3(-.40,.62,.67)));float s1=pow(max(dot(r,normalize(vec3(-.50,.66,.56))),0.),5.),s2=pow(max(dot(r,normalize(vec3(.86,.18,.48))),0.),12.);float fr=pow(1.-max(dot(m,v),0.),4.);'+
  'float c=.0075+.0185*pow(dif,2.4)+.024*s1+.016*s2+.055*fr*(.3+.7*dif);'+
  'if(!ck){c*=1.-.50*(1.-smoothstep(0.,.16,2.75-y))*step(y,2.75);c*=1.-.35*(1.-smoothstep(0.,.06,y-3.29))*step(3.29,y);}else c*=1.10;'+
  /* the disc floats a little above: its shadow falls down and to the right */
- 'float kd=length(vU-vec2(.085,-.115))-.395;c*=1.-.66*(1.-smoothstep(-.06,.20,kd));if(uLay<.5)c*=.55;o=vec4(sg(vec3(c)*vec3(.985,.985,1.05)),1.)*al*uA;}',
+ 'float kd=length(vU-vec2(.085,-.115))-.39;c*=1.-.66*(1.-smoothstep(-.06,.20,kd));if(uLay<.5)c*=.55;o=vec4(sg(vec3(c)*vec3(.985,.985,1.05)),1.)*al*uA;}',
  /* soft shadows on the wall */
  shad:'#version 300 es\nprecision highp float;in vec3 vP,vN,vL;in vec2 vU;out vec4 o;uniform float uA,uSg;uniform vec4 uB;'+
  'float g(float x){x/=uSg;return .5-.5*tanh(x*1.25);}void main(){vec2 q=abs(vU)-uB.xy+uB.z;float d=length(max(q,0.))+min(max(q.x,q.y),0.)-uB.z;float a=uB.w>.5?g(abs(vU.x)-vN.x)*(.45+.55*vN.x/uB.x)*smoothstep(-.6,4.5,vU.y):g(d);o=vec4(0.,0.,0.,a*uA);}'};
@@ -114,7 +114,7 @@ function build(){var b=TH*.32,O=outline(W,H,R,14),n=O.length,v,ix,i,z;
  function lathe(R,pr,sg_,cy){v=[];ix=[];var N=72,M=pr.length,i,j;for(i=0;i<N;i++){var a=i/N*2*Math.PI,x=Math.cos(a),y=Math.sin(a);for(j=0;j<M;j++){var p=pr[j],nr=p[2],nz=p[3];v.push(p[0]*R*x,cy+p[0]*R*y,sg_*p[1],nr*x,nr*y,sg_*nz,p[0]*x,p[0]*y)}}for(i=0;i<N;i++)for(j=0;j<M-1;j++){var A=i*M+j,B=((i+1)%N)*M+j;ix.push(A,A+1,B,B,A+1,B+1)}return mesh(v,ix)}
  var kt=TH/2+ST+.125,s2=Math.SQRT1_2,arc=function(r0,r1,z0,z1,n){var o=[];for(var i=0;i<=n;i++){var a=i/n*Math.PI/2;o.push([r0+(r1-r0)*Math.sin(a),z1+(z0-z1)*(1-Math.cos(a)),Math.sin(a),Math.cos(a)])}return o};
  /* a thin turned disc on a stem */
- buf.knob=lathe(.405,[[0,kt,0,1],[.3,kt-.001,-.012,1],[.6,kt-.0025,-.024,1],[.945,kt-.004,-.03,1],[.952,kt-.0045,.35,.93],[.975,kt-.009,s2,s2],[1,kt-.018,1,0],[1,kt-.062,1,0],[.985,kt-.070,s2,-s2],[.97,kt-.072,0,-1],[.36,kt-.072,0,-1],[.355,kt-.072,1,0],[.355,TH/2,1,0]],1,KY);
+ buf.knob=lathe(.40,[[0,kt,0,1],[.3,kt-.001,-.012,1],[.6,kt-.0025,-.024,1],[.945,kt-.004,-.03,1],[.952,kt-.0045,.35,.93],[.975,kt-.009,s2,s2],[1,kt-.018,1,0],[1,kt-.062,1,0],[.985,kt-.070,s2,-s2],[.97,kt-.072,0,-1],[.28,kt-.072,0,-1],[.275,kt-.072,1,0],[.275,TH/2,1,0]],1,KY);
  /* screw: a countersunk head, level with the card */
  buf.scr=lathe(.285,[[0,TH/2+.004,0,1],[.5,TH/2+.004,0,1],[.945,TH/2+.004,0,1],[.955,TH/2+.004,.3,.954],[.985,TH/2+.002,s2,s2],[1,TH/2-.004,1,0]],-1,KY);
  var q8=[];buf.sq=mesh([-1,-1,0,0,0,1,0,0,1,-1,0,0,0,1,0,0,1,1,0,0,0,1,0,0,-1,1,0,0,0,1,0,0],[0,1,2,0,2,3],true);
