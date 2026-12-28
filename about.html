@@ -896,13 +896,14 @@ html.xp-in:not(.xhz-on) body .x>section.xpf figure+figure,html.xp-in:not(.xhz-on
 <style>/*xab*/
 /* desktop: About is a deck. One push of the wheel, one whole screen */
 @media (min-width:1100px) and (min-height:680px){
-html.xab-on body .x .xgbg:not(#zq){position:fixed !important;inset:0 !important;height:100vh !important;overflow:hidden !important}html.xab-on body .x .xgbg:not(#zq) canvas{height:auto !important}
-html.xab-on body .x>.xh:not(#zq){position:fixed !important;top:0;left:0;right:0;z-index:30}
+html.xab-on body .x .xgbg:not(#zq){display:none !important}
+/* one long wall of light behind all the screens: it moves with them, a little slower */.xab-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none;background:#ECECEC}.xab-bg canvas{position:absolute;left:0;top:0;display:block;will-change:transform;backface-visibility:hidden}
+html.xab-on body .x>.xh:not(#zq){position:sticky !important;top:0 !important;left:auto;right:auto;margin:0 0 calc(-1*var(--xhh,82px)) 0 !important;z-index:30}/* the bar and the wall stick inside the page itself, not to the window, so they stay also where the page is shown inside a scaled frame */
 html.xab-on body .x>footer:not(#zq),html.xab-on body .x>section:not(#zq){display:none !important}
 .xab-w{position:relative;z-index:2}
 .xab{position:sticky;top:0;height:100vh;overflow:hidden;overflow:clip}
 .xab-t{--H:calc(100vh - 222px);--gp:clamp(16px,1.5vw,28px);position:absolute;top:112px;left:0;height:var(--H);display:flex;will-change:transform;backface-visibility:hidden}
-.xab-s{flex:none;width:100vw;height:100%;padding:0 var(--xpm,72px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
+.xab-s{flex:none;width:var(--xvw,100vw);height:100%;padding:0 var(--xpm,72px);box-sizing:border-box;display:flex;flex-direction:column;justify-content:center}
 .xab-s section:not(#zq):not(#zr){position:relative;margin:0 !important;padding:0 !important;border:0 !important;min-height:0 !important;flex:none;width:100%;box-sizing:border-box}
 .xab-s .xr:not(#zq){opacity:1 !important;translate:none !important;transform:none !important}
 .xab-s #about:not(#zq):not(#zr){height:100%;align-content:space-between}
@@ -937,15 +938,15 @@ html.xab-on body .x>footer:not(#zq),html.xab-on body .x>section:not(#zq){display
 .xab-s #cta:not(#zq):not(#zr){width:min(74vw,1360px);margin:0 auto !important}
 .xab-s.last{position:relative}.xab-s.last::after{content:'© 2026 Michał Szczególski';position:absolute;right:var(--xpm,72px);bottom:0;font:500 12px/1 'Space Grotesk',sans-serif;color:rgba(36,36,36,.62)}
 /* where one is: a line in as many parts as there are screens, each of them a way there */
-.xab-pg{position:fixed;left:var(--xpm,72px);right:calc(var(--xpm,72px) + 200px);bottom:48px;height:28px;z-index:25;display:flex;gap:6px}
+.xab-pg{position:absolute;left:var(--xpm,72px);right:calc(var(--xpm,72px) + 200px);bottom:48px;height:28px;z-index:25;display:flex;gap:6px}
 .xab-pg>button{flex:1;position:relative;appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;height:28px;-webkit-tap-highlight-color:transparent}
 .xab-pg>button::before{content:'';position:absolute;left:0;right:0;top:13px;height:1px;background:rgba(36,36,36,.24);transition:background-color .25s ease,height .25s ease,top .25s ease}
 .xab-pg>button.on::before{height:2px;top:12.5px;background:#1c1c1c}
 .xab-pg>button.dn::before{background:rgba(36,36,36,.62)}
 @media (hover:hover){.xab-pg>button:hover::before{height:4px;top:11.5px;background:#1c1c1c}}
 .xab-pg>button:focus-visible{outline:2px solid #161616;outline-offset:2px;border-radius:4px}
-.xab-lb{position:fixed;left:var(--xpm,72px);bottom:75px;z-index:25;font:500 12px/1 'Space Grotesk',sans-serif;color:rgba(36,36,36,.72);white-space:nowrap;pointer-events:none}.xab-lb b{font-weight:500;color:rgba(36,36,36,.5);margin-left:.8em}
-.xab-go{position:fixed;right:var(--xpm,72px);bottom:56px;z-index:25;display:flex;align-items:center;gap:16px;font:600 14px/1 'Space Grotesk',sans-serif;color:#242424;transition:opacity .4s ease;pointer-events:none}.xab-go.off{opacity:0}
+.xab-lb{position:absolute;left:var(--xpm,72px);bottom:75px;z-index:25;font:500 12px/1 'Space Grotesk',sans-serif;color:rgba(36,36,36,.72);white-space:nowrap;pointer-events:none}.xab-lb b{font-weight:500;color:rgba(36,36,36,.5);margin-left:.8em}
+.xab-go{position:absolute;right:var(--xpm,72px);bottom:56px;z-index:25;display:flex;align-items:center;gap:16px;font:600 14px/1 'Space Grotesk',sans-serif;color:#242424;transition:opacity .4s ease;pointer-events:none}.xab-go.off{opacity:0}
 .xab-go svg{display:block;width:56px;height:12px;animation:xabGo 1.8s cubic-bezier(.45,0,.2,1) infinite}@keyframes xabGo{0%,100%{transform:translateX(-10px)}50%{transform:none}}
 @media (prefers-reduced-motion:reduce){.xab-go svg{animation:none}}
 }
@@ -959,7 +960,7 @@ html.xab-on body .x>footer:not(#zq),html.xab-on body .x>section:not(#zq){display
  function build(){var m=document.querySelector('#dc-root main.x'),q=function(i){return m.querySelector('#'+i)},a=m&&m.querySelector(':scope>#about');if(!m)return false;if(m.querySelector(':scope>.xab-w'))return true;/* measured only once the page really has its layout */if(!a||!a.getBoundingClientRect().height)return false;
   [].forEach.call(document.querySelectorAll('.xab-pg,.xab-go,.xab-lb'),function(x){x.remove()});
   var pm=parseFloat(getComputedStyle(a).paddingLeft)||72;D.style.setProperty('--xpm',pm+'px');
-  var w=el('xab-w'),s=el('xab'),t=el('xab-t'),L=[];s.appendChild(t);w.appendChild(s);
+  var w=el('xab-w'),s=el('xab'),t=el('xab-t'),L=[],bg=el('xab-bg');bg.setAttribute('aria-hidden','true');bg.appendChild(document.createElement('canvas'));bg.appendChild(document.createElement('canvas'));s.appendChild(bg);s.appendChild(t);w.appendChild(s);
   [].forEach.call(m.querySelectorAll(':scope>section'),function(x){x.classList.add('in');[].forEach.call(x.querySelectorAll('.xr'),function(r){r.classList.add('in')})});
   m.insertBefore(w,a);
   /* name: the element whose words are the name of the screen */
@@ -969,19 +970,23 @@ html.xab-on body .x>footer:not(#zq),html.xab-on body .x>section:not(#zq){display
   if(st){var h=el('xab-h'),h0=h;while(st.firstElementChild&&!/\bxhl\b/.test(st.firstElementChild.className))h.appendChild(st.firstElementChild);[].slice.call(st.querySelectorAll('a.xhr')).forEach(function(r,i){var l=el('xab-l'),tx=r.querySelector('.xht'),f=r.querySelectorAll('.xhf');if(!i)l.appendChild(h);else if(hd(h0)){var h3=el('xab-h');h3.appendChild(hd(h0).cloneNode(true));l.appendChild(h3)}if(tx)l.appendChild(tx);r.insertBefore(l,r.firstChild);r.classList.add('xab-g');[].forEach.call(f,function(e,j){e.classList.add('p'+(j+1))});add(r.querySelector('.xh3'),r)});st.remove()}
   if(pr){var h2=el('xab-h'),l2=el('xab-l'),g2=el('xab-g'),b2=el('xab-b');while(pr.firstElementChild&&!/\bxpr\b/.test(pr.firstElementChild.className))h2.appendChild(pr.firstElementChild);var nm=hd(h2),pt=h2.querySelector('.xpt');l2.appendChild(h2);if(pt){b2.appendChild(pt);l2.appendChild(b2)}g2.appendChild(l2);var f2=[].slice.call(pr.querySelectorAll('figure'));/* the two that are read in passing on the left, the pair of prints large */[f2[0],f2[2],f2[1]].forEach(function(e,j){if(e){e.classList.add('p'+(j+1));g2.appendChild(e)}});pr.querySelector('.xpr')&&pr.querySelector('.xpr').remove();pr.appendChild(g2);add(nm,pr)}
   if(q('cta')){add(document.querySelector('.xh a[href*="ontact"]')||q('cta').querySelector('.xs'),q('cta')).classList.add('last')}
-  var pg=el('xab-pg','nav');pg.setAttribute('aria-label','About');L.forEach(function(x,i){var b=el('','button');b.type='button';b.addEventListener('click',function(){to(i)});b.addEventListener('pointerenter',function(){label(i)});b.addEventListener('pointerleave',function(){label(S.i)});pg.appendChild(b);x.b=b});document.body.appendChild(pg);
-  var lb=el('xab-lb');lb.setAttribute('aria-hidden','true');lb.innerHTML='<span></span><b></b>';document.body.appendChild(lb);
-  var go=el('xab-go');go.setAttribute('aria-hidden','true');go.innerHTML='<span>Scroll to explore</span><svg viewBox="0 0 56 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h53M49 1l5 5-5 5"/></svg>';document.body.appendChild(go);
+  var pg=el('xab-pg','nav');pg.setAttribute('aria-label','About');L.forEach(function(x,i){var b=el('','button');b.type='button';b.addEventListener('click',function(){to(i)});b.addEventListener('pointerenter',function(){label(i)});b.addEventListener('pointerleave',function(){label(S.i)});pg.appendChild(b);x.b=b});s.appendChild(pg);
+  var lb=el('xab-lb');lb.setAttribute('aria-hidden','true');lb.innerHTML='<span></span><b></b>';s.appendChild(lb);
+  var go=el('xab-go');go.setAttribute('aria-hidden','true');go.innerHTML='<span>Scroll to explore</span><svg viewBox="0 0 56 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M1 6h53M49 1l5 5-5 5"/></svg>';s.appendChild(go);
   D.classList.add('xab-on','xscr2');new MutationObserver(function(){if(!D.classList.contains('xscr2'))D.classList.add('xscr2')}).observe(D,{attributes:true,attributeFilter:['class']});
-  S={w:w,t:t,L:L,go:go,lb:lb,i:0,x:0,v:0,raf:0,lt:0,own:0};
+  S={w:w,s:s,t:t,bg:bg.children,vw:0,L:L,go:go,lb:lb,i:0,x:0,v:0,raf:0,lt:0,own:0};
   if(!lis){lis=true;listen()}
   t.addEventListener('focusin',function(e){if(!S)return;S.L.forEach(function(x,i){if(x.e.contains(e.target)&&i!==S.i)to(i)})});
   /* the pictures are fetched once the page stands, before anybody gets to them */var im=function(){[].forEach.call(t.querySelectorAll('img[loading="lazy"]'),function(i){i.loading='eager'})};if(document.readyState==='complete')setTimeout(im,500);else addEventListener('load',function(){setTimeout(im,500)});
   size();/* coming back from a project, or reloading: the screen that was left */var i0=0;try{var nv=(performance.getEntriesByType('navigation')[0]||{}).type;if(!CAN&&!S0){S0=1;if(nv==='back_forward'||nv==='reload'){i0=Math.max(0,Math.min(L.length-1,+sessionStorage.getItem('xabI')||0));try{history.scrollRestoration='manual'}catch(e){}}addEventListener('pagehide',function(){try{sessionStorage.setItem('xabI',S?S.i:0)}catch(e){}})}}catch(e){}
   to(i0,true);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(size);[200,700,1600].forEach(function(d){setTimeout(size,d)});new MutationObserver(function(){if(S)label(S.i)}).observe(t,{subtree:true,characterData:true});return true}
- function size(){if(!S)return;var H=S.t.clientHeight;/* a screen that is too tall for the window is set a little smaller, so that nothing is ever cut */S.L.forEach(function(x){if(x.e.querySelector('.xab-g'))return;var c=x.e,k=c.children,i,h=0;for(i=0;i<k.length;i++){k[i].style.removeProperty('zoom');k[i].style.removeProperty('height')}var t=1e9,b=-1e9;[].forEach.call(c.querySelectorAll('section>*'),function(e){var r=e.getBoundingClientRect();if(!r.height)return;t=Math.min(t,r.top);b=Math.max(b,r.bottom)});h=b-t;if(h>H+1){var z=Math.max(.72,H/h);for(i=0;i<k.length;i++){k[i].style.zoom=z.toFixed(4);if(k[i].id==='about')k[i].style.setProperty('height',(H/z).toFixed(1)+'px','important')}}});
+ function size(){if(!S)return;S.vw=S.s.clientWidth||innerWidth;D.style.setProperty('--xvw',S.vw+'px');var hh_=document.querySelector('main.x>.xh');if(hh_&&hh_.offsetHeight)D.style.setProperty('--xhh',hh_.offsetHeight+'px');wall();var H=S.t.clientHeight;/* a screen that is too tall for the window is set a little smaller, so that nothing is ever cut */S.L.forEach(function(x){if(x.e.querySelector('.xab-g'))return;var c=x.e,k=c.children,i,h=0;for(i=0;i<k.length;i++){k[i].style.removeProperty('zoom');k[i].style.removeProperty('height')}var t=1e9,b=-1e9;[].forEach.call(c.querySelectorAll('section>*'),function(e){var r=e.getBoundingClientRect();if(!r.height)return;t=Math.min(t,r.top);b=Math.max(b,r.bottom)});h=b-t;if(h>H+1){var z=Math.max(.72,H/h);for(i=0;i<k.length;i++){k[i].style.zoom=z.toFixed(4);if(k[i].id==='about')k[i].style.setProperty('height',(H/z).toFixed(1)+'px','important')}}});
   S.w.style.height=(S.L.length*innerHeight)+'px';S.own=performance.now()+120;window.scrollTo(0,S.i*innerHeight);S.x=S.raf?S.x:S.i;put()}
- function put(){S.t.style.transform='translate3d('+(-S.x*innerWidth).toFixed(2)+'px,0,0)'}
+ function put(){S.t.style.transform='translate3d('+(-S.x*S.vw).toFixed(2)+'px,0,0)';var T=2*S.vw,o=S.x*S.vw*PX_,n=Math.floor(o/T);for(var i=0;i<2;i++){var k=((n+i)%2+2)%2;S.bg[k].style.transform='translate3d('+((n+i)*T-o).toFixed(2)+'px,0,0)'}}
+ /* the wall: a white light at the top and a shadow at the foot, in turns, one of each on two widths of the screen, so its two ends meet; a fine grain keeps the steps from showing. The first screen shows exactly the background of every other page */
+ var PX_=.6;function wall(){var W=S.vw,H=S.s.clientHeight||innerHeight,key=W+'x'+H;if(S.key===key||!W||!H)return;S.key=key;var m=Math.max(innerWidth,innerHeight),rg=.58*m,rb=.62*m,lut=function(p){var a=new Float32Array(4097);for(var i=0;i<4096;i++){var t=Math.sqrt((i+.5)/4096);a[i]=Math.pow((1-t)*(1-t)*(1+2*t),p)}return a},G=lut(1.6),B=lut(1),N=new Float32Array(65536),i,x,y;for(i=0;i<65536;i++)N[i]=Math.random()+Math.random()-.5;
+  var w=2*W,im=new ImageData(w,H),px=new Uint32Array(im.data.buffer),kg=4096/(rg*rg),kb=4096/(rb*rb),j=0;for(y=0;y<H;y++){var g2=(y+.5-H)*(y+.5-H),b2=(y+.5)*(y+.5),q=(Math.random()*65536)|0;for(x=0;x<w;x++){var v=236,xb=x<W?x+.5:w-x-.5,b=(xb*xb+b2)*kb,xg=x+.5-W,g=(xg*xg+g2)*kg;if(b<4096)v+=16*B[b|0];if(g<4096)v+=(196-v)*G[g|0];v=(v+N[q++&65535])|0;px[j++]=0xff000000|((v>255?255:v)*0x10101)}}
+  [].forEach.call(S.bg,function(c){c.width=w;c.height=H;c.style.width=w+'px';c.style.height=H+'px';c.getContext('2d').putImageData(im,0,0)})}
  function label(i){var n=S.L[i].n,s=n?n.textContent.replace(/^\s*\/\/\s*/,'').replace(/\s+/g,' ').trim():'';var a=S.lb.firstChild,b=S.lb.lastChild,c=(i+1)+' / '+S.L.length;if(a.textContent!==s)a.textContent=s;if(b.textContent!==c)b.textContent=c;S.L.forEach(function(x){if(x.n&&!x.b.__l){x.b.__l=1}x.b.setAttribute('aria-label',x.n?x.n.textContent.replace(/^\s*\/\/\s*/,'').trim():'')})}
  /* to screen i. The page's own scroll position follows at once, the picture gets there with a spring that can take a new target at any moment */
  function to(i,now){i=Math.max(0,Math.min(S.L.length-1,i));var ch=i!==S.i;S.i=i;S.own=performance.now()+120;if(Math.abs(scrollY-i*innerHeight)>1)window.scrollTo(0,i*innerHeight);S.L.forEach(function(x,k){x.b.classList.toggle('on',k===i);x.b.classList.toggle('dn',k<i);if(k===i)x.b.setAttribute('aria-current','true');else x.b.removeAttribute('aria-current');x.e.inert=k!==i&&false});label(i);S.go.classList.toggle('off',i>0);
